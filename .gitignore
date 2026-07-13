@@ -1,0 +1,22 @@
+# local untracked cold-start guide (never committed)
+CLAUDE.md
+
+node_modules/
+dist/
+*.log
+*.tgz
+.DS_Store
+.env
+.env.*
+.npmrc
+
+# —— internal artifacts must never land here ——
+design/
+research/
+团队/
+scratchpad/
+.claude/
+.council/
+docs/internal/
+*-VERBATIM-*
+*verbatim-capture*
