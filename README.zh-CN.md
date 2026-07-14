@@ -1,8 +1,6 @@
 <div align="center">
 
-<!-- LOGO: assets/logo.svg -->
-
-# Sema
+<img src="assets/logo.svg" alt="Sema" height="72">
 
 **属于你自己的 Claude Code 级智能体 —— 在终端、在网页、在你自己的云上。**
 
@@ -27,7 +25,10 @@ Sema 是一个跑在你终端里的编码智能体:Claude Code 级的工具面�
 
 ## 一图看全貌
 
-<!-- FEATURE OVERVIEW IMAGE: assets/overview.svg -->
+<img src="assets/overview.svg" alt="Sema 全貌:CLI、Web 界面、CI/SDK 三个前端连接同一个大脑(Server + Engine:记忆、持久化检查点、多智能体、observer、策略/人工审批),由它驱动隔离执行 —— 本地 shell、沙箱执行单元或远程 runner。可部署在你的笔记本、Docker 单机或你的 k8s 集群。" width="100%">
+
+<details>
+<summary>文字版</summary>
 
 ```
   前端层                  大脑                     执行层
@@ -41,6 +42,8 @@ Sema 是一个跑在你终端里的编码智能体:Claude Code 级的工具面�
 
   部署形态:你的笔记本 ── 单机(Docker)── 你的 k8s 集群
 ```
+
+</details>
 
 ## 快速上手
 
@@ -59,9 +62,40 @@ sema "修复这个仓库里挂掉的测试"
 
 就这些。不用注册账号,没有默认云端 —— 智能体在本地运行,只跟你自己配置的模型端点通信。
 
+#### 一行命令安装
+
+如果你喜欢一行命令,安装脚本做的事和上面的 npm 安装完全一样,只是多了检查(Node.js ≥ 18 检测、装后验证),别无其他:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/sema-agent/sema/main/install.sh | sh
+```
+
+Windows(PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/sema-agent/sema/main/install.ps1 | iex
+```
+
+#### Windows 用户注意
+
+- **环境要求**:Node.js ≥ 18(`winget install OpenJS.NodeJS.LTS` 或 [nodejs.org](https://nodejs.org/en/download) 官方安装器)+ PowerShell 5+。
+- **执行策略**:PowerShell 里 `sema` 会解析到 `sema.ps1` shim,Windows 10/11 客户端默认的 `Restricted` 策略会报 "running scripts is disabled"。三选一即可解决:改用 `cmd.exe`(走 `sema.cmd`)、在 PowerShell 里显式调用 `sema.cmd`、或执行 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`。(`irm ... | iex` 管道安装不受影响 —— 它在内存中执行。)
+- **PATH**:用标准 Node.js 安装器则无需任何操作(`%APPDATA%\npm` 已在 `PATH` 里)。便携版 Node、nvm-windows 或自定义 prefix 用户:把 `npm config get prefix` 输出的目录加进 `PATH` —— 注意 Windows 上命令 shim 就落在 prefix 根目录本身,不在 `prefix\bin` 下。
+- **环境变量**用 PowerShell 语法(上文的 `export` 写法只适用于 POSIX shell):
+
+  ```powershell
+  $env:OPENAI_BASE_URL = "https://your-llm-endpoint/v1"
+  $env:OPENAI_API_KEY  = "your-key"
+  ```
+
+  (`cmd.exe` 里用:`set OPENAI_API_KEY=your-key`。)
+- **企业代理 / 镜像源**:镜像源同步新版本可能滞后。装不到最新版时,加上 `--registry=https://registry.npmjs.org`。
+
 ### 在你自己的云上
 
 想让同一个智能体跑在一个 URL 后面 —— 网页界面、持久会话、手机上点审批、隔离执行?一条命令把整栈部署到你自己的机器或集群(Docker 单机或 Kubernetes):**[sema-agent/sema-deploy](https://github.com/sema-agent/sema-deploy)**。
+
+<img src="assets/architecture.svg" alt="Sema 部署架构:CLI 与 Web 界面通过自托管的 sema server(引擎内核 + 持久会话存储)共享会话,由 server 把工作分发到隔离执行通道 —— 本地 shell、沙箱执行单元或远程 runner;registry/config center 是可选的、同样自托管的组件。全部自托管,没有默认云端。" width="100%">
 
 部署完,把 CLI 指向**你自己的**部署地址 —— 没有默认端点,地址永远由你显式传入:
 

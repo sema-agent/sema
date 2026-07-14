@@ -1,8 +1,6 @@
 <div align="center">
 
-<!-- LOGO: assets/logo.svg -->
-
-# Sema
+<img src="assets/logo.svg" alt="Sema" height="72">
 
 **Your own Claude Code-grade agent — in the terminal, on the web, on your own cloud.**
 
@@ -27,7 +25,10 @@ Sema is a coding agent that runs in your terminal — a Claude Code-grade tool s
 
 ## At a glance
 
-<!-- FEATURE OVERVIEW IMAGE: assets/overview.svg -->
+<img src="assets/overview.svg" alt="Sema at a glance: CLI, Web UI, and CI/SDK frontends connect to one brain (server + engine with memory, durable checkpoints, multi-agent, observer, and policy/HITL approvals), which drives isolated execution — local shell, sandboxed unit, or remote runner. Runs on your laptop, a single Docker node, or your k8s cluster." width="100%">
+
+<details>
+<summary>Text version</summary>
 
 ```
   Frontends              Brain                    Execution
@@ -41,6 +42,8 @@ Sema is a coding agent that runs in your terminal — a Claude Code-grade tool s
 
   Runs on: your laptop ── a single node (Docker) ── your k8s cluster
 ```
+
+</details>
 
 ## Quick start
 
@@ -59,9 +62,40 @@ sema "fix the failing test in this repo"
 
 That's it. No account, no sign-up, no default cloud — the agent runs locally and talks only to the model endpoint you configured.
 
+#### One-line install
+
+If you prefer, the install scripts do the same npm install with checks (Node.js ≥ 18 detection, post-install verification) — nothing more:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/sema-agent/sema/main/install.sh | sh
+```
+
+Windows (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/sema-agent/sema/main/install.ps1 | iex
+```
+
+#### Windows note
+
+- **Requirements**: Node.js ≥ 18 (`winget install OpenJS.NodeJS.LTS`, or the [nodejs.org](https://nodejs.org/en/download) installer) and PowerShell 5+.
+- **Execution policy**: in PowerShell, `sema` resolves to a `sema.ps1` shim, and the default `Restricted` policy on Windows 10/11 clients rejects it with "running scripts is disabled". Any one of these fixes it: use `cmd.exe` (which runs `sema.cmd`), call `sema.cmd` explicitly from PowerShell, or run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. (Piped installs via `irm ... | iex` are not affected — they execute in-memory.)
+- **PATH**: with the standard Node.js installer this just works (`%APPDATA%\npm` is already on `PATH`). Portable Node, nvm-windows, or a custom prefix: add the directory printed by `npm config get prefix` to `PATH` — on Windows the command shims live in the prefix directory itself, not in `prefix\bin`.
+- **Environment variables** use PowerShell syntax (the `export` lines above are for POSIX shells):
+
+  ```powershell
+  $env:OPENAI_BASE_URL = "https://your-llm-endpoint/v1"
+  $env:OPENAI_API_KEY  = "your-key"
+  ```
+
+  (In `cmd.exe`: `set OPENAI_API_KEY=your-key`.)
+- **Corporate proxies / mirror registries**: mirrors can lag behind npmjs on fresh releases. If the install can't find the latest version, add `--registry=https://registry.npmjs.org`.
+
 ### On your own cloud
 
 Want the same agent behind a URL — web UI, durable sessions, approvals from your phone, isolated execution? Deploy the full stack to your own machine or cluster with one command (Docker single-node or Kubernetes): **[sema-agent/sema-deploy](https://github.com/sema-agent/sema-deploy)**.
+
+<img src="assets/architecture.svg" alt="Sema deployment architecture: the CLI and Web UI share sessions through a self-hosted sema server (engine core plus a durable session store), which dispatches work to isolated execution lanes — local shell, sandboxed unit, or remote runner. A registry/config center is an optional, also self-hosted, component. Everything self-hosted — no default cloud." width="100%">
 
 Then point your CLI at *your* deployment — there is no default endpoint; you always pass your own address:
 
