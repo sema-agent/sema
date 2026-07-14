@@ -76,6 +76,15 @@ Windows(PowerShell):
 irm https://raw.githubusercontent.com/sema-agent/sema/main/install.ps1 | iex
 ```
 
+#### 从旧版本升级
+
+如果 `npm install -g` 报 `EEXIST: file already exists ... bin/sema`,说明旧包(例如已废弃的 `@sema-ai/cli`)还占着 `sema` 命令。先卸载再安装,不要用 `--force`:
+
+```sh
+npm rm -g @sema-ai/cli   # 或 `npm ls -g` 显示的其他旧包
+npm install -g @sema-agent/cli
+```
+
 #### Windows 用户注意
 
 - **环境要求**:Node.js ≥ 18(`winget install OpenJS.NodeJS.LTS` 或 [nodejs.org](https://nodejs.org/en/download) 官方安装器)+ PowerShell 5+。

@@ -76,6 +76,15 @@ Windows (PowerShell):
 irm https://raw.githubusercontent.com/sema-agent/sema/main/install.ps1 | iex
 ```
 
+#### Upgrading from an older install
+
+If `npm install -g` fails with `EEXIST: file already exists ... bin/sema`, an older package (e.g. the deprecated `@sema-ai/cli`) still owns the `sema` command. Remove it first, then reinstall — don't use `--force`:
+
+```sh
+npm rm -g @sema-ai/cli   # or whichever old package `npm ls -g` shows
+npm install -g @sema-agent/cli
+```
+
 #### Windows note
 
 - **Requirements**: Node.js ≥ 18 (`winget install OpenJS.NodeJS.LTS`, or the [nodejs.org](https://nodejs.org/en/download) installer) and PowerShell 5+.
