@@ -11,7 +11,7 @@
 [![node](https://img.shields.io/node/v/@sema-agent/cli?color=17191d)](https://www.npmjs.com/package/@sema-agent/cli)
 [![许可](https://img.shields.io/badge/license-BUSL--1.1%20%C2%B7%20source--available-17191d)](#license)
 
-[官网](https://sema-agent.com/zh/) · [文档](https://sema-agent.com/zh/docs/) · [安装](#install) · [产品](#products) · [路线图](./ROADMAP.zh-CN.md) · [English](./README.md)
+[官网](https://sema-agent.com/zh/) · [文档](https://sema-agent.com/zh/docs/) · [安装](#install) · [扩展](#extend) · [产品](#products) · [路线图](./ROADMAP.zh-CN.md) · [English](./README.md)
 
 </div>
 
@@ -52,7 +52,7 @@ sema
 2. **信任这个文件夹。** 光标一开始停在 “No, exit”。移到 “Yes, I trust this folder” 再按回车。
 3. **说你要做什么。** 可以先问“这个项目是做什么的？”需要你批准时，Sema 会把这次调用摆出来等你答复。
 
-写脚本或跑 CI 时用 `sema -p "总结最近一次提交"`，答完就退出。从 Claude Code 过来的话，`sema config sync` 会[复制你的设置、指令文件和技能](https://sema-agent.com/zh/guide/coming-from-claude-code/)。接下来看[快速开始](https://sema-agent.com/zh/guide/quickstart/)。
+写脚本或跑 CI 时用 `sema -p "总结最近一次提交"`，答完就退出。从 Claude Code 过来的话，`sema config sync` 会[复制你的设置、指令文件和技能](https://sema-agent.com/zh/cli/migrate-from-claude-code/)。接下来看[快速开始](https://sema-agent.com/zh/cli/quickstart/)。
 
 <a name="architecture"></a>
 
@@ -78,31 +78,54 @@ sema
 ## 能用它做什么
 
 - **暂停和续跑。** 任务等审批或用完预算时以 `paused` 停下，等待期间不占进程。使用 SQL 存储时，任何一个服务副本都能从检查点接着跑。
-- **带一支团队。** 把活交给[子代理](https://sema-agent.com/zh/concepts/subagents/)和[具名队友](https://sema-agent.com/zh/concepts/teams/)，写成[工作流](https://sema-agent.com/zh/concepts/workflows/)，或者通过 [A2A](https://sema-agent.com/zh/concepts/a2a/) 调用别的系统里的代理。
+- **带一支团队。** 把活交给[子代理](https://sema-agent.com/zh/concepts/subagents/)和[具名队友](https://sema-agent.com/zh/concepts/teams/)，写成[工作流](https://sema-agent.com/zh/concepts/workflows/)，或者通过 [A2A](https://sema-agent.com/zh/concepts/a2a/) 调用别的系统里的代理。终端里的工作流和 A2A 还是预览。
 - **规矩只立一次。** 按工具、命令或路径写[权限规则](https://sema-agent.com/zh/concepts/permissions/)，从六种权限模式里选一种，再给每次运行设花费上限。
 - **换模型，换环境。** 换其中一个，另一个不用动。不同角色可以用不同的[模型](https://sema-agent.com/zh/models/)。
 - **记住学到的东西。** 指令文件、自动压缩、长期[记忆](https://sema-agent.com/zh/concepts/memory/)和可复用的[技能](https://sema-agent.com/zh/concepts/skills/)。
-- **按需扩展。** 接入 [MCP](https://sema-agent.com/zh/concepts/mcp/) 服务器、[插件](https://sema-agent.com/zh/concepts/plugins/)、[钩子](https://sema-agent.com/zh/concepts/hooks/)和[扩展包（mods）](https://sema-agent.com/zh/concepts/mods/)。
+
+<a name="extend"></a>
+
+## 按需扩展
+
+扩展包（mods）改任务怎么走，装配代码换用什么零件，协议与接口把 Sema 接进你已有的系统。今天有 837 个扩展点，含已发布和预览。从够用的最低一级开始：
+
+| 级 | 怎么改 | 例如 | 要写代码吗 |
+|---|---|---|---|
+| 一 | **配置与文件** | 指令文件、[技能](https://sema-agent.com/zh/concepts/skills/)、自定义命令、权限规则 | 不用 |
+| 二 | **协议与接口** | [MCP](https://sema-agent.com/zh/concepts/mcp/) 服务器、A2A、[钩子](https://sema-agent.com/zh/concepts/hooks/)、HTTP API、SDK | 要，任何语言 |
+| 三 | **扩展包与插件** | 改写工具参数或加终端面板的[扩展包](https://sema-agent.com/zh/concepts/mods/)，打包技能的[插件](https://sema-agent.com/zh/concepts/plugins/) | 扩展包要写 JavaScript，插件可以不写 |
+| 四 | **装配代码** | 把引擎当库用，换上自己的模型接入层、工具、存储或沙箱 | 要，TypeScript |
+| 五 | **改源码** | 没有扩展点的少数事，例如给官方界面换品牌 | 要 |
+
+- **只用扩展包不等于完全定制。** 它不能注册新工具或模型，也不能替换存储和沙箱。这些用第二级或第四级。
+- **管理台和客户端可以自己写**，用公开的接口。目前不提供对第三方实现的兼容性保证，请固定版本，换版本之前先测试。
+- **聊天软件和 OA 审批要自己写一个对接程序。** 今天没有现成的适配器。
+
+前四级都不用等 Sema 发版。[看扩展地图 →](https://sema-agent.com/zh/extend/)
 
 <a name="products"></a>
 
 ## 产品家族
 
-| 产品 | 是什么 | 怎么拿到 | 文档 |
-|---|---|---|---|
-| **终端** | `sema` 命令，终端里的编码智能体 | [`@sema-agent/cli`](https://www.npmjs.com/package/@sema-agent/cli) ![版本](https://img.shields.io/npm/v/@sema-agent/cli?label=&color=17191d) | [终端](https://sema-agent.com/zh/cli/) |
-| **引擎** | 以库交付的代理循环，嵌进你的产品 | [`@sema-agent/core`](https://www.npmjs.com/package/@sema-agent/core) ![版本](https://img.shields.io/npm/v/@sema-agent/core?label=&color=17191d) | [引擎](https://sema-agent.com/zh/engine/) |
-| **服务** | 通过 HTTP 和 SSE 提供引擎，给团队和业务系统用 | [`@sema-agent/server`](https://www.npmjs.com/package/@sema-agent/server) ![版本](https://img.shields.io/npm/v/@sema-agent/server?label=&color=17191d) | [服务](https://sema-agent.com/zh/service/) · [部署](https://sema-agent.com/zh/deploy/) |
-| **SDK** | 调用服务的 TypeScript 客户端，零运行时依赖 | [`@sema-agent/sdk`](https://www.npmjs.com/package/@sema-agent/sdk) ![版本](https://img.shields.io/npm/v/@sema-agent/sdk?label=&color=17191d) | [SDK](https://sema-agent.com/zh/sdk/) |
-| **连接器** | 通过 MCP 把 GitHub、Gitea 和浏览器变成代理的工具 | [`@sema-agent/connectors`](https://www.npmjs.com/package/@sema-agent/connectors) ![版本](https://img.shields.io/npm/v/@sema-agent/connectors?label=&color=17191d) | [连接器](https://sema-agent.com/zh/connectors/) |
-| **会话运行时** | Sema 各个客户端共用的会话逻辑，可以用它做自己的界面 | [`@sema-agent/client-core`](https://www.npmjs.com/package/@sema-agent/client-core) ![版本](https://img.shields.io/npm/v/@sema-agent/client-core?label=&color=17191d) | [会话运行时](https://sema-agent.com/zh/runtime/) |
-| **管理台** | 企业管理：模型、策略、成员、发布审批和网页会话 | 随服务自部署 | [管理台](https://sema-agent.com/zh/console/) |
-| **桌面端** | 窗口里的 Sema，自带本机引擎 | 预览，暂无公开下载 | [桌面端](https://sema-agent.com/zh/apps/desktop/) |
-| **操作电脑** | 让代理看屏幕、点击和输入 | 预览，由桌面端承载 | [操作电脑](https://sema-agent.com/zh/apps/computer-use/) |
-| **网页搜索** | 在会话里用 Brave、Tavily 或自建的 SearXNG 搜索 | 终端里运行 `/websearch`。聚合多个来源的搜索[在计划中](./ROADMAP.zh-CN.md#网页搜索) | [网页搜索](https://sema-agent.com/zh/cli/web-search/) |
+| 产品 | 是什么 | 状态 | 怎么拿到 | 文档 |
+|---|---|---|---|---|
+| **终端** | `sema` 命令，终端里的编码智能体 | 已发布 | [`@sema-agent/cli`](https://www.npmjs.com/package/@sema-agent/cli) ![版本](https://img.shields.io/npm/v/@sema-agent/cli?label=&color=17191d) | [终端](https://sema-agent.com/zh/cli/) |
+| **桌面端** | 窗口里的 Sema，自带本机引擎 | 预览 | 暂无公开下载 | [桌面端](https://sema-agent.com/zh/apps/desktop/) |
+| **管理台** | 集中管理团队权限、模型、策略和引擎 | 已发布 | 随服务自部署 | [管理台](https://sema-agent.com/zh/console/) |
+| **引擎** | 以库交付的代理循环，嵌进你自己的进程 | 已发布 | [`@sema-agent/core`](https://www.npmjs.com/package/@sema-agent/core) ![版本](https://img.shields.io/npm/v/@sema-agent/core?label=&color=17191d) | [引擎](https://sema-agent.com/zh/engine/) |
+| **服务** | 通过 HTTP 和 SSE 提供引擎，以无状态副本运行 | 已发布 | [`@sema-agent/server`](https://www.npmjs.com/package/@sema-agent/server) ![版本](https://img.shields.io/npm/v/@sema-agent/server?label=&color=17191d) | [服务](https://sema-agent.com/zh/service/) |
+| **SDK** | 调用服务的 TypeScript 客户端，零运行时依赖 | 已发布 | [`@sema-agent/sdk`](https://www.npmjs.com/package/@sema-agent/sdk) ![版本](https://img.shields.io/npm/v/@sema-agent/sdk?label=&color=17191d) | [SDK](https://sema-agent.com/zh/sdk/) |
+| **会话运行时** | Sema 各个客户端共用的会话逻辑：对话记录和可操作的审批卡 | 已发布 | [`@sema-agent/client-core`](https://www.npmjs.com/package/@sema-agent/client-core) ![版本](https://img.shields.io/npm/v/@sema-agent/client-core?label=&color=17191d) | [会话运行时](https://sema-agent.com/zh/runtime/) |
+| **连接器** | 通过 MCP 把 GitHub、Gitea 和浏览器变成代理的工具 | 已发布 | [`@sema-agent/connectors`](https://www.npmjs.com/package/@sema-agent/connectors) ![版本](https://img.shields.io/npm/v/@sema-agent/connectors?label=&color=17191d) | [连接器](https://sema-agent.com/zh/connectors/) |
+| **操作电脑** | 让代理在你批准的应用里点击和输入 | 预览 | 由桌面端承载 | [操作电脑](https://sema-agent.com/zh/apps/computer-use/) |
+| **网页搜索** | `WebSearch` 工具，搜索服务由你选 | 已发布 | 终端里运行 `/websearch` | [网页搜索](https://sema-agent.com/zh/cli/web-search/) |
+| **网页端** | 在浏览器里跟进会话、处理审批 | 预览 | 尚未公开分发 | [网页端](https://sema-agent.com/zh/apps/web-client/) |
+| **安装器** | 用 `sema-up` 规划并执行单机或集群部署 | 已发布 | 包含在 `@sema-agent/server` 里 | [部署](https://sema-agent.com/zh/deploy/) |
+
+**今天的网页搜索。** `WebSearch` 一次用一个后端：Brave、Tavily 或自建的 SearXNG（不推荐）。也可以填一个兼容 Brave 接口的网关。**即将推出：** Sema 自己的聚合搜索服务，基于 Nólë 改造。它挨个尝试多个来源，一家没有结果就自动换下一家。见[路线图](./ROADMAP.zh-CN.md#连接器)。
 
 <details>
-<summary><b>全部 npm 包</b></summary>
+<summary><b>npm 包</b></summary>
 
 <br>
 
@@ -129,23 +152,37 @@ sema
 | [`@sema-agent/mods-kernel`](https://sema-agent.com/zh/packages/mods-kernel/) | 查扩展包的事件和注册规则 | BUSL-1.1 |
 | [`@sema-agent/agent-types`](https://sema-agent.com/zh/packages/agent-types/) | 只用代理 SDK 的类型，不带运行时 | MIT |
 | [`@sema-agent/wiki-gate`](https://sema-agent.com/zh/packages/wiki-gate/) | 检查文档和它引用的源码是否一致 | BUSL-1.1 |
-| [`@sema-agent/registry-core`](https://sema-agent.com/zh/packages/registry-core/) | 已弃用，请改用 `settings-schema` | BUSL-1.1 |
 
 </details>
 
 ## 文档
 
+文档是一张矩阵：61 个功能模块，每个产品一列。可以挑一个功能，看各个产品怎么处理它，也可以从分区进入。
+
 | 我想 | 从这里开始 |
 |---|---|
-| 在终端里用 Sema | [快速开始](https://sema-agent.com/zh/guide/quickstart/) · [终端文档](https://sema-agent.com/zh/cli/) |
+| 在终端里用 Sema | [快速开始](https://sema-agent.com/zh/cli/quickstart/) · [终端文档](https://sema-agent.com/zh/cli/) |
+| 用桌面端或浏览器 | [网页端与桌面端](https://sema-agent.com/zh/apps/) |
 | 弄懂它怎么工作 | [架构](https://sema-agent.com/zh/architecture/) · [概念](https://sema-agent.com/zh/concepts/) |
-| 在它上面开发 | [引擎](https://sema-agent.com/zh/engine/) · [SDK](https://sema-agent.com/zh/sdk/) · [会话运行时](https://sema-agent.com/zh/runtime/) |
-| 给团队部署 | [部署](https://sema-agent.com/zh/deploy/) · [企业](https://sema-agent.com/zh/enterprise/) |
+| 在它上面开发 | [引擎](https://sema-agent.com/zh/engine/) · [服务](https://sema-agent.com/zh/service/) · [SDK](https://sema-agent.com/zh/sdk/) · [会话运行时](https://sema-agent.com/zh/runtime/) |
+| 接模型和工具 | [模型目录](https://sema-agent.com/zh/models/) · [连接器](https://sema-agent.com/zh/connectors/) |
+| 给团队部署 | [部署与运维](https://sema-agent.com/zh/deploy/) · [管理台](https://sema-agent.com/zh/console/) · [企业](https://sema-agent.com/zh/enterprise/) |
 | 跨产品查一个功能 | [文档矩阵](https://sema-agent.com/zh/docs/) |
+
+跨产品的专题：
+
+| 专题 | 讲什么 |
+|---|---|
+| [扩展与定制](https://sema-agent.com/zh/extend/overview/) | 加工具、换零件、接企业系统、自己写管理台与客户端 |
+| [安全、隐私与合规](https://sema-agent.com/zh/security/) | 安全模型、数据流向、保留与删除、凭据、审计 |
+| [多代理与自动化](https://sema-agent.com/zh/multi-agent/) | 子代理、团队与工作流，结果验证，后台、定时与 CI 运行 |
+| [人在环](https://sema-agent.com/zh/human-in-the-loop/) | 审批、工具的副作用、运行中插话与接管 |
+| [可靠性与长任务](https://sema-agent.com/zh/reliability/) | 断线恢复、暂停、续跑与回退，跨机器接续 |
+| [专题指南](https://sema-agent.com/zh/guides/) | 模型路由、成本、上下文、提示词、记忆、文件、教程 |
 
 ## 路线图
 
-正在做的有：更清楚地看到代理团队的运行情况，兼容更多 Claude Code 插件，把个人、项目和组织的记忆分开。[路线图](./ROADMAP.zh-CN.md)按产品列出每一项和它的状态。
+正在做的有：从 `/` 菜单启动内置工作流，兼容自带界面的 Claude Code 社区插件，全团队共用一套连接器，聚合搜索服务。[路线图](./ROADMAP.zh-CN.md)按产品列出每一项和它的状态。
 
 ## 怎么做出来的
 
@@ -156,7 +193,7 @@ Agent 团队在人的指挥下写代码、测试、互审，由 Claude Fable 编
 - [报告问题、提需求或提问](https://github.com/sema-agent/sema/issues/new/choose)。
 - 写一个[连接器](https://sema-agent.com/zh/connectors/build-a-connector/)、[技能](https://sema-agent.com/zh/concepts/skills/)或[插件](https://sema-agent.com/zh/concepts/plugins/)，然后告诉我们。
 - 提 pull request 之前请读[参与方式](./CONTRIBUTING.md#参与方式)和[行为准则](./CODE_OF_CONDUCT.md)。
-- 安全漏洞请私下报告，办法见[安全策略](./SECURITY.md#安全策略)。
+- 发现安全漏洞，请先读[安全策略](./SECURITY.md#安全策略)，不要在公开 issue 里写细节。
 
 <!-- TODO(maintainers): add the community channel (chat or forum) here once it exists. -->
 

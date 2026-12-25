@@ -34,7 +34,7 @@ A maintainer may ask you to confirm the contribution terms before a pull request
 
 ## Build on Sema
 
-You do not need access to the product source for any of these. Publish under your own name and open an issue to tell us about it.
+You do not need access to the product source for any of these. The [extension guide](https://sema-agent.com/extend/overview/) helps you pick a method. Publish under your own name and open an issue to tell us about it.
 
 - **Connectors.** [A connector](https://sema-agent.com/connectors/build-a-connector/) is an MCP server. The existing ones are Apache-2.0, and the contract is the `@sema-agent/connectors-contract` package on npm.
 - **Skills.** A folder in `.sema/skills` that teaches the agent one procedure.
@@ -92,7 +92,7 @@ English and Chinese are both fine in issues and pull requests.
 
 ## 在 Sema 上面做东西
 
-下面这些都不需要拿到产品源码。用你自己的名义发布，再开个 issue 告诉我们。
+下面这些都不需要拿到产品源码。选哪种方式，看[扩展总览](https://sema-agent.com/zh/extend/overview/)。用你自己的名义发布，再开个 issue 告诉我们。
 
 - **连接器。** [连接器](https://sema-agent.com/zh/connectors/build-a-connector/)就是一个 MCP 服务器。现有的几个是 Apache-2.0，契约在 npm 上的 `@sema-agent/connectors-contract` 包里。
 - **技能。** `.sema/skills` 下的一个目录，教代理一种做法。

@@ -38,10 +38,13 @@ body:
         - Session runtime (@sema-agent/client-core) / 会话运行时
         - Admin console / 管理台
         - Desktop app / 桌面端
+        - Web client / 网页端
         - Computer use / 操作电脑
         - Web search / 网页搜索
         - Connectors / 连接器
         - Skills, plugins, mods / 技能、插件、扩展包
+        - Extension points and APIs / 扩展点与接口
         - Install scripts / 安装脚本
+        - Deployment (sema-up) / 部署
         - Docs / 文档
         - Not sure / 不确定

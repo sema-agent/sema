@@ -2,4 +2,4 @@ blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability / 安全漏洞
     url: https://github.com/sema-agent/sema/security/policy
-    about: Please report security problems privately, not in a public issue. / 安全问题请私下报告，不要开公开的 issue。
+    about: Read the policy first. Please do not describe a vulnerability in a public issue. / 请先读安全策略，不要在公开 issue 里描述漏洞细节。

@@ -4,15 +4,15 @@
 
 ## Report a vulnerability
 
-Please do not open a public issue for a security problem. Report it privately through one of these:
+**A private reporting channel has not been published yet.** Until it is listed here, please do not describe vulnerability details in a public issue, pull request or discussion.
 
-<!-- TODO(maintainers): turn on "Private vulnerability reporting" in this repository's settings, or remove the first item. -->
-<!-- TODO(maintainers): replace the placeholder below with the real security contact address. -->
+<!-- TODO(maintainers): turn on "Private vulnerability reporting" in this repository's settings and update its line below, or remove the line. -->
+<!-- TODO(maintainers): replace the email placeholder below with the real security contact address. -->
 
-1. **GitHub private reporting.** On this repository, open the **Security** tab and choose **Report a vulnerability**.
-2. **Email.** A security address will be listed here.
+- **GitHub private reporting:** to be announced.
+- **Email:** to be announced.
 
-Include:
+When the channel opens, include:
 
 - the package and version (`sema --version`, or `npm view @sema-agent/<name> version`),
 - your operating system and how you installed,
@@ -30,13 +30,13 @@ Fixes go into the newest published version of each package. Releases are frequen
 
 ## What to expect
 
-A maintainer confirms that the report arrived, asks questions if something is unclear and tells you when a fix is published. Please give us the chance to ship the fix before you publish details.
+Once the channel is open, a maintainer confirms that the report arrived, asks questions if something is unclear and tells you when a fix is published. Please give us the chance to ship the fix before you publish details.
 
 <!-- TODO(maintainers): add response-time targets here once they are decided. -->
 
 ## Not a vulnerability
 
-Behaviour that is already listed in `sema known-limits` is a known limit. If you believe one of those entries has security consequences that the entry does not mention, report it privately all the same.
+Behaviour that is already listed in `sema known-limits` is a known limit. If you believe one of those entries has security consequences that the entry does not mention, treat it as a vulnerability and follow the steps above.
 
 ---
 
@@ -44,15 +44,15 @@ Behaviour that is already listed in `sema known-limits` is a known limit. If you
 
 ## 报告漏洞
 
-安全问题请不要开公开的 issue。请走下面的私下渠道。
+**私下报告的渠道还没有公布。** 在这里列出渠道之前，请不要在公开的 issue、pull request 或讨论里描述漏洞细节。
 
-<!-- TODO(maintainers): turn on "Private vulnerability reporting" in this repository's settings, or remove the first item. -->
-<!-- TODO(maintainers): replace the placeholder below with the real security contact address. -->
+<!-- TODO(maintainers): turn on "Private vulnerability reporting" in this repository's settings and update its line below, or remove the line. -->
+<!-- TODO(maintainers): replace the email placeholder below with the real security contact address. -->
 
-1. **GitHub 私下报告。** 在本仓打开 **Security** 页，选 **Report a vulnerability**。
-2. **邮件。** 安全联系邮箱会列在这里。
+- **GitHub 私下报告：** 待公布。
+- **邮件：** 待公布。
 
-请写明：
+渠道开放后，报告里请写明：
 
 - 哪个包、哪个版本（`sema --version`，或 `npm view @sema-agent/<包名> version`），
 - 操作系统和安装方式，
@@ -70,10 +70,10 @@ Behaviour that is already listed in `sema known-limits` is a known limit. If you
 
 ## 之后会怎样
 
-维护者会确认收到报告，有不清楚的地方会问你，修复发布时会告诉你。请在修复发布之前先不要公开细节。
+渠道开放后，维护者会确认收到报告，有不清楚的地方会问你，修复发布时会告诉你。请在修复发布之前先不要公开细节。
 
 <!-- TODO(maintainers): add response-time targets here once they are decided. -->
 
 ## 不算漏洞的
 
-`sema known-limits` 里已经登记的行为属于已知限制。如果你认为其中某一条有条目里没写到的安全后果，同样请私下报告。
+`sema known-limits` 里已经登记的行为属于已知限制。如果你认为其中某一条有条目里没写到的安全后果，请当作漏洞处理，按上面的办法来。

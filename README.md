@@ -11,7 +11,7 @@
 [![node](https://img.shields.io/node/v/@sema-agent/cli?color=17191d)](https://www.npmjs.com/package/@sema-agent/cli)
 [![license](https://img.shields.io/badge/license-BUSL--1.1%20%C2%B7%20source--available-17191d)](#license)
 
-[Website](https://sema-agent.com/) · [Docs](https://sema-agent.com/docs/) · [Install](#install) · [Products](#products) · [Roadmap](./ROADMAP.md) · [中文](./README.zh-CN.md)
+[Website](https://sema-agent.com/) · [Docs](https://sema-agent.com/docs/) · [Install](#install) · [Extend](#extend) · [Products](#products) · [Roadmap](./ROADMAP.md) · [中文](./README.zh-CN.md)
 
 </div>
 
@@ -52,7 +52,7 @@ sema
 2. **Trust the folder.** The cursor starts on "No, exit". Move to "Yes, I trust this folder" and press Enter.
 3. **Ask for something.** Try "What does this project do?" When Sema needs your approval, it shows you the call and waits.
 
-For scripts and CI, `sema -p "summarize the last commit"` answers once and exits. Coming from Claude Code? `sema config sync` [copies your settings, instructions and skills](https://sema-agent.com/guide/coming-from-claude-code/). Next: the [quickstart](https://sema-agent.com/guide/quickstart/).
+For scripts and CI, `sema -p "summarize the last commit"` answers once and exits. Coming from Claude Code? `sema config sync` [copies your settings, instructions and skills](https://sema-agent.com/cli/migrate-from-claude-code/). Next: the [quickstart](https://sema-agent.com/cli/quickstart/).
 
 <a name="architecture"></a>
 
@@ -78,31 +78,54 @@ Every agent harness has a Brain, a Context and an Env. Only Sema lets you run ea
 ## What you can do with it
 
 - **Pause and resume.** A task that needs approval or hits its budget stops as `paused` and holds no process while it waits. With SQL storage, any service replica can pick it up from the checkpoint.
-- **Run a team.** Hand work to [subagents](https://sema-agent.com/concepts/subagents/) and [named teammates](https://sema-agent.com/concepts/teams/), script it as a [workflow](https://sema-agent.com/concepts/workflows/), or call agents in other systems over [A2A](https://sema-agent.com/concepts/a2a/).
+- **Run a team.** Hand work to [subagents](https://sema-agent.com/concepts/subagents/) and [named teammates](https://sema-agent.com/concepts/teams/), script it as a [workflow](https://sema-agent.com/concepts/workflows/), or call agents in other systems over [A2A](https://sema-agent.com/concepts/a2a/). In the terminal, workflows and A2A are in preview.
 - **Set the rules once.** Write [permission rules](https://sema-agent.com/concepts/permissions/) by tool, command or path, choose from six permission modes, and cap what a run may spend.
 - **Swap the model or the environment.** Change one and leave the other alone. Assign different [models](https://sema-agent.com/models/) to different roles.
 - **Keep what it learns.** Instruction files, automatic compaction, long-term [memory](https://sema-agent.com/concepts/memory/) and reusable [skills](https://sema-agent.com/concepts/skills/).
-- **Extend it.** Add [MCP](https://sema-agent.com/concepts/mcp/) servers, [plugins](https://sema-agent.com/concepts/plugins/), [hooks](https://sema-agent.com/concepts/hooks/) and [mods](https://sema-agent.com/concepts/mods/).
+
+<a name="extend"></a>
+
+## Extend it
+
+Mods change how a task runs, assembly code swaps the parts it runs on, and protocols and APIs connect Sema to the systems you already have. There are 837 extension points today, counting shipped and preview. Start at the lowest step that does the job:
+
+| Step | How you change it | For example | Do you write code? |
+|---|---|---|---|
+| 1 | **Configuration and files** | Instructions, [skills](https://sema-agent.com/concepts/skills/), custom commands, permission rules | No |
+| 2 | **Protocols and APIs** | [MCP](https://sema-agent.com/concepts/mcp/) servers, A2A, [hooks](https://sema-agent.com/concepts/hooks/), the HTTP API, the SDK | Yes, in any language |
+| 3 | **Mods and plugins** | [Mods](https://sema-agent.com/concepts/mods/) that rewrite tool inputs or add terminal panels, [plugins](https://sema-agent.com/concepts/plugins/) that package skills | JavaScript for mods, optional for plugins |
+| 4 | **Assembly code** | Your own model adapter, tools, storage or sandbox, with the engine as a library | Yes, in TypeScript |
+| 5 | **Source changes** | The few things with no extension point, such as rebranding the official interfaces | Yes |
+
+- **Mods alone are not full customization.** They can't register tools or models, or swap storage and sandboxes. Use step 2 or 4 for those.
+- **You can build your own admin console or client** on the public APIs. Sema currently offers no compatibility guarantee for third-party implementations, so pin versions and test before you change them.
+- **Chat apps and OA approvals need a small bridge that you write.** There is no ready-made adapter today.
+
+The first four steps don't wait for a Sema release. [See the extension map →](https://sema-agent.com/extend/)
 
 <a name="products"></a>
 
 ## Product family
 
-| Product | What it is | Get it | Docs |
-|---|---|---|---|
-| **Terminal** | The `sema` command: a coding agent in your terminal | [`@sema-agent/cli`](https://www.npmjs.com/package/@sema-agent/cli) ![version](https://img.shields.io/npm/v/@sema-agent/cli?label=&color=17191d) | [CLI](https://sema-agent.com/cli/) |
-| **Engine** | The agent loop as a library, to embed in your product | [`@sema-agent/core`](https://www.npmjs.com/package/@sema-agent/core) ![version](https://img.shields.io/npm/v/@sema-agent/core?label=&color=17191d) | [Engine](https://sema-agent.com/engine/) |
-| **Service** | The engine over HTTP and SSE, for teams and business systems | [`@sema-agent/server`](https://www.npmjs.com/package/@sema-agent/server) ![version](https://img.shields.io/npm/v/@sema-agent/server?label=&color=17191d) | [Service](https://sema-agent.com/service/) · [Deploy](https://sema-agent.com/deploy/) |
-| **SDK** | A TypeScript client for the service, zero runtime dependencies | [`@sema-agent/sdk`](https://www.npmjs.com/package/@sema-agent/sdk) ![version](https://img.shields.io/npm/v/@sema-agent/sdk?label=&color=17191d) | [SDK](https://sema-agent.com/sdk/) |
-| **Connectors** | GitHub, Gitea and a browser as agent tools, over MCP | [`@sema-agent/connectors`](https://www.npmjs.com/package/@sema-agent/connectors) ![version](https://img.shields.io/npm/v/@sema-agent/connectors?label=&color=17191d) | [Connectors](https://sema-agent.com/connectors/) |
-| **Session runtime** | The session logic shared by every Sema client; build your own UI on it | [`@sema-agent/client-core`](https://www.npmjs.com/package/@sema-agent/client-core) ![version](https://img.shields.io/npm/v/@sema-agent/client-core?label=&color=17191d) | [Runtime](https://sema-agent.com/runtime/) |
-| **Admin console** | Models, policies, members, release approval and web sessions for your organization | Self-hosted, with the service | [Console](https://sema-agent.com/console/) |
-| **Desktop app** | Sema in a window, with its own local engine | Preview, no public download yet | [Desktop](https://sema-agent.com/apps/desktop/) |
-| **Computer use** | Lets an agent see the screen, click and type | Preview, inside the desktop app | [Computer use](https://sema-agent.com/apps/computer-use/) |
-| **Web search** | Search from a session with Brave, Tavily or your own SearXNG | In the terminal, `/websearch`. Aggregated search across sources is [planned](./ROADMAP.md#web-search) | [Web search](https://sema-agent.com/cli/web-search/) |
+| Product | What it is | Status | Get it | Docs |
+|---|---|---|---|---|
+| **Terminal** | The `sema` command: a coding agent in your terminal | Shipped | [`@sema-agent/cli`](https://www.npmjs.com/package/@sema-agent/cli) ![version](https://img.shields.io/npm/v/@sema-agent/cli?label=&color=17191d) | [CLI](https://sema-agent.com/cli/) |
+| **Desktop** | Sema in a window, with its own local engine | Preview | No public download yet | [Desktop](https://sema-agent.com/apps/desktop/) |
+| **Admin console** | Team access, models, policies and engines in one place | Shipped | Self-hosted, with the service | [Console](https://sema-agent.com/console/) |
+| **Engine** | The agent loop as a library, to embed in your own process | Shipped | [`@sema-agent/core`](https://www.npmjs.com/package/@sema-agent/core) ![version](https://img.shields.io/npm/v/@sema-agent/core?label=&color=17191d) | [Engine](https://sema-agent.com/engine/) |
+| **Service** | The engine over HTTP and SSE, in stateless replicas | Shipped | [`@sema-agent/server`](https://www.npmjs.com/package/@sema-agent/server) ![version](https://img.shields.io/npm/v/@sema-agent/server?label=&color=17191d) | [Service](https://sema-agent.com/service/) |
+| **SDK** | A TypeScript client for the service, zero runtime dependencies | Shipped | [`@sema-agent/sdk`](https://www.npmjs.com/package/@sema-agent/sdk) ![version](https://img.shields.io/npm/v/@sema-agent/sdk?label=&color=17191d) | [SDK](https://sema-agent.com/sdk/) |
+| **Session runtime** | The session logic shared by Sema clients: transcripts and live approval cards | Shipped | [`@sema-agent/client-core`](https://www.npmjs.com/package/@sema-agent/client-core) ![version](https://img.shields.io/npm/v/@sema-agent/client-core?label=&color=17191d) | [Runtime](https://sema-agent.com/runtime/) |
+| **Connectors** | GitHub, Gitea and a browser as agent tools, over MCP | Shipped | [`@sema-agent/connectors`](https://www.npmjs.com/package/@sema-agent/connectors) ![version](https://img.shields.io/npm/v/@sema-agent/connectors?label=&color=17191d) | [Connectors](https://sema-agent.com/connectors/) |
+| **Computer use** | Lets an agent click and type in apps you approve | Preview | Inside the desktop app | [Computer use](https://sema-agent.com/apps/computer-use/) |
+| **Web search** | The `WebSearch` tool, with the search service you choose | Shipped | In the terminal, `/websearch` | [Web search](https://sema-agent.com/cli/web-search/) |
+| **Web client** | Follow a session and answer approval requests in a browser | Preview | Not publicly distributed yet | [Web client](https://sema-agent.com/apps/web-client/) |
+| **Installer** | `sema-up` plans and runs a single-host or cluster deployment | Shipped | Included in `@sema-agent/server` | [Deploy](https://sema-agent.com/deploy/) |
+
+**Web search today.** `WebSearch` uses one backend at a time: Brave, Tavily or your own SearXNG (not recommended). You can also point it at a gateway that speaks the Brave API. **Coming soon:** Sema's own aggregated search service, built on Nólë. It tries several sources in turn and switches to the next one when a source returns nothing. See the [roadmap](./ROADMAP.md#connectors).
 
 <details>
-<summary><b>All npm packages</b></summary>
+<summary><b>npm packages</b></summary>
 
 <br>
 
@@ -129,23 +152,37 @@ Each name links to its docs page. The [package index](https://sema-agent.com/pac
 | [`@sema-agent/mods-kernel`](https://sema-agent.com/packages/mods-kernel/) | Look up mod events and registration rules | BUSL-1.1 |
 | [`@sema-agent/agent-types`](https://sema-agent.com/packages/agent-types/) | Use agent SDK types without a runtime | MIT |
 | [`@sema-agent/wiki-gate`](https://sema-agent.com/packages/wiki-gate/) | Check that docs still match the source they cite | BUSL-1.1 |
-| [`@sema-agent/registry-core`](https://sema-agent.com/packages/registry-core/) | Deprecated; use `settings-schema` | BUSL-1.1 |
 
 </details>
 
 ## Documentation
 
+The docs are a matrix: 61 feature modules down the side, one column per product. Pick a feature to see how each product handles it, or start from a section.
+
 | I want to | Start here |
 |---|---|
-| Use Sema in my terminal | [Quickstart](https://sema-agent.com/guide/quickstart/) · [CLI docs](https://sema-agent.com/cli/) |
+| Use Sema in my terminal | [Quickstart](https://sema-agent.com/cli/quickstart/) · [CLI docs](https://sema-agent.com/cli/) |
+| Use the desktop app or a browser | [Web and desktop](https://sema-agent.com/apps/) |
 | Understand how it works | [Architecture](https://sema-agent.com/architecture/) · [Concepts](https://sema-agent.com/concepts/) |
-| Build on it | [Engine](https://sema-agent.com/engine/) · [SDK](https://sema-agent.com/sdk/) · [Session runtime](https://sema-agent.com/runtime/) |
-| Run it for a team | [Deployment](https://sema-agent.com/deploy/) · [Enterprise](https://sema-agent.com/enterprise/) |
+| Build on it | [Engine](https://sema-agent.com/engine/) · [Service](https://sema-agent.com/service/) · [SDK](https://sema-agent.com/sdk/) · [Session runtime](https://sema-agent.com/runtime/) |
+| Connect models and tools | [Model catalog](https://sema-agent.com/models/) · [Connectors](https://sema-agent.com/connectors/) |
+| Run it for a team | [Deploy and operate](https://sema-agent.com/deploy/) · [Admin console](https://sema-agent.com/console/) · [Enterprise](https://sema-agent.com/enterprise/) |
 | Find a feature across products | [Docs matrix](https://sema-agent.com/docs/) |
+
+Topics that span products:
+
+| Topic | What it covers |
+|---|---|
+| [Extend and customize](https://sema-agent.com/extend/overview/) | Add tools, swap components, connect enterprise systems, build your own console or client |
+| [Security, privacy and compliance](https://sema-agent.com/security/) | The security model, data flow, retention and deletion, credentials, audit |
+| [Multi-agent and automation](https://sema-agent.com/multi-agent/) | Subagents, teams and workflows; verification; background, scheduled and CI runs |
+| [Human-in-the-loop](https://sema-agent.com/human-in-the-loop/) | Approvals, tool side effects, steering and taking over a run |
+| [Reliability and long-running work](https://sema-agent.com/reliability/) | Reconnect, pause, resume and rewind; moving work across machines |
+| [Topic guides](https://sema-agent.com/guides/) | Model routing, cost, context, prompts, memory, files, tutorials |
 
 ## Roadmap
 
-In progress: clearer views of a running agent team, wider compatibility with Claude Code plugins, and separate memory for you, your project and your organization. The [roadmap](./ROADMAP.md) goes product by product, with a status for each item.
+In progress: built-in workflows from the `/` menu, Claude Code community plugins that bring their own interface, one set of connectors for a whole team, and the aggregated search service. The [roadmap](./ROADMAP.md) goes product by product, with a status for each item.
 
 ## How it is built
 
@@ -156,7 +193,7 @@ Agent teams write, test and review the code under human direction, orchestrated 
 - [Report a bug, request a feature or ask a question](https://github.com/sema-agent/sema/issues/new/choose).
 - Build a [connector](https://sema-agent.com/connectors/build-a-connector/), a [skill](https://sema-agent.com/concepts/skills/) or a [plugin](https://sema-agent.com/concepts/plugins/) and tell us about it.
 - Read [CONTRIBUTING](./CONTRIBUTING.md) before you open a pull request, and our [code of conduct](./CODE_OF_CONDUCT.md).
-- Report vulnerabilities privately, as described in [SECURITY](./SECURITY.md).
+- Found a vulnerability? Read [SECURITY](./SECURITY.md) first, and keep the details out of public issues.
 
 <!-- TODO(maintainers): add the community channel (chat or forum) here once it exists. -->
 
