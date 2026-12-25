@@ -8,7 +8,7 @@ body:
         Before you file: run `sema known-limits` and search for what you saw. A registered limit comes with a workaround.
         Remove API keys, tokens and private addresses from anything you paste.
 
-        提交之前：先跑 `sema known-limits`，搜一下你看到的现象。登记过的限制带有绕法。
+        提交之前：先跑 `sema known-limits`，搜一下你看到的现象。登记过的限制带有绕行办法。
         粘贴的内容里请去掉 API key、令牌和内网地址。
   - type: textarea
     id: what-happened

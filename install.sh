@@ -17,8 +17,8 @@
 #   - Sends nothing anywhere. The only traffic is the downloads listed above.
 #
 # Usage
-#   curl -fsSL https://raw.githubusercontent.com/sema-agent/sema/main/install.sh | sh
-#   curl -fsSL https://raw.githubusercontent.com/sema-agent/sema/main/install.sh | sh -s -- --region=cn --no-onboard
+#   curl -fsSL https://sema-agent.com/install.sh | sh
+#   curl -fsSL https://sema-agent.com/install.sh | sh -s -- --region=cn --no-onboard
 #   sh install.sh --help
 #
 # Everything lives in main(), called on the last line, so a download that is
@@ -79,7 +79,7 @@ usage() {
     if [ "$UI_LANG" = zh ]; then cat <<'EOF'
 Sema 安装脚本（macOS / Linux）。装进 ~/.sema，不用 sudo，不动系统的 Node。
 
-用法：sh install.sh [开关]        或    curl -fsSL https://raw.githubusercontent.com/sema-agent/sema/main/install.sh | sh -s -- [开关]
+用法：sh install.sh [开关]        或    curl -fsSL https://sema-agent.com/install.sh | sh -s -- [开关]
 
   --dry-run             只打印安装计划，不写磁盘、不下载
   --version <x>         装指定版本（缺省 latest）
@@ -102,7 +102,7 @@ EOF
     else cat <<'EOF'
 Sema installer (macOS / Linux). Installs into ~/.sema, no sudo, leaves your Node alone.
 
-Usage: sh install.sh [options]     or    curl -fsSL https://raw.githubusercontent.com/sema-agent/sema/main/install.sh | sh -s -- [options]
+Usage: sh install.sh [options]     or    curl -fsSL https://sema-agent.com/install.sh | sh -s -- [options]
 
   --dry-run             print the plan only; no disk writes, no downloads
   --version <x>         install this version (default: latest)

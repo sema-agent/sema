@@ -1,22 +1,22 @@
-# local untracked cold-start guide (never committed)
-CLAUDE.md
-
+# Dependencies and build output
 node_modules/
 dist/
-*.log
 *.tgz
-.DS_Store
+
+# Logs and temporary files
+*.log
+*.tmp
+tmp/
+
+# Local environment and credentials
 .env
 .env.*
 .npmrc
 
-# —— internal artifacts must never land here ——
-design/
-research/
-团队/
-scratchpad/
+# Local editor and assistant settings
 .claude/
-.council/
-docs/internal/
-*-VERBATIM-*
-*verbatim-capture*
+CLAUDE.md
+AGENTS.md
+.idea/
+.vscode/
+.DS_Store

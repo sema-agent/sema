@@ -5,9 +5,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        The [roadmap](https://github.com/sema-agent/sema/blob/main/ROADMAP.md) lists what is being built. If your request is already there, say what you would add to it.
+        The [roadmap](https://github.com/sema-agent/sema/blob/main/ROADMAP.md) lists what is coming. If your request is already there, say what you would add to it.
 
-        [路线图](https://github.com/sema-agent/sema/blob/main/ROADMAP.md)里写着正在做的事。如果你的需求已经在上面，请说说你想补充什么。
+        [路线图](https://github.com/sema-agent/sema/blob/main/ROADMAP.zh-CN.md)里写着接下来会有的能力。如果你的需求已经在上面，请说说你想补充什么。
   - type: textarea
     id: situation
     attributes:
@@ -35,6 +35,11 @@ body:
         - Engine (@sema-agent/core) / 引擎
         - Service (@sema-agent/server) / 服务
         - SDK
+        - Session runtime (@sema-agent/client-core) / 会话运行时
+        - Admin console / 管理台
+        - Desktop app / 桌面端
+        - Computer use / 操作电脑
+        - Web search / 网页搜索
         - Connectors / 连接器
         - Skills, plugins, mods / 技能、插件、扩展包
         - Install scripts / 安装脚本

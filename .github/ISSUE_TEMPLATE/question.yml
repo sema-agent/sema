@@ -5,10 +5,10 @@ body:
   - type: markdown
     attributes:
       value: |
-        The terminal manual ships inside the package and can be read online: [first session](https://cdn.jsdelivr.net/npm/@sema-agent/cli/manual/first-session.md), [command-line reference](https://cdn.jsdelivr.net/npm/@sema-agent/cli/manual/cli-reference.md), [settings reference](https://cdn.jsdelivr.net/npm/@sema-agent/cli/manual/settings-reference.md).
+        The docs may already have the answer: [quickstart](https://sema-agent.com/guide/quickstart/), [CLI docs](https://sema-agent.com/cli/), [all docs](https://sema-agent.com/docs/).
         Security problems do not belong here. See the [security policy](https://github.com/sema-agent/sema/blob/main/SECURITY.md).
 
-        终端手册随包发布，也能在线读，链接见上。安全问题请不要发在这里，办法见[安全策略](https://github.com/sema-agent/sema/blob/main/SECURITY.md)。
+        文档里也许已经有答案：[快速开始](https://sema-agent.com/zh/guide/quickstart/)、[终端文档](https://sema-agent.com/zh/cli/)、[全部文档](https://sema-agent.com/zh/docs/)。安全问题请不要发在这里，办法见[安全策略](https://github.com/sema-agent/sema/blob/main/SECURITY.md)。
   - type: textarea
     id: question
     attributes:

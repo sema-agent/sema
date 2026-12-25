@@ -27,9 +27,9 @@
       - Does not delete another sema it finds on PATH; it tells you about it.
 
 .EXAMPLE
-    irm https://raw.githubusercontent.com/sema-agent/sema/main/install.ps1 | iex
+    irm https://sema-agent.com/install.ps1 | iex
 .EXAMPLE
-    & ([scriptblock]::Create((irm https://raw.githubusercontent.com/sema-agent/sema/main/install.ps1))) -Region cn -DryRun
+    & ([scriptblock]::Create((irm https://sema-agent.com/install.ps1))) -Region cn -DryRun
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File install.ps1 -Uninstall
 
