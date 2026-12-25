@@ -1,0 +1,74 @@
+name: Bug report / 报告问题
+description: Something does not work the way the manual or the screen says it should. / 实际表现和手册或界面上写的不一样。
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before you file: run `sema known-limits` and search for what you saw. A registered limit comes with a workaround.
+        Remove API keys, tokens and private addresses from anything you paste.
+
+        提交之前：先跑 `sema known-limits`，搜一下你看到的现象。登记过的限制带有绕法。
+        粘贴的内容里请去掉 API key、令牌和内网地址。
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened / 发生了什么
+      description: What you did, what you saw, and what you expected instead. / 你做了什么，看到了什么，本来期待什么。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      placeholder: |
+        1. sema ...
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version / 版本
+      description: Output of `sema --version`. / `sema --version` 的输出。
+    validations:
+      required: true
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: How you installed / 安装方式
+      options:
+        - install.sh
+        - install.ps1
+        - npm install -g
+        - Other / 其他
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system / 操作系统
+      placeholder: macOS 15 arm64, Ubuntu 24.04 x64, Windows 11 ...
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model endpoint / 模型端点
+      description: The kind of endpoint and the model name. No keys. / 端点类型和模型名，不要贴密钥。
+      placeholder: OpenAI-compatible (vLLM), model xyz
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `sema doctor` / `sema doctor` 的输出
+      description: Shorten local paths if they show more than you want. / 本机路径觉得暴露太多可以截短。
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks / 确认
+      options:
+        - label: I searched `sema known-limits` and the existing issues. / 我搜过 `sema known-limits` 和已有的 issue。
+          required: true
+        - label: What I pasted contains no keys, tokens or private addresses. / 我粘贴的内容里没有密钥、令牌或内网地址。
+          required: true

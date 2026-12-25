@@ -1,0 +1,115 @@
+# Contributing
+
+[中文](#参与方式)
+
+This repository is the front door of the Sema project. It holds the install scripts, the roadmap and the issue tracker. The source repositories of the products are private today, so changes to product code cannot be sent as pull requests yet. Here is what you can do now.
+
+## Report a bug
+
+1. Run `sema known-limits` and search it for what you saw. If it is on record, the entry gives a workaround and says why it has not been fixed.
+2. If it is not there, open an issue with the **Bug report** template.
+3. Include the output of `sema --version` and `sema doctor`, your operating system, how you installed Sema and the steps that lead to the problem.
+
+Before you paste anything, remove API keys, tokens, internal addresses and anything else you would not post in public. `sema doctor` prints local paths; shorten them if they reveal more than you want.
+
+## Ask for a feature
+
+Use the **Feature request** template. Describe the situation you are in and what you are trying to get done. A concrete case is worth more than a proposed design.
+
+## Ask a question or share a trial
+
+Use the **Question** template. Notes from a first try are welcome there too: what worked, what did not, which model you connected.
+
+## Fix something in this repository
+
+Small pull requests to the install scripts (`install.sh`, `install.ps1`) and to the documents here are welcome. Two things help a lot:
+
+- **Windows.** `install.ps1` has not been run on a real Windows machine yet. Run it with `-DryRun`, then for real, and report what happened.
+- **Linux distributions** other than the common glibc ones.
+
+Keep `install.sh` POSIX `sh` (it must pass `sh -n` and run under `dash`), and keep `install.ps1` ASCII-only, because Windows PowerShell 5.1 can misread other characters in a script without a byte order mark.
+
+<!-- TODO(owner): decide the contribution terms for pull requests (for example DCO or a CLA) and state them here. -->
+The terms for outside contributions are not written down yet. Until they are, a maintainer may ask you to confirm them before a pull request is merged.
+
+## Build on Sema
+
+You do not need access to the product source for any of these. Publish under your own name and open an issue to tell us about it.
+
+- **Connectors.** A connector is an MCP server. The existing ones are Apache-2.0, and the contract is the `@sema-agent/connectors-contract` package on npm.
+- **Skills.** A folder in `.sema/skills` that teaches the agent one procedure.
+- **Plugins.** The `.claude-plugin/plugin.json` layout, installed from a marketplace, a Git repository or a folder. `sema plugin --help` lists the commands.
+- **Mods.** Extension packages that subscribe to engine events. See [Mods and extensions](https://cdn.jsdelivr.net/npm/@sema-agent/cli/manual/mods-and-extensions.md) in the manual. A mod runs code with the agent's reach, so say clearly what yours does.
+
+## Licenses
+
+- Most Sema packages are **BUSL-1.1**, a source-available license. It is not an open-source license. Personal, educational, research and other non-commercial use is free, production included. Commercial production use needs a commercial license. On **2030-07-13** the code converts to **Apache-2.0**.
+- The connectors are **Apache-2.0**. `@sema-agent/client-core` is **MIT**.
+- The license file inside each package is the one that applies to it.
+- What you build on top (a connector, a skill, a plugin, a mod) is yours, under the license you choose.
+
+## Security
+
+Do not report vulnerabilities in a public issue. See [SECURITY.md](./SECURITY.md).
+
+## Language
+
+English and Chinese are both fine in issues and pull requests.
+
+---
+
+# 参与方式
+
+本仓是 Sema 项目的前门，放着安装脚本、路线图和 issue。各产品的源码仓今天还是私有的，所以对产品代码的修改暂时没法用 pull request 提交。下面是现在就能做的事。
+
+## 报 bug
+
+1. 先跑 `sema known-limits`，在里面搜一下你看到的现象。已经登记的条目会给出绕法，也会说明为什么还没修。
+2. 没有登记的，用 **Bug report** 模板开一个 issue。
+3. 带上 `sema --version` 和 `sema doctor` 的输出、操作系统、安装方式，以及复现步骤。
+
+粘贴之前，请去掉 API key、令牌、内网地址和任何你不愿公开的内容。`sema doctor` 会打印本机路径，觉得暴露太多可以截短。
+
+## 提需求
+
+用 **Feature request** 模板。写清你所处的情形和想办成的事。一个具体的例子比一份设计方案更有用。
+
+## 提问，或者说说试用感受
+
+用 **Question** 模板。第一次试用的记录也放这里，写哪里好用、哪里不行、接的是哪个模型。
+
+## 修本仓里的东西
+
+欢迎给安装脚本（`install.sh`、`install.ps1`）和这里的文档提小的 pull request。有两件事特别需要帮手。
+
+- **Windows。** `install.ps1` 还没有在真的 Windows 机器上跑过。请先加 `-DryRun` 跑，再真装，然后把结果告诉我们。
+- **Linux 发行版**，常见的 glibc 系之外的那些。
+
+`install.sh` 要保持 POSIX `sh` 写法，过得了 `sh -n`，在 `dash` 下能跑。`install.ps1` 只用 ASCII 字符，因为 Windows PowerShell 5.1 读没有字节序标记的脚本时可能认错别的字符。
+
+<!-- TODO(属主)：定下外部贡献的条款（比如 DCO 或 CLA），写在这里。 -->
+外部贡献的条款还没有写定。在那之前，合并 pull request 前维护者可能会请你确认一下条款。
+
+## 在 Sema 上面做东西
+
+下面这些都不需要拿到产品源码。用你自己的名义发布，再开个 issue 告诉我们。
+
+- **连接器。** 连接器就是一个 MCP 服务。现有的几只是 Apache-2.0，契约在 npm 上的 `@sema-agent/connectors-contract` 包里。
+- **技能。** `.sema/skills` 下的一个目录，教代理一种做法。
+- **插件。** 用 `.claude-plugin/plugin.json` 那种目录结构，从市场、Git 仓库或本地目录安装。命令见 `sema plugin --help`。
+- **扩展包（mod）。** 订阅引擎事件的扩展。写法见手册的 [Mods and extensions](https://cdn.jsdelivr.net/npm/@sema-agent/cli/manual/mods-and-extensions.md) 一页。扩展包执行代码时够得着代理够得着的一切，请把它做什么写清楚。
+
+## 许可
+
+- Sema 的多数包是 **BUSL-1.1**，属于源码可得许可，不属于开源许可。个人、教育、研究和其他非商业用途免费，包括用在生产上。商用生产需要商业授权。**2030-07-13** 起代码转为 **Apache-2.0**。
+- 连接器是 **Apache-2.0**，`@sema-agent/client-core` 是 **MIT**。
+- 每只包以它自带的许可文件为准。
+- 你在上面做的东西（连接器、技能、插件、扩展包）归你，许可由你选。
+
+## 安全
+
+不要在公开的 issue 里报告漏洞，办法见 [SECURITY.md](./SECURITY.md)。
+
+## 语言
+
+issue 和 pull request 用中文或英文都可以。

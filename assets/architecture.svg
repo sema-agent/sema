@@ -1,82 +1,132 @@
-<svg width="960" height="640" viewBox="0 0 960 640" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sema deployment architecture: CLI and Web UI talk to a self-hosted sema server (engine core plus durable session store), which dispatches work to execution lanes; a registry/config center is an optional self-hosted component">
-  <!-- Sema deployment architecture. Single adaptive SVG: defaults tuned for
-       light backgrounds, prefers-color-scheme override for dark mode. System fonts only. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">One agent, four parts</title>
+  <desc id="arch-desc">The Brain (your model) proposes a tool call. The Signal decides: allow, ask or deny. Allowed actions run in the Hands, an execution environment you choose. The Session runs underneath all three as one line: events, checkpoints, approvals and memory are recorded in external storage, so a process can die and the session stays.</desc>
+  <!-- Light variant. architecture-dark.svg is the same drawing with the dark palette.
+       Both carry their own background, so either one stays readable on any page colour. -->
   <style>
-    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
-    .panel { fill: #f6f8fa; stroke: #d0d7de; }
-    .chip  { fill: #ffffff; stroke: #d0d7de; }
-    .h { fill: #1f2328; font-size: 17px; font-weight: 600; }
-    .t { fill: #1f2328; font-size: 14px; }
-    .s { fill: #57606a; font-size: 12.5px; }
-    .line { stroke: #8b949e; }
-    @media (prefers-color-scheme: dark) {
-      .panel { fill: #161b22; stroke: #30363d; }
-      .chip  { fill: #0d1117; stroke: #30363d; }
-      .h, .t { fill: #e6edf3; }
-      .s { fill: #9198a1; }
-      .line { stroke: #6e7681; }
-    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .card { fill: #F4F6F3; stroke: #CDD5CE; }
+    .box { fill: #FFFFFF; stroke: #CDD5CE; }
+    .sig { fill: #0F1814; stroke: #0F1814; }
+    .h { fill: #0F1814; font-size: 26px; font-weight: 700; letter-spacing: .06em; }
+    .b { fill: #0F1814; font-size: 15px; font-weight: 600; }
+    .t { fill: #3D4A44; font-size: 14.5px; }
+    .s { fill: #66736D; font-size: 14px; }
+    .note { fill: #66736D; font-size: 13px; }
+    .lane { fill: #3D4A44; font-size: 13.5px; }
+    .eyebrow { fill: #66736D; font-size: 13px; font-weight: 600; letter-spacing: .12em; }
+    .sig-h { fill: #F4F6F3; }
+    .sig-t { fill: #D5DDD8; font-size: 14px; }
+    .sig-l { fill: #F4F6F3; font-size: 14px; font-weight: 600; }
+    .sig-s { fill: #9BA8A1; font-size: 14px; }
+    .rule { stroke: #CDD5CE; }
+    .sig-rule { stroke: #33403A; }
+    .flow { stroke: #3D4A44; }
+    .flow-head { fill: #3D4A44; }
+    .flow-text { fill: #66736D; font-size: 12px; }
+    .go { stroke: #0B7D56; }
+    .go-head { fill: #0B7D56; }
+    .go-text { fill: #0B7D56; font-size: 12px; font-weight: 600; }
+    .track { stroke: #0F1814; }
+    .track-head { fill: #0F1814; }
+    .tie { stroke: #0F1814; opacity: .28; }
+    .station { fill: #F4F6F3; stroke: #0F1814; }
+    .drop { stroke: #66736D; }
+    .lamp-go { fill: #12A873; }
+    .lamp-ask { fill: #F0A81C; }
+    .lamp-stop { fill: #E5483F; }
+    .chip { fill: #FFFFFF; stroke: #CDD5CE; }
+    .chip-t { fill: #3D4A44; font-size: 13px; }
+    .chip-paused { fill: #FFF3D6; stroke: #F0A81C; }
+    .chip-paused-t { fill: #7A4800; font-size: 13px; font-weight: 600; }
   </style>
-  <defs>
-    <linearGradient id="arch-grad" x1="140" y1="0" x2="700" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#00E5FF"/>
-      <stop offset="1" stop-color="#A855F7"/>
-    </linearGradient>
-  </defs>
 
-  <!-- ── Clients ───────────────────────────────────────────────── -->
-  <rect x="180" y="40" width="200" height="60" rx="12" class="chip"/>
-  <text x="280" y="76" text-anchor="middle" class="h" font-size="15.5">CLI (sema)</text>
-  <rect x="460" y="40" width="200" height="60" rx="12" class="chip"/>
-  <text x="560" y="76" text-anchor="middle" class="h" font-size="15.5">Web UI</text>
+  <rect class="card" x="0.5" y="0.5" width="999" height="539" rx="16"/>
 
-  <path d="M 280 106 V 158" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M 280 166 l -5.5 -9 h 11 Z" fill="#00E5FF"/>
-  <path d="M 560 106 V 158" stroke="#A855F7" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M 560 166 l -5.5 -9 h 11 Z" fill="#A855F7"/>
-  <text x="425" y="140" text-anchor="middle" class="s">same sessions, either surface</text>
+  <text class="eyebrow" x="48" y="50">ONE AGENT, FOUR PARTS</text>
+  <text class="s" x="952" y="50" text-anchor="end">swap any part, keep the rest</text>
 
-  <!-- ── sema server ───────────────────────────────────────────── -->
-  <rect x="140" y="170" width="560" height="210" rx="14" class="panel" stroke="url(#arch-grad)" stroke-width="1.75"/>
-  <text x="420" y="203" text-anchor="middle" class="h">sema server</text>
-  <text x="420" y="223" text-anchor="middle" class="s">one binary, yours to run</text>
+  <!-- Brain -->
+  <rect class="box" x="48" y="76" width="272" height="236" rx="12"/>
+  <text class="h" x="72" y="122">BRAIN</text>
+  <text class="s" x="72" y="146">the part that thinks</text>
+  <path class="rule" d="M72 164H296" fill="none"/>
+  <text class="b" x="72" y="196">Your model, plugged in</text>
+  <text class="t" x="72" y="222">Any OpenAI-compatible endpoint</text>
+  <text class="t" x="72" y="243">or the Anthropic Messages API</text>
+  <text class="s" x="72" y="272">Fallback chain · model roles</text>
+  <text class="s" x="72" y="293">No bundled key, no default model</text>
 
-  <rect x="170" y="240" width="245" height="110" rx="10" class="chip"/>
-  <text x="292" y="276" text-anchor="middle" class="t" font-weight="600">engine core</text>
-  <text x="292" y="300" text-anchor="middle" class="s">agent loop · memory</text>
-  <text x="292" y="320" text-anchor="middle" class="s">multi-agent · observer</text>
+  <!-- Brain -> Signal -->
+  <text class="flow-text" x="350" y="181" text-anchor="middle">tool call</text>
+  <path class="flow" d="M328 196H364" fill="none" stroke-width="2" stroke-linecap="round"/>
+  <path class="flow-head" d="M374 196l-11-6v12Z"/>
 
-  <rect x="425" y="240" width="245" height="110" rx="10" class="chip"/>
-  <text x="547" y="276" text-anchor="middle" class="t" font-weight="600">sessions</text>
-  <text x="547" y="300" text-anchor="middle" class="s">durable store · checkpoints</text>
-  <text x="547" y="320" text-anchor="middle" class="s">suspend / resume anywhere</text>
+  <!-- Signal -->
+  <rect class="sig" x="380" y="76" width="240" height="236" rx="12" stroke-width="1.5"/>
+  <text class="h sig-h" x="500" y="122" text-anchor="middle">SIGNAL</text>
+  <text class="sig-s" x="500" y="146" text-anchor="middle">the part you control</text>
+  <path class="sig-rule" d="M404 164H596" fill="none"/>
+  <circle class="lamp-go" cx="436" cy="200" r="21" opacity=".22"/>
+  <circle class="lamp-go" cx="436" cy="200" r="13"/>
+  <circle class="lamp-ask" cx="500" cy="200" r="21" opacity=".22"/>
+  <circle class="lamp-ask" cx="500" cy="200" r="13"/>
+  <circle class="lamp-stop" cx="564" cy="200" r="21" opacity=".22"/>
+  <circle class="lamp-stop" cx="564" cy="200" r="13"/>
+  <text class="sig-l" x="436" y="243" text-anchor="middle">allow</text>
+  <text class="sig-l" x="500" y="243" text-anchor="middle">ask</text>
+  <text class="sig-l" x="564" y="243" text-anchor="middle">deny</text>
+  <text class="sig-t" x="500" y="272" text-anchor="middle">Rules + 6 permission modes</text>
+  <text class="sig-s" x="500" y="293" text-anchor="middle">A budget cap is a signal too</text>
 
-  <!-- ── Optional registry / config center ─────────────────────── -->
-  <rect x="750" y="190" width="180" height="150" rx="12" class="panel" stroke-dasharray="6 5"/>
-  <text x="840" y="238" text-anchor="middle" class="t" font-weight="600">registry /</text>
-  <text x="840" y="258" text-anchor="middle" class="t" font-weight="600">config center</text>
-  <text x="840" y="286" text-anchor="middle" class="s">optional</text>
-  <text x="840" y="304" text-anchor="middle" class="s">self-hosted too</text>
-  <path d="M 706 265 H 744" class="line" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <!-- Signal -> Hands -->
+  <text class="go-text" x="650" y="181" text-anchor="middle">allowed</text>
+  <path class="go" d="M628 196H664" fill="none" stroke-width="2" stroke-linecap="round"/>
+  <path class="go-head" d="M674 196l-11-6v12Z"/>
 
-  <!-- ── Server → execution lanes ──────────────────────────────── -->
-  <path d="M 245 386 V 432" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M 245 440 l -5.5 -9 h 11 Z" fill="#00E5FF"/>
-  <path d="M 420 386 V 432" stroke="#7A9EF8" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M 420 440 l -5.5 -9 h 11 Z" fill="#7A9EF8"/>
-  <path d="M 595 386 V 432" stroke="#A855F7" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M 595 440 l -5.5 -9 h 11 Z" fill="#A855F7"/>
+  <!-- Hands -->
+  <rect class="box" x="680" y="76" width="272" height="236" rx="12"/>
+  <text class="h" x="704" y="122">HANDS</text>
+  <text class="s" x="704" y="146">the part that acts</text>
+  <path class="rule" d="M704 164H928" fill="none"/>
+  <text class="b" x="704" y="196">Where the work runs</text>
+  <text class="lane mono" x="704" y="222">host · local-docker · e2b</text>
+  <text class="lane mono" x="704" y="243">k8s · ssh · adb</text>
+  <text class="s" x="704" y="272">Laptop, container, sandbox,</text>
+  <text class="s" x="704" y="293">remote machine, or a real phone</text>
 
-  <!-- ── Execution lanes ───────────────────────────────────────── -->
-  <rect x="140" y="444" width="560" height="130" rx="14" class="panel"/>
-  <text x="420" y="476" text-anchor="middle" class="h" font-size="15.5">execution lanes — isolated from the server</text>
-  <rect x="165" y="494" width="160" height="52" rx="10" class="chip"/>
-  <text x="245" y="525" text-anchor="middle" class="t">local shell</text>
-  <rect x="340" y="494" width="160" height="52" rx="10" class="chip"/>
-  <text x="420" y="525" text-anchor="middle" class="t">sandboxed unit</text>
-  <rect x="515" y="494" width="160" height="52" rx="10" class="chip"/>
-  <text x="595" y="525" text-anchor="middle" class="t">remote runner</text>
+  <!-- Everything lands on the session line -->
+  <g class="drop" fill="none" stroke-width="1.5" stroke-dasharray="3 5" stroke-linecap="round">
+    <path d="M184 312V384"/>
+    <path d="M500 312V384"/>
+    <path d="M816 312V384"/>
+  </g>
+  <text class="s" x="514" y="353">every step is recorded</text>
 
-  <!-- ── Caption ───────────────────────────────────────────────── -->
-  <text x="480" y="618" text-anchor="middle" class="t" font-weight="600">Everything self-hosted — no default cloud.</text>
+  <path class="tie" d="M56 392H936" fill="none" stroke-width="15" stroke-dasharray="2 14"/>
+  <path class="track" d="M48 392H938" fill="none" stroke-width="5" stroke-linecap="round"/>
+  <path class="track-head" d="M956 392l-18-9v18Z"/>
+  <g class="station" stroke-width="3">
+    <circle cx="184" cy="392" r="7.5"/>
+    <circle cx="500" cy="392" r="7.5"/>
+    <circle cx="816" cy="392" r="7.5"/>
+  </g>
+
+  <!-- Session -->
+  <text class="h" x="48" y="440">SESSION</text>
+  <text class="s" x="194" y="440">the part that remembers</text>
+  <text class="t" x="48" y="472">Events, checkpoints, approvals and memory live in external storage:</text>
+  <text class="t" x="48" y="494">plain files or your own SQL database. Processes die; the session stays.</text>
+
+  <text class="eyebrow" x="952" y="440" text-anchor="end">A TASK ENDS ONE OF FOUR WAYS</text>
+  <rect class="chip" x="613.5" y="456.5" width="94" height="28" rx="14"/>
+  <text class="chip-t mono" x="660.5" y="475" text-anchor="middle">completed</text>
+  <rect class="chip" x="715.5" y="456.5" width="71" height="28" rx="14"/>
+  <text class="chip-t mono" x="751" y="475" text-anchor="middle">failed</text>
+  <rect class="chip" x="794.5" y="456.5" width="79" height="28" rx="14"/>
+  <text class="chip-t mono" x="834" y="475" text-anchor="middle">blocked</text>
+  <rect class="chip-paused" x="881.5" y="456.5" width="71" height="28" rx="14"/>
+  <text class="chip-paused-t mono" x="917" y="475" text-anchor="middle">paused</text>
+  <text class="note" x="952" y="508" text-anchor="end">paused carries a resume token</text>
 </svg>

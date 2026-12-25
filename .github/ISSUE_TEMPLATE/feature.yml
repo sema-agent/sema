@@ -1,0 +1,42 @@
+name: Feature request / 功能需求
+description: Something you need Sema to do that it does not do today. / 你需要 Sema 做到、而它今天还做不到的事。
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The [roadmap](https://github.com/sema-agent/sema/blob/main/ROADMAP.md) lists what is being built. If your request is already there, say what you would add to it.
+
+        [路线图](https://github.com/sema-agent/sema/blob/main/ROADMAP.md)里写着正在做的事。如果你的需求已经在上面，请说说你想补充什么。
+  - type: textarea
+    id: situation
+    attributes:
+      label: Your situation / 你所处的情形
+      description: What you are trying to get done, and where Sema stops you today. A concrete case helps most. / 你想办成什么事，今天卡在哪一步。越具体越好。
+    validations:
+      required: true
+  - type: textarea
+    id: wanted
+    attributes:
+      label: What you would like / 你希望它怎样
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: What you do instead today / 现在怎么凑合
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / 相关部分
+      multiple: true
+      options:
+        - Terminal (sema) / 终端
+        - Engine (@sema-agent/core) / 引擎
+        - Service (@sema-agent/server) / 服务
+        - SDK
+        - Connectors / 连接器
+        - Skills, plugins, mods / 技能、插件、扩展包
+        - Install scripts / 安装脚本
+        - Docs / 文档
+        - Not sure / 不确定

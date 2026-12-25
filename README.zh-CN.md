@@ -1,195 +1,295 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="Sema" height="72">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+  <img src="assets/logo.svg" alt="Sema" height="72">
+</picture>
 
-**属于你自己的 Claude Code 级智能体 —— 在终端、在网页、在你自己的云上。**
+### 让 Agent 团队干活，信号握在你手里
 
-[![npm](https://img.shields.io/npm/v/%40sema-agent%2Fcli)](https://www.npmjs.com/package/@sema-agent/cli)
-[![license: BUSL-1.1](https://img.shields.io/badge/license-BUSL--1.1-blue)](#许可协议)
-[![core tests](https://img.shields.io/badge/core_tests-5%2C216_passing-brightgreen)](#为什么选-sema)
-[![terminal-bench 2.0](https://img.shields.io/badge/terminal--bench_2.0-60%2F89_(k%3D1)-orange)](./BENCHMARKS.md)
+[![npm 版本](https://img.shields.io/npm/v/@sema-agent/cli?label=%40sema-agent%2Fcli&color=0B7D56)](https://www.npmjs.com/package/@sema-agent/cli)
+[![node](https://img.shields.io/node/v/@sema-agent/cli?color=3D4A44)](https://www.npmjs.com/package/@sema-agent/cli)
+[![许可](https://img.shields.io/badge/license-BUSL--1.1%20%C2%B7%20source--available-9A5B00)](#license)
 
-<!-- HERO GIF: assets/hero.gif -->
-
-[快速上手](#快速上手) · [为什么选 Sema](#为什么选-sema) · [Benchmark](#benchmark) · [横向对比](#横向对比) · [生态导航](#生态导航) · [许可协议](#许可协议)
-
-[English](./README.md)
+[安装](#install) · [架构](#architecture) · [包与状态](#packages) · [数字](#numbers) · [许可](#license) · [路线图](./ROADMAP.md) · [English](./README.md)
 
 </div>
 
 ---
 
-## Sema 是什么
+Sema 是一套可以装在自己机器上的智能体系统。终端里直接用，服务里成批跑，也能把引擎嵌进你自己的产品。模型你自己带。什么放行、什么先问、什么不许做，你说了算。任务能停，能换台机器接着跑。
 
-Sema 是一个跑在你终端里的编码智能体:Claude Code 级的工具面、交互式 REPL、权限模式、子智能体,模型随你选。它背后的引擎是一个库 —— [`@sema-agent/core`](https://github.com/sema-agent/sema-core),同一套 agent 循环、记忆与持久化检查点,可以直接嵌进你自己的产品。整个技术栈都能自托管:一条命令,把网页端、服务端、隔离执行部署到你自己的机器或集群上,CLI 和网页共享同一个会话。
+Sema 这个词在希腊语里就是信号（σῆμα），semaphore 和 semantic 都从它来。Agent 每次动手前都要过一根信号机，信号由你打。
 
-## 一图看全貌
+<a name="install"></a>
 
-<img src="assets/overview.svg" alt="Sema 全貌:CLI、Web 界面、CI/SDK 三个前端连接同一个大脑(Server + Engine:记忆、持久化检查点、多智能体、observer、策略/人工审批),由它驱动隔离执行 —— 本地 shell、沙箱执行单元或远程 runner。可部署在你的笔记本、Docker 单机或你的 k8s 集群。" width="100%">
+## 一行装好
 
-<details>
-<summary>文字版</summary>
-
-```
-  前端层                  大脑                     执行层
-  ──────                  ────                     ──────
-  CLI (sema)  ──┐   ┌─  Server + Engine  ─┐   ┌─  本地 shell
-  Web 界面    ──┼──▶│   记忆              │──▶├─  沙箱执行单元
-  CI / SDK    ──┘   │   持久化检查点      │   └─  远程 runner
-                    │   多智能体          │
-                    │   observer 监督     │
-                    └─  策略 / 人工审批  ─┘
-
-  部署形态:你的笔记本 ── 单机(Docker)── 你的 k8s 集群
-```
-
-</details>
-
-## 快速上手
-
-### 在终端里
-
-```sh
-npm install -g @sema-agent/cli
-
-# 指向任何一个你自己掌控(或付费使用)的 OpenAI 兼容端点。
-# 也可以直接运行 `sema`,首次启动的引导向导会带你完成配置。
-export OPENAI_BASE_URL=https://your-llm-endpoint/v1
-export OPENAI_API_KEY=your-key
-
-sema "修复这个仓库里挂掉的测试"
-```
-
-就这些。不用注册账号,没有默认云端 —— 智能体在本地运行,只跟你自己配置的模型端点通信。
-
-#### 一行命令安装
-
-如果你喜欢一行命令,安装脚本做的事和上面的 npm 安装完全一样,只是多了检查(Node.js ≥ 18 检测、装后验证),别无其他:
+macOS 和 Linux：
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/sema-agent/sema/main/install.sh | sh
 ```
 
-Windows(PowerShell):
+Windows，PowerShell 5 以上：
 
 ```powershell
 irm https://raw.githubusercontent.com/sema-agent/sema/main/install.ps1 | iex
 ```
 
-#### 从旧版本升级
-
-如果 `npm install -g` 报 `EEXIST: file already exists ... bin/sema`,说明旧包(例如已废弃的 `@sema-ai/cli`)还占着 `sema` 命令。先卸载再安装,不要用 `--force`:
+npm，前提是机器上已有 Node.js 22.19 以上的 22.x，或 24 以上：
 
 ```sh
-npm rm -g @sema-ai/cli   # 或 `npm ls -g` 显示的其他旧包
 npm install -g @sema-agent/cli
 ```
 
-#### Windows 用户注意
+脚本把程序装进 `~/.sema`（Windows 是 `%LOCALAPPDATA%\Sema`）。不用 sudo，不动系统的 Node.js 和全局 npm 包，不加 `--modify-path` 就不改 shell 配置。机器上没有合用的 Node.js 时，它下载官方发行包，校验 sha256 之后解到自己的目录里。除了这些下载，它不向任何地方发东西。
 
-- **环境要求**:Node.js ≥ 18(`winget install OpenJS.NodeJS.LTS` 或 [nodejs.org](https://nodejs.org/en/download) 官方安装器)+ PowerShell 5+。
-- **执行策略**:PowerShell 里 `sema` 会解析到 `sema.ps1` shim,Windows 10/11 客户端默认的 `Restricted` 策略会报 "running scripts is disabled"。三选一即可解决:改用 `cmd.exe`(走 `sema.cmd`)、在 PowerShell 里显式调用 `sema.cmd`、或执行 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`。(`irm ... | iex` 管道安装不受影响 —— 它在内存中执行。)
-- **PATH**:用标准 Node.js 安装器则无需任何操作(`%APPDATA%\npm` 已在 `PATH` 里)。便携版 Node、nvm-windows 或自定义 prefix 用户:把 `npm config get prefix` 输出的目录加进 `PATH` —— 注意 Windows 上命令 shim 就落在 prefix 根目录本身,不在 `prefix\bin` 下。
-- **环境变量**用 PowerShell 语法(上文的 `export` 写法只适用于 POSIX shell):
-
-  ```powershell
-  $env:OPENAI_BASE_URL = "https://your-llm-endpoint/v1"
-  $env:OPENAI_API_KEY  = "your-key"
-  ```
-
-  (`cmd.exe` 里用:`set OPENAI_API_KEY=your-key`。)
-- **企业代理 / 镜像源**:镜像源同步新版本可能滞后。装不到最新版时,加上 `--registry=https://registry.npmjs.org`。
-
-### 在你自己的云上
-
-想让同一个智能体跑在一个 URL 后面 —— 网页界面、持久会话、手机上点审批、隔离执行?一条命令把整栈部署到你自己的机器或集群(Docker 单机或 Kubernetes):**[sema-agent/sema-deploy](https://github.com/sema-agent/sema-deploy)**。
-
-<img src="assets/architecture.svg" alt="Sema 部署架构:CLI 与 Web 界面通过自托管的 sema server(引擎内核 + 持久会话存储)共享会话,由 server 把工作分发到隔离执行通道 —— 本地 shell、沙箱执行单元或远程 runner;registry/config center 是可选的、同样自托管的组件。全部自托管,没有默认云端。" width="100%">
-
-部署完,把 CLI 指向**你自己的**部署地址 —— 没有默认端点,地址永远由你显式传入:
+可以先读再跑。整个脚本包在一个函数里，最后一行才调用，下载中途断掉时半截脚本什么也不会执行。
 
 ```sh
-sema cloud login --registry https://sema.your-domain.example
+curl -fsSL https://raw.githubusercontent.com/sema-agent/sema/main/install.sh -o install.sh
+less install.sh
+sh install.sh --dry-run     # 只打印计划，磁盘一个字节都不写
+sh install.sh
 ```
 
-## 为什么选 Sema
+| 开关 | 作用 |
+|---|---|
+| `--dry-run` | 只打印安装计划和将要执行的命令 |
+| `--region=cn` | 用 npmmirror 的 npm 镜像和 Node.js 镜像；缺省 `auto` 会探测后自己选 |
+| `--version <x>` | 装指定版本 |
+| `--uninstall` | 删除程序；`~/.sema` 里的配置和会话保留 |
+| `--help` | 列出全部开关和环境变量 |
 
-### Claude Code 级体验
+实测过的范围：`install.sh` 在 macOS arm64 上跑通。Linux x64、arm64（glibc）走同一段代码；Alpine 和 Termux 要自备 Node.js 再加 `--use-system-node`。`install.ps1` 照着 shell 脚本写成，还没有在真的 Windows 机器上跑过，请先加 `-DryRun` 看计划，再[把结果告诉我们](https://github.com/sema-agent/sema/issues/new/choose)。Windows 上 Bash 工具需要 Git for Windows。
 
-CLI 对着真实的 Claude Code 体验逐项打造并持续校验:流式 REPL、斜杠命令面板、`@file` 文件提及、`/permissions` / `/model` / `/effort` 交互面板、`Shift+Tab` 循环切换权限模式、`Ctrl-B` 后台运行、暂存提示词、一键唤起 `$EDITOR` —— 全部由真 PTY 终端测试覆盖,不止是组件快照。terminal-bench 2.0 上,引擎在我们的自托管评测中拿到 **60/89**(具体条件与方差见 [Benchmark](#benchmark) —— 我们公开完整方法论)。
+## 装完三步
 
-### 完全属于你
+1. **运行 `sema`。** 首次启动会进向导。选语言和主题，然后接上你自己的模型，要模型 ID、base URL、API key 三样。任何 OpenAI 兼容端点都行，Anthropic Messages API 也行。Sema 不带密钥，也没有默认模型。
+2. **信任这个目录。** Sema 会问能不能在当前目录里干活。这一屏默认选中的是退出，要先把焦点移到信任那一项再回车。
+3. **交给它一件事。** 直接打字说要做什么。它要改文件或跑命令时，会把请求摆出来等你答复。写脚本或接管道时用 `sema -p "你的提示"`，跑一次就退出。
 
-模型自带、基础设施自带。Sema 支持任何 OpenAI 兼容端点和 Anthropic API —— 不绑定任何 API key,不强制注册。也没有任何 phone-home:除非你主动配置,否则没有一个字节离开你的机器。
+`sema doctor` 会打印版本、安装路径和没通过的检查。从 Claude Code 过来的话，`sema import` 能把数据带过来；指令文件（`CLAUDE.md`）、设置文件、插件和 hooks，Sema 读的是同一套。
 
-### 生产级成熟度
+<a name="architecture"></a>
 
-这不是一个周末攒出来的聊天接口套壳。全栈的数字:
+## 一个 Agent，拆成四件
+
+今天最能打的那几套 agent harness 是租来的。模型、循环、会话记录、控制面都在别人手里。Sema 把同一个级别的 harness 做成你装得走的软件，四件里的每一件都能拆下来换掉。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
+  <img src="assets/architecture.svg" alt="一个 Agent 拆成四件。大脑（你的模型）提出一次工具调用，信号机裁决放行、先问或拒绝，放行的动作交给双手，也就是你选的执行环境。会话是贯穿底部的一条线，每一步都记在外部存储里。" width="100%">
+</picture>
+
+图里的字是英文，对照如下。上面一排从左到右是大脑、信号、双手。大脑提出工具调用，信号机裁决，放行的才交给双手去做。底下那条线是会话，三件事的每一步都记在这条线上。右下角是任务的四种结局。
+
+| 部件 | 它是什么 | 在 Sema 里 |
+|---|---|---|
+| **大脑** Brain | 会想的那部分 | 模型是注入的。任何 OpenAI 兼容端点或 Anthropic Messages API 都能接，带回退链和模型角色。不带密钥，没有默认模型。 |
+| **双手** Hands（Env） | 会做的那部分 | 执行环境可换，有 `host`、`local-docker`、`e2b`、`k8s`、`ssh`，还有接真手机的 `adb`。 |
+| **会话** Session | 记下来的那部分 | 事件、检查点、审批、记忆都落在外部存储里，可以是文件，也可以是你自己的 SQL 库。进程可以死，会话还在。 |
+| **信号** Signal | 管着的那部分 | 每次动手前先过闸，闸只有三种回答，放行、先问、拒绝。规则加六档权限模式来定。预算上限也是一种信号。 |
+
+## 拆开之后，能停、能续、能换、能扩
+
+- **能停。** 任务在审批、预算上限、检查点处停下，结局写成 `paused`，带着续跑的凭证。停着的任务不占任何进程。
+- **能续。** 换个进程、换个副本、换台机器，从同一个检查点接着跑。服务端要用 SQL 存储才成立。
+- **能换。** 换模型，换执行环境，别的不用动。
+- **能扩。** 用 SQL 存储时服务副本没有状态，想开几个开几个，任何副本都能接任何会话。
+
+任务的结局只有四种，`completed`、`failed`、`blocked`、`paused`，没有第五种。
+
+## 往上叠，编排四层
+
+一个 Agent 不够用的时候，往上加一层。
+
+1. **子代理。** 一次任务之内，把一段活交给另一个上下文干净的代理。它交回报告，花费并进父任务。*已有。*
+2. **队友。** 有名字、有收件箱的代理。它们共用一张任务清单，互相发消息。*已有。*
+3. **工作流。** 确定的流程，带运行记录。中途失败的从断点续，做完的成员不重跑，整棵树共用一只花费上限。*已有；续跑限原会话。*
+4. **对端。** 别的系统、别的公司的代理，走 A2A，像找同事一样调用。*已有；接收外来 A2A 缺省关闭。*
+
+四层之外还有旁观代理。它不干活，只看着正在跑的代理，发现跑偏就提醒一句。它在引擎里以库接口提供。
+
+*正在做的：* 让一队代理的运行看得清楚，谁在做、做到哪、花了多少。多代理跑到一半遇到重启，整队完整续跑今天还做不到。
+
+## 往深记，记忆五层
+
+1. **眼前。** 这一轮的上下文窗口。*已有。*
+2. **这一场。** 会话记录。窗口快满时自动压缩，长任务不丢线索。*已有。*
+3. **规矩。** 指令文件，有项目的、你个人的、组织下发的，比如 `CLAUDE.md` 和 `AGENTS.md`。*已有。*
+4. **长久。** 记忆引擎，按作用域存取，后端可换。模型自己能搜、能写。*已有。*
+5. **本事。** 做顺手的事沉淀成技能，下次复用。模型可以提议新技能，人审过才生效。*已有；提议是引擎接口。*
+
+*正在做的：* 完整的作用域分层（组织、个人、项目），每条记忆有出处，能纠正，能删除。跨设备同步已经有，但缺省关着，因为已知在某些情况下会丢记忆。这条限制登记为 `KL0962`。
+
+<a name="packages"></a>
+
+## 今天就能装的包
+
+下面这些都在公开的 npm 仓库里。版本一栏是从 npm 现读的。
+
+| 包 | 是什么 | 许可 | 版本 | 状态 |
+|---|---|---|---|---|
+| [`@sema-agent/cli`](https://www.npmjs.com/package/@sema-agent/cli) | 终端，命令是 `sema`。交互界面、斜杠命令、权限模式、子代理、后台任务、工作流、插件 | BUSL-1.1 | ![版本](https://img.shields.io/npm/v/@sema-agent/cli?label=) | 已发布 |
+| [`@sema-agent/core`](https://www.npmjs.com/package/@sema-agent/core) | 引擎，以库交付。循环、工具、MCP、记忆、压缩、检查点、多代理、工作流、安全闸 | BUSL-1.1 | ![版本](https://img.shields.io/npm/v/@sema-agent/core?label=) | 已发布 |
+| [`@sema-agent/server`](https://www.npmjs.com/package/@sema-agent/server) | 服务，把引擎接成 HTTP 和 SSE。无状态副本，状态放外部 SQL，六种执行车道 | BUSL-1.1 | ![版本](https://img.shields.io/npm/v/@sema-agent/server?label=) | npm 包已发布；容器镜像暂停发布 |
+| [`@sema-agent/sdk`](https://www.npmjs.com/package/@sema-agent/sdk) | 调用服务的 TypeScript 客户端，零运行时依赖 | BUSL-1.1 | ![版本](https://img.shields.io/npm/v/@sema-agent/sdk?label=) | 已发布 |
+| [`@sema-agent/connectors`](https://www.npmjs.com/package/@sema-agent/connectors) | MCP 连接器与启动器。现有三只：[GitHub](https://www.npmjs.com/package/@sema-agent/connector-github)、[Gitea](https://www.npmjs.com/package/@sema-agent/connector-gitea)、[浏览器](https://www.npmjs.com/package/@sema-agent/connector-browser) | Apache-2.0 | ![版本](https://img.shields.io/npm/v/@sema-agent/connectors?label=) | 已发布 |
+| [`@sema-agent/client-core`](https://www.npmjs.com/package/@sema-agent/client-core) | 终端、网页、桌面三端共用的会话运行时 | MIT | ![版本](https://img.shields.io/npm/v/@sema-agent/client-core?label=) | 已发布 |
+
+`@sema-agent` 名下一共 20 只包，其余是配套件，比如配置契约、基础类型、连接器契约。
+
+不在 npm 上的：
+
+| 产品 | 是什么 | 状态 |
+|---|---|---|
+| 管理台 | 自己部署的网页控制台，有配置中心、舰队编排、登录授权、网页会话 | 随自部署安装器装；没有公开演示地址 |
+| 自部署安装器（`sema-up`） | 在单机 Docker 或 Kubernetes 上装全栈，随 server 包发 | 它依赖的容器镜像有一部分暂停发布，今天从零装不到底 |
+| 桌面端 | 与网页共用一套会话界面的桌面应用 | **预览**，没有公开下载 |
+| 操作电脑 | 让代理看屏幕、点击、输入，支持 macOS、Windows、Linux，由桌面端承载 | **预览** |
+
+<a name="numbers"></a>
+
+## 数字，谁都能复核
+
+2026-12-25 量自公开的 npm 仓库。日期按北京时间（UTC+8）算。
 
 | | |
 |---:|---|
-| **5,216** | 核心引擎公开树测试全绿 |
-| **80+** | 覆盖 CLI 的真 PTY 终端测试套件 |
-| **38+** | 引擎设计文档引用的研究论文 |
-| **340+** | 全栈累计发布版本数 |
+| **2,324** | 个版本，发在 `@sema-agent` 名下的 20 只包里 |
+| **166** | 天，从 2026-07-13 首次发布到量取当天，首尾都算 |
+| **118** | 天连续每天都有发布，到量取当天没有断 |
 
-引擎内部:持久化检查点(任务可以在一个副本上挂起、在另一个副本上恢复)、带防篡改决策绑定的人工审批(HITL)、长期记忆、多智能体 workflow,以及监督运行中智能体的 observer 层。
+平均每天 14 个版本，166 天里有 165 天发过版。这里数的是版本，比发布的次数多，因为引擎的几只包用同一个版本号一起发。其中 390 个是预发布版。
 
-### 想上云,随时上
+查一只包：
 
-终端里跑的引擎,和服务端跑的是同一个。会话在 CLI 里开始,到网页上接着聊 —— 是同一个会话,不是同步的把戏。执行拆分为隔离单元:文件和 shell 操作发生在沙箱里,而不是你的服务器上。任务不怕断线:合上笔记本,任务继续跑,重连后进度追上来。
+```sh
+npm view @sema-agent/core time --json     # 每个版本和它的发布时间
+```
 
-## Benchmark
+<details>
+<summary>自己把三个数重量一遍（Node.js 22 以上，不装任何依赖）</summary>
 
-受控对照 —— 同机、同模型、同 harness,自托管:
+```sh
+node --input-type=module <<'EOF'
+const names = `cli core server sdk client-core settings-schema mods-kernel primitives
+  core-stores-sql wiki-gate tool-batch-summaries memory-control-plane-conformance
+  connectors connectors-contract connector-github connector-gitea connector-browser
+  local-host agent-types registry-core`.split(/\s+/);
+const day = (t) => new Date(Date.parse(t) + 8 * 3600e3).toISOString().slice(0, 10); // UTC+8
+const days = new Set();
+let versions = 0;
+for (const name of names) {
+  const doc = await (await fetch(`https://registry.npmjs.org/@sema-agent%2f${name}`)).json();
+  for (const [key, time] of Object.entries(doc.time)) {
+    if (key === 'created' || key === 'modified') continue;
+    versions += 1;
+    days.add(day(time));
+  }
+}
+const sorted = [...days].sort();
+const at = (s) => Date.parse(s) / 864e5;
+let streak = 1;
+while (days.has(new Date((at(sorted.at(-1)) - streak) * 864e5).toISOString().slice(0, 10))) streak += 1;
+console.log({
+  packages: names.length,
+  versions,
+  firstPublish: sorted[0],
+  lastPublish: sorted.at(-1),
+  daysFromFirstToLast: at(sorted.at(-1)) - at(sorted[0]) + 1,
+  daysWithAPublish: days.size,
+  currentStreakDays: streak,
+});
+EOF
+```
 
-| Agent | 最好成绩 | 条件 |
-|---|---|---|
-| **Sema(引擎 v1.261)** | **60/89(67.4%)** | terminal-bench 2.0 全量 89 题,deepseek-v4-pro,k=1 单次运行,自托管 Harbor harness |
-| Claude Code v2.1.201(同模型同 harness,我们自跑) | 54/89(60.7%) | 三轮取最佳,机器/模型/数据集完全一致 |
-| Sema 近期版本稳定区间 | 54–60/89 | k=1 单腿自然方差 ±3–4 |
+晚于量取日再跑，数只会更大。
 
-诚实的小字:以上是**自报的单次运行(k=1)**数字 —— 60 是峰值样本,54–60 是近期区间。Claude Code 那一行是**我们自己**在完全一致的机器+模型+harness 上跑 CC v2.1.201 得到的(同条件公平对照,但不是 Anthropic 官方数字)。terminal-bench 官方榜单每题取 **≥5 次运行的均值** —— 口径不同,请勿把我们的单次成绩与官方榜直接对比。官方榜参考分数、完整方法论,以及复现(或推翻)我们所需的一切:**[BENCHMARKS.md](./BENCHMARKS.md)**。
+</details>
 
-## 横向对比
+## 做不到的，先登记在册
 
-| | Sema | Claude Code |
-|---|---|---|
-| 源码 | 引擎与部署栈源码公开(BUSL-1.1,source-available);CLI 以 npm 包分发 | 闭源 |
-| 模型 | 任何 OpenAI 兼容端点,或 Anthropic API | Anthropic 系模型 |
-| 云 | 自托管,一条命令,CLI 与网页共享会话 | 托管云(claude.ai) |
-| 引擎作为库 | 是 —— `@sema-agent/core` | Agent SDK |
+Sema 自带一本已知限制的清单。每一条写明现象、什么情况下触发、怎么绕过、为什么还没修。
 
-第三方各格以其公开文档为准。完整功能矩阵(含 opencode、Kimi CLI,每格附出处链接)见 **[COMPARISON.md](./COMPARISON.md)**。
+```sh
+sema known-limits              # 整张清单
+sema known-limits KL0962       # 看一条
+sema known-limits --json       # 给脚本用
+```
 
-## 生态导航
+比如 `KL0962`，标题是 Memory sync can lose memories, so it stays off until you confirm it，意思是记忆同步会丢记忆，所以在你确认之前一直关着。2026-12-25 当天的最新版里登记了 950 条。数一数你装的那一版：
 
-| 仓库 | 是什么 | 状态 |
-|---|---|---|
-| [sema-agent/sema](https://github.com/sema-agent/sema) | 本仓 —— `sema` CLI 的家:发布、文档、issue;生态入口 | 已公开 |
-| [sema-agent/sema-core](https://github.com/sema-agent/sema-core) | 智能体引擎,以 [`@sema-agent/core`](https://www.npmjs.com/package/@sema-agent/core) 发布 | 已公开 |
-| [sema-agent/sema-deploy](https://github.com/sema-agent/sema-deploy) | 一条命令自托管部署(Docker 单机或 k8s) | 已公开 |
-| sema-service | 服务端与编排层 | 即将公开 |
-| sema-web | 网页前端 | 即将公开 |
+```sh
+sema known-limits --json | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).count"
+```
 
-## 参与开发
+<a name="license"></a>
 
-`sema` CLI 以 npm 包 [`@sema-agent/cli`](https://www.npmjs.com/package/@sema-agent/cli) 分发(BUSL-1.1),其源码树目前不在本仓公开 —— 本仓是 CLI 的发布、文档与 [issue](https://github.com/sema-agent/sema/issues) 主页。CLI 由真 PTY 终端测试持续校验:没有真实终端覆盖的 UI 改动不算完成。
+## 今天源码可得，到期转 Apache-2.0
 
-引擎在 [sema-core](https://github.com/sema-agent/sema-core) 开放开发,部署工具链在 [sema-deploy](https://github.com/sema-agent/sema-deploy)。
+- **多数包是 BUSL-1.1。** Business Source License 属于源码可得（source-available）许可，不属于开源许可，本项目也不自称开源。
+- **免费**用于个人、教育、研究和其他非商业用途，包括用在生产上。
+- **商用生产需要商业授权。**
+- **2030-07-13** 起，BUSL-1.1 的代码自动转为 Apache-2.0。
+- **连接器是 Apache-2.0**，**`@sema-agent/client-core` 是 MIT**，现在就是。
 
-## 许可协议
+每只包以它自带的许可文件为准，`npm view @sema-agent/<包名> license` 能查到是哪一种。本仓的 [LICENSE](./LICENSE) 是终端那只包的 BUSL-1.1 全文。
 
-[BUSL-1.1](./LICENSE):
+<!-- TODO(属主)：公布商业授权的联系地址后，替换下面这句话。 -->
+要谈商业授权，请开一个[提问 issue](https://github.com/sema-agent/sema/issues/new/choose)，只写想谈授权即可。联系地址公布后会替换这句话。
 
-- 个人、教育、研究及其他非商业用途 **免费**。
-- **商业生产使用需要商业授权** —— 详见 [LICENSE](./LICENSE),或开 issue 联系我们。
-- **2030-07-13 起自动转为 Apache-2.0。**
+## 今天公开了什么，还没公开什么
 
-## Star History
+今天公开的：
 
-[![Star History Chart](https://api.star-history.com/svg?repos=sema-agent/sema&type=Date)](https://star-history.com/#sema-agent/sema&Date)
+- 上表里的 npm 包。任何人都能安装、查看包里的内容，并按所写的许可运行。
+- 本仓，有安装脚本、路线图和 issue。
+- 终端手册。它随包发布，也能在线读，见[文档](#docs)。
+- 模型目录数据，在 [sema-agent/sema-model-catalog](https://github.com/sema-agent/sema-model-catalog)。
+
+今天还没公开的：
+
+- 各产品的源码仓。它们是私有的。
+- 服务的容器镜像。已暂停发布，现有的标签是旧版。
+- 管理台和网页端。没有公开的安装方式，也没有公开演示。
+- 桌面端和操作电脑。都是预览，没有公开下载。
+- 文档站。地址还没有公布。
+
+以上任何一项有变化，会在本仓宣布。这里不给日期。
+
+## 怎么参与
+
+- **报 bug、提需求。** 用 [issue 模板](https://github.com/sema-agent/sema/issues/new/choose)。先跑一下 `sema known-limits`，你碰到的那件事可能已经登记在册，还带着绕法。
+- **写连接器。** 连接器是 MCP 服务，许可是 Apache-2.0。契约在 [`@sema-agent/connectors-contract`](https://www.npmjs.com/package/@sema-agent/connectors-contract) 这只包里。
+- **写技能。** 技能是 `.sema/skills` 下的一个目录，教代理一种做法。
+- **写插件和扩展包。** 插件用 `.claude-plugin/plugin.json` 那种目录结构，可以从市场、Git 仓库或本地目录安装。扩展包（mod）订阅引擎的事件，写法见手册的 [Mods and extensions](https://cdn.jsdelivr.net/npm/@sema-agent/cli/manual/mods-and-extensions.md) 一页。扩展包会执行代码，只装你信得过的。
+- **试用后说一声。** 哪里好用、哪里不行、接的是哪个模型，几句话就有用。用提问模板就行。
+
+细节在 [CONTRIBUTING.md](./CONTRIBUTING.md)。报告安全漏洞的办法在 [SECURITY.md](./SECURITY.md)。
+
+<!-- TODO(属主)：社区渠道（群或论坛）有了之后写在这里。 -->
+
+<a name="docs"></a>
+
+## 文档
+
+<!-- TODO(属主)：文档站地址发布后，替换下面这句话。 -->
+文档站地址发布后更新在这里。
+
+在那之前，`@sema-agent/cli` 包里自带的终端手册可以在线读（英文）：
+
+- [第一次会话](https://cdn.jsdelivr.net/npm/@sema-agent/cli/manual/first-session.md)
+- [审批一次工具调用](https://cdn.jsdelivr.net/npm/@sema-agent/cli/manual/approve-a-tool.md)
+- [不开交互界面运行](https://cdn.jsdelivr.net/npm/@sema-agent/cli/manual/run-without-the-screen.md)
+- [连到你自己的引擎](https://cdn.jsdelivr.net/npm/@sema-agent/cli/manual/connect-to-your-engine.md)
+- [命令行参考](https://cdn.jsdelivr.net/npm/@sema-agent/cli/manual/cli-reference.md)
+- [设置参考](https://cdn.jsdelivr.net/npm/@sema-agent/cli/manual/settings-reference.md)
+
+同样的页面也在已装包的 `manual/` 目录里。接下来可以看 [ROADMAP.md](./ROADMAP.md)，那里写着已经有的、正在做的和要做到的。
 
 ---
 
-*Claude Code 是 Anthropic 的产品。Sema 是独立项目,与 Anthropic 无关联、未获其背书;提及该名称仅用于指明对比对象。*
+*Claude Code 是 Anthropic 的产品。Sema 是独立项目，与 Anthropic 没有隶属关系，也未获其背书。*

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="64" viewBox="0 0 180 64" role="img" aria-label="Sema">
+  <title>Sema</title>
+  <!-- The mark is a railway semaphore: a mast with a raised arm, the "proceed" aspect.
+       This file is for dark backgrounds; logo.svg is the same drawing for light ones. -->
+  <defs>
+    <mask id="pivot" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+      <rect width="48" height="48" fill="#fff"/>
+      <circle cx="15.5" cy="22" r="4.2" fill="#000"/>
+    </mask>
+  </defs>
+  <g transform="translate(4 2) scale(1.25)">
+    <g mask="url(#pivot)">
+      <rect x="13" y="13" width="5" height="30" rx="2.5" fill="#E6ECE8"/>
+      <g transform="rotate(-40 15.5 22)" fill="#3DD598">
+        <path d="M12 17.5H31V26.5H12a1.5 1.5 0 0 1-1.5-1.5V19a1.5 1.5 0 0 1 1.5-1.5Z"/>
+        <path d="M34.5 17.5H38a1.5 1.5 0 0 1 1.5 1.5V25a1.5 1.5 0 0 1-1.5 1.5H34.5Z"/>
+      </g>
+    </g>
+    <rect x="7" y="40" width="17" height="4" rx="2" fill="#E6ECE8"/>
+    <circle cx="15.5" cy="22" r="3.2" fill="none" stroke="#E6ECE8" stroke-width="2"/>
+  </g>
+  <text x="62" y="53" textLength="112" lengthAdjust="spacingAndGlyphs" fill="#E6ECE8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="42" font-weight="700">Sema</text>
+</svg>
