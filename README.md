@@ -192,7 +192,7 @@ The docs are a matrix: 61 feature modules down the side, one column per product.
 | Run it for a team | [Deploy and operate](https://sema-agent.com/deploy/) · [Admin console](https://sema-agent.com/console/) · [Enterprise](https://sema-agent.com/enterprise/) |
 | Find a feature across products | [Docs matrix](https://sema-agent.com/docs/) |
 
-Topics that span products: [Extend and customize](https://sema-agent.com/extend/overview/) · [Security, privacy and compliance](https://sema-agent.com/security/) · [Multi-agent and automation](https://sema-agent.com/multi-agent/) · [Approvals and human takeover](https://sema-agent.com/human-in-the-loop/) · [Reliability and long-running work](https://sema-agent.com/reliability/) · [Topic guides](https://sema-agent.com/guides/)
+Topics that span products: [Orchestration](https://sema-agent.com/orchestration/) · [Enterprise administration](https://sema-agent.com/enterprise/overview/) · [Extend and customize](https://sema-agent.com/extend/overview/) · [Security, privacy and compliance](https://sema-agent.com/security/) · [Multi-agent and automation](https://sema-agent.com/multi-agent/) · [Approvals and human takeover](https://sema-agent.com/human-in-the-loop/) · [Reliability and long-running work](https://sema-agent.com/reliability/) · [Topic guides](https://sema-agent.com/guides/)
 
 ## Roadmap
 
