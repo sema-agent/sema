@@ -120,7 +120,7 @@ sema                # 开始干活
 | **SDK** | 调用服务的 TypeScript 客户端，零运行时依赖 | 已发布 | [`@sema-agent/sdk`](https://www.npmjs.com/package/@sema-agent/sdk) ![版本](https://img.shields.io/npm/v/@sema-agent/sdk?label=&color=17191d) | [SDK](https://sema-agent.com/zh/sdk/) |
 | **会话运行时** | Sema 各个客户端共用的会话逻辑：对话记录和可操作的审批卡 | 已发布 | [`@sema-agent/client-core`](https://www.npmjs.com/package/@sema-agent/client-core) ![版本](https://img.shields.io/npm/v/@sema-agent/client-core?label=&color=17191d) | [会话运行时](https://sema-agent.com/zh/runtime/) |
 | **连接器** | 通过 MCP 把 GitHub、Gitea 和浏览器变成代理的工具 | 已发布 | [`@sema-agent/connectors`](https://www.npmjs.com/package/@sema-agent/connectors) ![版本](https://img.shields.io/npm/v/@sema-agent/connectors?label=&color=17191d) | [连接器](https://sema-agent.com/zh/connectors/) |
-| **操作电脑** | 让代理在你批准的应用里点击和输入 | 预览 | 由桌面端承载 | [操作电脑](https://sema-agent.com/zh/apps/computer-use/) |
+| **操作电脑** | 让代理在桌面应用里点击和输入 | 预览 | 由桌面端承载 | [操作电脑](https://sema-agent.com/zh/apps/computer-use/) |
 | **网页搜索** | `WebSearch` 工具，搜索服务由你选 | 已发布 | 终端里运行 `/websearch` | [网页搜索](https://sema-agent.com/zh/cli/web-search/) |
 | **网页端** | 在浏览器里跟进会话、处理审批 | 预览 | 尚未公开分发 | [网页端](https://sema-agent.com/zh/apps/web-client/) |
 | **安装器** | 用 `sema-up` 规划并执行单机或集群部署 | 已发布 | 包含在 `@sema-agent/server` 里 | [部署](https://sema-agent.com/zh/deploy/) |
