@@ -13,7 +13,7 @@
 [![node](https://img.shields.io/node/v/@sema-agent/cli?color=17191d)](https://www.npmjs.com/package/@sema-agent/cli)
 [![license](https://img.shields.io/badge/license-BUSL--1.1%20%C2%B7%20source--available-17191d)](#license)
 
-[Website](https://sema-agent.com/) · [Docs](https://sema-agent.com/docs/) · [Install](#install) · [Extend](#extend) · [Products](#products) · [Roadmap](./ROADMAP.md) · [中文](./README.zh-CN.md)
+[Website](https://sema-agent.com/) · [Docs](https://sema-agent.com/docs/) · [Install](#install) · [Extend](#extend) · [Products](#products) · [Repositories](#related-repositories) · [Roadmap](./ROADMAP.md) · [中文](./README.zh-CN.md)
 
 </div>
 
@@ -33,10 +33,15 @@ macOS and Linux:
 curl -fsSL https://sema-agent.com/install.sh | sh
 ```
 
-Windows PowerShell. This script has not been run on a real Windows machine yet, so preview it first, or use npm:
+Windows PowerShell. This script has not been run on a real Windows machine yet, so preview it first, or use npm. This prints the plan and changes nothing:
 
 ```powershell
-& ([scriptblock]::Create((irm https://sema-agent.com/install.ps1))) -DryRun   # print the plan only
+& ([scriptblock]::Create((irm https://sema-agent.com/install.ps1))) -DryRun
+```
+
+This installs it:
+
+```powershell
 irm https://sema-agent.com/install.ps1 | iex
 ```
 
@@ -46,19 +51,23 @@ Or with npm, on Node.js 22.19+ (22.x) or 24+:
 npm install -g @sema-agent/cli
 ```
 
-The scripts install into your user folder. They need no sudo, leave your system Node.js alone, and download a private copy of Node.js if yours is missing or too old. On macOS and Linux, `curl -fsSL https://sema-agent.com/install.sh | sh -s -- --dry-run` prints the plan and changes nothing. If the script says its folder isn't on your `PATH`, add the line it prints and open a new terminal.
+The scripts install into your user folder. They need no sudo, leave your system Node.js alone, and download a private copy of Node.js if yours is missing or too old. If the script says its folder isn't on your `PATH`, add the line it prints and open a new terminal. To see the plan first on macOS or Linux, without changing anything:
+
+```sh
+curl -fsSL https://sema-agent.com/install.sh | sh -s -- --dry-run
+```
 
 To check the installation, run `sema --version`. Every option is on the [install page](https://sema-agent.com/install/).
 
 ## Your first 30 seconds
 
-```sh
-sema onboard        # set up once: connect a model
-cd your-project
-sema                # start working
-```
+`sema onboard` connects a model, and you do it only once. The other two start Sema in your project. Run them one at a time, and replace `your-project` with a folder of your own:
 
-Run these one at a time, and replace `your-project` with a folder of your own.
+```sh
+sema onboard
+cd your-project
+sema
+```
 
 1. **Set up with `sema onboard`.** The [setup wizard](https://sema-agent.com/cli/setup-wizard/) connects your model. Pick a provider, paste its API key and select a model, or enter any OpenAI-compatible or Anthropic Messages API endpoint. `✓ ok` means the model answered. You can press Enter through the other steps. The wizard ends by starting Sema in the current folder; if that isn't your project, choose "No, exit" and carry on with the next command.
 2. **Trust the folder.** The cursor starts on "No, exit". Move to "Yes, I trust this folder" and press Enter.
@@ -169,34 +178,6 @@ Each name links to its docs page. The [package index](https://sema-agent.com/pac
 
 </details>
 
-## Related repositories
-
-Each product is developed in its own repository. This one, `sema`, is the front door.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/map-dark.svg">
-  <img src="assets/brand/map-light.svg" alt="System map of the 15 repositories besides this one. Clients: sema-cli, sema-client-core, sema-web-client and sema-desktop. Signal: sema-web-admin. Brain: sema-core and sema-server. Context: its stores ship in sema-core. Env: sema-connectors, sema-computer-use and the planned sema-websearch. Tools: sema-sdk, sema-settings-schema, sema-deploy, sema-model-catalog and sema-test." width="100%">
-</picture>
-
-| Repository | Purpose | Distribution | Status |
-| --- | --- | --- | --- |
-| **[sema](https://github.com/sema-agent/sema)** | **Install Sema Agent on your own machines and run it in a terminal, as a service or inside your product.** | **Install scripts** | **Stable** |
-| [sema-cli](https://github.com/sema-agent/sema-cli) | Run a coding agent in your terminal and approve what it does. | `@sema-agent/cli` + 2 more | Stable |
-| [sema-core](https://github.com/sema-agent/sema-core) | Embed the agent loop in a TypeScript application and supply your own model, storage and tools. | `@sema-agent/core` + 6 more | Stable |
-| [sema-server](https://github.com/sema-agent/sema-server) | Run the engine as an HTTP service with streaming events and external session storage. | `@sema-agent/server` | Stable |
-| [sema-sdk](https://github.com/sema-agent/sema-sdk) | Call the service from a TypeScript backend, stream events and respond to approval requests. | `@sema-agent/sdk` | Stable |
-| [sema-client-core](https://github.com/sema-agent/sema-client-core) | Build a session interface: turn service events into messages, approval cards and UI updates. | `@sema-agent/client-core` | Stable |
-| [sema-settings-schema](https://github.com/sema-agent/sema-settings-schema) | Validate configuration files with the same rules as the terminal, service and admin console. | `@sema-agent/settings-schema` | Stable |
-| [sema-connectors](https://github.com/sema-agent/sema-connectors) | Give agents tools for GitHub, Gitea and an isolated browser through the Model Context Protocol. | `@sema-agent/connectors` + 4 more | Stable |
-| [sema-deploy](https://github.com/sema-agent/sema-deploy) | Standalone deployment scripts, in transition. To install today, use the installer in the server package. | Standalone scripts | Preview |
-| [sema-web-admin](https://github.com/sema-agent/sema-web-admin) | Manage a team's models, policies, members and engines in a self-hosted web console. | Container image (no public registry) | Stable |
-| [sema-web-client](https://github.com/sema-agent/sema-web-client) | Start tasks, follow a session and answer approval requests in a browser. | Web app (no public build) | Preview |
-| [sema-desktop](https://github.com/sema-agent/sema-desktop) | Give an agent work in a macOS or Windows app that includes its own local engine. | Desktop app (no public download) | Preview |
-| [sema-computer-use](https://github.com/sema-agent/sema-computer-use) | Let an agent read windows, click and type in desktop apps. | Bundled with Desktop | Preview |
-| [sema-model-catalog](https://github.com/sema-agent/sema-model-catalog) | Look up model endpoints, protocols and context limits in one JSON file. | `dist/catalog.json` | Stable |
-| [sema-test](https://github.com/sema-agent/sema-test) | Check the published packages with independent black-box tests and benchmarks. | Evaluation reports | Preview |
-| [sema-websearch](https://github.com/sema-agent/sema-websearch) | A planned self-hosted service that puts several web search sources behind one address. | None yet | Coming soon |
-
 ## Documentation
 
 The docs are a matrix: 61 feature modules down the side, one column per product. Pick a feature to see how each product handles it, or start from a section.
@@ -227,25 +208,66 @@ There are no dependencies to install and nothing to build. `install.sh` is POSIX
 
 ```sh
 git clone https://github.com/sema-agent/sema.git && cd sema
-sh -n install.sh              # check the syntax
-sh install.sh --dry-run       # print the plan, change nothing
-SEMA_INSTALL_ROOT="$HOME/sema-test" sh install.sh --no-onboard   # really install, into a separate folder
+sh -n install.sh
+sh install.sh --dry-run
+```
+
+`sh -n` checks the syntax, and `--dry-run` prints the plan and changes nothing. Then really install, into a separate folder:
+
+```sh
+SEMA_INSTALL_ROOT="$HOME/sema-test" sh install.sh --no-onboard
 ```
 
 The last command works when it prints `Sema Agent is installed.` Delete `~/sema-test` when you're done. There is no automated test suite. The rules for both scripts are in [CONTRIBUTING](./CONTRIBUTING.md).
+
+## Related repositories
+
+Each product is developed in its own repository. This one, `sema`, is the front door.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/map-dark.svg">
+  <img src="assets/brand/map-light.svg" alt="System map of the 15 repositories besides this one. Clients: sema-cli, sema-client-core, sema-web-client and sema-desktop. Signal: sema-web-admin. Brain: sema-core and sema-server. Context: its stores ship in sema-core. Env: sema-connectors, sema-computer-use and the planned sema-websearch. Tools: sema-sdk, sema-settings-schema, sema-deploy, sema-model-catalog and sema-test." width="100%">
+</picture>
+
+**Reading the map:** a request comes in from Clients and passes Signal, which allows it, asks you or denies it. Brain plans, reads and writes sessions and memory in Context, and acts through Env. The repositories under Tools serve every layer.
+
+<!-- repos-table:start -->
+
+| Repository | Purpose | Distribution | Status |
+| --- | --- | --- | --- |
+| **[sema](https://github.com/sema-agent/sema)** | **The front door to Sema Agent: its install scripts, roadmap and issue tracker.** | **Install scripts** | **Stable** |
+| [sema-cli](https://github.com/sema-agent/sema-cli) | The `sema` command: a coding agent in your terminal that reads code, edits files and runs commands, within rules you set. | `@sema-agent/cli` and its [companion packages](https://sema-agent.com/packages/) | Stable |
+| [sema-core](https://github.com/sema-agent/sema-core) | The engine: a TypeScript library that runs an agent inside your own program. It calls the model, runs the tools and repeats. | `@sema-agent/core` and its [companion packages](https://sema-agent.com/packages/) | Stable |
+| [sema-server](https://github.com/sema-agent/sema-server) | The service: the engine behind an HTTP API, so apps, scripts and whole teams can run agent tasks. | `@sema-agent/server` | Stable |
+| [sema-sdk](https://github.com/sema-agent/sema-sdk) | A TypeScript client for the service: submit tasks, follow their progress and answer approval requests from your own backend. | `@sema-agent/sdk` | Stable |
+| [sema-client-core](https://github.com/sema-agent/sema-client-core) | A library for building your own chat interface: it turns the service's events into messages, approval cards and screen updates. | `@sema-agent/client-core` | Stable |
+| [sema-settings-schema](https://github.com/sema-agent/sema-settings-schema) | A library that checks Sema Agent's configuration files for mistakes before you deploy them. | `@sema-agent/settings-schema` | Stable |
+| [sema-connectors](https://github.com/sema-agent/sema-connectors) | Connect agents to GitHub, Gitea and a browser through the Model Context Protocol (MCP), a standard way to give agents tools. | `@sema-agent/connectors` and its [companion packages](https://sema-agent.com/packages/) | Stable |
+| [sema-deploy](https://github.com/sema-agent/sema-deploy) | Installer scripts for teams, not ready to use yet. For now, use the installer inside the service package, `@sema-agent/server`. | Shell scripts | Preview |
+| [sema-web-admin](https://github.com/sema-agent/sema-web-admin) | The admin console: a self-hosted web page where a team manages its models, rules, members and running services. | Container image you build yourself; no public image registry yet | Stable |
+| [sema-web-client](https://github.com/sema-agent/sema-web-client) | Use an agent from your browser: start tasks, follow the work and answer approval requests. | Web app you run from source; no public build yet | Preview |
+| [sema-desktop](https://github.com/sema-agent/sema-desktop) | The desktop app for macOS and Windows: give an agent work in a window. It includes its own local engine. | Desktop app you build from source; no public download yet | Preview |
+| [sema-computer-use](https://github.com/sema-agent/sema-computer-use) | The program that lets an agent read windows, click and type in the desktop apps on your computer. | Included in the desktop app | Preview |
+| [sema-model-catalog](https://github.com/sema-agent/sema-model-catalog) | One JSON file that lists model providers: their addresses, protocols and the limits of their models. | One file, `dist/catalog.json` | Stable |
+| [sema-test](https://github.com/sema-agent/sema-test) | Tests and benchmarks that run published releases the way a user would and check the results. | Scripts you run from source | Preview |
+| [sema-websearch](https://github.com/sema-agent/sema-websearch) | Planned: a search service you host yourself, so agents can use several web search sources through one address. | None yet | Coming soon |
+
+Stable: released for everyday use. Preview: usable, but it may change or lack a part. Coming soon: no code yet.
+
+<!-- repos-table:end -->
 
 ## Take part
 
 - [Report a bug, request a feature or ask a question](https://github.com/sema-agent/sema/issues/new/choose).
 - Build a [connector](https://sema-agent.com/connectors/build-a-connector/), a [skill](https://sema-agent.com/concepts/skills/) or a [plugin](https://sema-agent.com/concepts/plugins/) and tell us about it.
-- Read [CONTRIBUTING](./CONTRIBUTING.md) before you open a pull request, and our [code of conduct](./CODE_OF_CONDUCT.md).
+- Read [CONTRIBUTING](./CONTRIBUTING.md) before you open a pull request, and our [code of conduct](./CODE_OF_CONDUCT.md). Code contributions need a signed contributor license agreement (CLA); reports and suggestions don't.
 - Found a vulnerability? Read [SECURITY](./SECURITY.md) first, and keep the details out of public issues.
 
 <a name="license"></a>
 
 ## License
 
-Sema Agent is source-available. Most packages use the Business Source License 1.1: free for personal, educational, research and other non-commercial use, including production. Commercial production use needs a commercial license. On 2030-07-13 the code converts to Apache-2.0.
+Most Sema Agent packages use the Business Source License 1.1 (BUSL-1.1). The source is available. You may use it in production for personal, educational, research and other non-commercial purposes. Commercial production use needs a commercial license from Sema Agent Limited. Each version becomes Apache-2.0 on 2030-07-13, or four years after its first public release if that comes sooner.
 
 `@sema-agent/client-core` and `@sema-agent/agent-types` are MIT, and the connectors are Apache-2.0. The license file inside each package is the one that applies. The [LICENSE](./LICENSE) in this repository is the text for the terminal package.
 

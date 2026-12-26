@@ -13,11 +13,11 @@
 [![node](https://img.shields.io/node/v/@sema-agent/cli?color=17191d)](https://www.npmjs.com/package/@sema-agent/cli)
 [![许可](https://img.shields.io/badge/license-BUSL--1.1%20%C2%B7%20source--available-17191d)](#license)
 
-[官网](https://sema-agent.com/zh/) · [文档](https://sema-agent.com/zh/docs/) · [安装](#install) · [扩展](#extend) · [产品](#products) · [路线图](./ROADMAP.zh-CN.md) · [English](./README.md)
+[官网](https://sema-agent.com/zh/) · [文档](https://sema-agent.com/zh/docs/) · [安装](#install) · [扩展](#extend) · [产品](#products) · [仓库](#相关仓库) · [路线图](./ROADMAP.zh-CN.md) · [English](./README.md)
 
 </div>
 
-Sema Agent 是一套装在你自己机器上的智能体（agent，下文称“代理”）系统。可以在终端里用，可以作为服务大规模运行，也可以嵌进你自己的产品。用哪个模型由你选。什么放行、什么先询问、什么拒绝，由你决定。
+Sema Agent 是一套装在你自己机器上的智能体（agent，下文称“代理”）系统。可以在终端（`sema` 命令）里用，可以作为服务大规模运行，也可以嵌进你自己的产品。用哪个模型由你选。什么放行、什么先询问、什么拒绝，由你决定。
 
 这个仓库放安装脚本、路线图和 issue，并指向其他所有内容。要改某个产品的源码，请去它自己的仓库，例如终端在 [sema-cli](https://github.com/sema-agent/sema-cli)，引擎在 [sema-core](https://github.com/sema-agent/sema-core)。全部仓库见[相关仓库](#相关仓库)。
 
@@ -33,10 +33,15 @@ macOS 和 Linux：
 curl -fsSL https://sema-agent.com/install.sh | sh
 ```
 
-Windows PowerShell。这个脚本还没有在真实的 Windows 机器上跑过，请先预览，或者改用 npm：
+Windows PowerShell。这个脚本还没有在真实的 Windows 机器上跑过，请先预览，或者改用 npm。这一条只打印计划，什么都不改：
 
 ```powershell
-& ([scriptblock]::Create((irm https://sema-agent.com/install.ps1))) -DryRun   # 只打印计划
+& ([scriptblock]::Create((irm https://sema-agent.com/install.ps1))) -DryRun
+```
+
+这一条才安装：
+
+```powershell
 irm https://sema-agent.com/install.ps1 | iex
 ```
 
@@ -46,19 +51,23 @@ irm https://sema-agent.com/install.ps1 | iex
 npm install -g @sema-agent/cli
 ```
 
-脚本把程序装进你的用户目录，不用 sudo，不动系统的 Node.js。机器上没有合用的 Node.js 时，脚本会另外下载一份，只给 Sema 用。在 macOS 和 Linux 上，`curl -fsSL https://sema-agent.com/install.sh | sh -s -- --dry-run` 只打印安装计划，什么都不改。如果脚本提示它的目录不在 `PATH` 里，把它打印的那一行加进去，再开一个新终端。
+脚本把程序装进你的用户目录，不用 sudo，不动系统的 Node.js。机器上没有合用的 Node.js 时，脚本会另外下载一份，只给 Sema 用。如果脚本提示它的目录不在 `PATH` 里，把它打印的那一行加进去，再开一个新终端。在 macOS 和 Linux 上想先看安装计划，运行这一条，它什么都不改：
+
+```sh
+curl -fsSL https://sema-agent.com/install.sh | sh -s -- --dry-run
+```
 
 运行 `sema --version` 可以确认装好了。全部选项见[安装页](https://sema-agent.com/zh/install/)。
 
 ## 30 秒上手
 
-```sh
-sema onboard        # 先设置一次：接上模型
-cd your-project
-sema                # 开始干活
-```
+`sema onboard` 接上模型，只需做一次。后两条在你的项目里启动 Sema。请一条一条运行，把 `your-project` 换成你自己的目录：
 
-请一条一条运行，把 `your-project` 换成你自己的目录。
+```sh
+sema onboard
+cd your-project
+sema
+```
 
 1. **用 `sema onboard` 设置。** [设置向导](https://sema-agent.com/zh/cli/setup-wizard/)会接上你的模型：选一家厂商、粘贴 API 密钥、选中模型，或者填任何 OpenAI 兼容端点、Anthropic Messages API 端点。看到 `✓ ok` 就是模型答复了。其余步骤都可以直接按回车。向导走完会在当前目录启动 Sema。如果这里不是你的项目，选 “No, exit”，再接着运行下一条命令。
 2. **信任这个文件夹。** 光标一开始停在 “No, exit”。移到 “Yes, I trust this folder” 再按回车。
@@ -169,34 +178,6 @@ sema                # 开始干活
 
 </details>
 
-## 相关仓库
-
-每个产品在自己的仓库里开发。本仓 `sema` 是总入口。
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/map-dark.svg">
-  <img src="assets/brand/map-light.svg" alt="系统图，画着本仓以外的 15 个仓库。客户端：sema-cli、sema-client-core、sema-web-client、sema-desktop。信号：sema-web-admin。大脑：sema-core、sema-server。现场：它的存储随 sema-core 提供。双手：sema-connectors、sema-computer-use，以及规划中的 sema-websearch。工具支线：sema-sdk、sema-settings-schema、sema-deploy、sema-model-catalog、sema-test。" width="100%">
-</picture>
-
-| 仓库 | 用途 | 交付物 | 状态 |
-| --- | --- | --- | --- |
-| **[sema](https://github.com/sema-agent/sema)** | **在自己的机器上安装 Sema Agent，在终端使用、作为服务运行，或嵌入产品。** | **安装脚本** | **稳定** |
-| [sema-cli](https://github.com/sema-agent/sema-cli) | 在终端里运行编码代理，由你批准它的操作。 | `@sema-agent/cli` 等 3 个包 | 稳定 |
-| [sema-core](https://github.com/sema-agent/sema-core) | 把代理循环嵌入 TypeScript 应用，接入自己的模型、存储和工具。 | `@sema-agent/core` 等 7 个包 | 稳定 |
-| [sema-server](https://github.com/sema-agent/sema-server) | 把引擎作为 HTTP 服务运行，实时推送事件，在外部存储中保存会话。 | `@sema-agent/server` | 稳定 |
-| [sema-sdk](https://github.com/sema-agent/sema-sdk) | 从 TypeScript 后端调用服务，接收事件流并答复审批请求。 | `@sema-agent/sdk` | 稳定 |
-| [sema-client-core](https://github.com/sema-agent/sema-client-core) | 做会话界面用：把服务事件变成消息、审批卡和界面更新。 | `@sema-agent/client-core` | 稳定 |
-| [sema-settings-schema](https://github.com/sema-agent/sema-settings-schema) | 用与终端、服务和管理台相同的规则校验配置文件。 | `@sema-agent/settings-schema` | 稳定 |
-| [sema-connectors](https://github.com/sema-agent/sema-connectors) | 通过 MCP 把 GitHub、Gitea 和隔离浏览器变成代理的工具。 | `@sema-agent/connectors` 等 5 个包 | 稳定 |
-| [sema-deploy](https://github.com/sema-agent/sema-deploy) | 独立部署脚本，正在合并。今天安装请用服务包自带的安装器。 | 独立部署脚本 | 预览 |
-| [sema-web-admin](https://github.com/sema-agent/sema-web-admin) | 在自己部署的网页控制台里管理团队的模型、策略、成员和引擎。 | 容器镜像（无公开地址） | 稳定 |
-| [sema-web-client](https://github.com/sema-agent/sema-web-client) | 在浏览器里发任务、跟进会话、答复审批。 | 网页应用（暂无公开构建包） | 预览 |
-| [sema-desktop](https://github.com/sema-agent/sema-desktop) | 在 macOS 或 Windows 应用里把活交给代理，自带本机引擎。 | 桌面应用（暂无公开下载） | 预览 |
-| [sema-computer-use](https://github.com/sema-agent/sema-computer-use) | 让代理在桌面应用里查看窗口、点击和输入。 | 随桌面端分发 | 预览 |
-| [sema-model-catalog](https://github.com/sema-agent/sema-model-catalog) | 从一份 JSON 文件查询模型的接口地址、协议和上下文上限。 | `dist/catalog.json` | 稳定 |
-| [sema-test](https://github.com/sema-agent/sema-test) | 用独立的黑盒测试和基准检查已发布的各个包。 | 评测报告 | 预览 |
-| [sema-websearch](https://github.com/sema-agent/sema-websearch) | 规划中的自部署搜索服务，把多家搜索来源放在一个地址后面。 | 暂无 | 即将推出 |
-
 ## 文档
 
 文档是一张矩阵：61 个功能模块，每个产品一列。可以挑一个功能，看各个产品怎么处理它，也可以从分区进入。
@@ -227,29 +208,70 @@ Agent 团队在人的指挥下写代码、测试、互审，由 Claude Fable 编
 
 ```sh
 git clone https://github.com/sema-agent/sema.git && cd sema
-sh -n install.sh              # 检查语法
-sh install.sh --dry-run       # 只打印计划，什么都不改
-SEMA_INSTALL_ROOT="$HOME/sema-test" sh install.sh --no-onboard   # 真装一次，装进单独的目录
+sh -n install.sh
+sh install.sh --dry-run
+```
+
+`sh -n` 检查语法，`--dry-run` 只打印计划，什么都不改。然后真装一次，装进单独的目录：
+
+```sh
+SEMA_INSTALL_ROOT="$HOME/sema-test" sh install.sh --no-onboard
 ```
 
 最后一条打印出 `Sema Agent 装好了。` 就是通过，用完删掉 `~/sema-test`。本仓没有自动化测试。两个脚本的写法要求见[参与方式](./CONTRIBUTING.md#参与方式)。
+
+## 相关仓库
+
+每个产品在自己的仓库里开发。本仓 `sema` 是总入口。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/map-dark.svg">
+  <img src="assets/brand/map-light.svg" alt="系统图，画着本仓以外的 15 个仓库。客户端：sema-cli、sema-client-core、sema-web-client、sema-desktop。信号：sema-web-admin。大脑：sema-core、sema-server。现场：它的存储随 sema-core 提供。双手：sema-connectors、sema-computer-use，以及规划中的 sema-websearch。工具：sema-sdk、sema-settings-schema、sema-deploy、sema-model-catalog、sema-test。" width="100%">
+</picture>
+
+**怎么看图：** 请求从客户端（Clients）进来，先过信号（Signal），由它决定放行、询问还是拒绝。大脑（Brain）负责规划，在现场（Context）读写会话和记忆，经双手（Env）动手。工具（Tools）那一栏的仓库为各层服务。
+
+<!-- repos-table:start -->
+
+| 仓库 | 用途 | 交付物 | 状态 |
+| --- | --- | --- | --- |
+| **[sema](https://github.com/sema-agent/sema)** | **Sema Agent 的总入口：安装脚本、路线图和 issue 都在这里。** | **安装脚本** | **稳定** |
+| [sema-cli](https://github.com/sema-agent/sema-cli) | `sema` 命令：在终端里运行的编码代理，会读代码、改文件、运行命令，按你定的规则办事。 | `@sema-agent/cli` 及其[配套包](https://sema-agent.com/zh/packages/) | 稳定 |
+| [sema-core](https://github.com/sema-agent/sema-core) | 引擎：在你自己的程序里运行代理的 TypeScript 库，负责调用模型、运行工具，如此反复。 | `@sema-agent/core` 及其[配套包](https://sema-agent.com/zh/packages/) | 稳定 |
+| [sema-server](https://github.com/sema-agent/sema-server) | 服务：把引擎放到 HTTP 接口后面，应用、脚本和整个团队都能用它运行代理任务。 | `@sema-agent/server` | 稳定 |
+| [sema-sdk](https://github.com/sema-agent/sema-sdk) | 服务的 TypeScript 客户端：在你自己的后端里提交任务、跟进进度、答复审批请求。 | `@sema-agent/sdk` | 稳定 |
+| [sema-client-core](https://github.com/sema-agent/sema-client-core) | 用来做聊天界面的库：把服务发来的事件变成消息、审批卡和界面更新。 | `@sema-agent/client-core` | 稳定 |
+| [sema-settings-schema](https://github.com/sema-agent/sema-settings-schema) | 检查 Sema Agent 配置文件的库，在部署之前找出写错的地方。 | `@sema-agent/settings-schema` | 稳定 |
+| [sema-connectors](https://github.com/sema-agent/sema-connectors) | 通过 MCP（Model Context Protocol，模型上下文协议，给代理接工具的标准方式）让代理用上 GitHub、Gitea 和浏览器。 | `@sema-agent/connectors` 及其[配套包](https://sema-agent.com/zh/packages/) | 稳定 |
+| [sema-deploy](https://github.com/sema-agent/sema-deploy) | 给团队部署用的安装脚本，还不能用。目前请用服务包 `@sema-agent/server` 自带的安装器。 | Shell 脚本 | 预览 |
+| [sema-web-admin](https://github.com/sema-agent/sema-web-admin) | 管理台：部署在自己机器上的网页，团队在这里管理模型、规则、成员和正在运行的服务。 | 容器镜像，要自己构建；还没有公开的镜像仓库 | 稳定 |
+| [sema-web-client](https://github.com/sema-agent/sema-web-client) | 在浏览器里使用代理：发任务、看进展、答复审批请求。 | 网页应用，要从源码运行；还没有公开的构建包 | 预览 |
+| [sema-desktop](https://github.com/sema-agent/sema-desktop) | macOS 和 Windows 的桌面应用：在窗口里给代理派活，自带本机引擎。 | 桌面应用，要从源码构建；还没有公开下载 | 预览 |
+| [sema-computer-use](https://github.com/sema-agent/sema-computer-use) | 让代理在你电脑的桌面应用里看窗口、点击和输入的程序。 | 包含在桌面端里 | 预览 |
+| [sema-model-catalog](https://github.com/sema-agent/sema-model-catalog) | 一个 JSON 文件，列出各家模型服务商的接口地址、协议和模型上限。 | 一个文件，`dist/catalog.json` | 稳定 |
+| [sema-test](https://github.com/sema-agent/sema-test) | 像用户那样运行已发布的版本，再检查结果的测试和基准评测。 | 脚本，从源码运行 | 预览 |
+| [sema-websearch](https://github.com/sema-agent/sema-websearch) | 规划中：由你自己部署的搜索服务，代理连一个地址就能用上多家网页搜索。 | 暂无 | 即将推出 |
+
+稳定：已经发布，可以日常使用。预览：能用，但可能改动，或者还缺一部分。即将推出：还没有代码。
+
+<!-- repos-table:end -->
 
 ## 参与
 
 - [报告问题、提需求或提问](https://github.com/sema-agent/sema/issues/new/choose)。
 - 写一个[连接器](https://sema-agent.com/zh/connectors/build-a-connector/)、[技能](https://sema-agent.com/zh/concepts/skills/)或[插件](https://sema-agent.com/zh/concepts/plugins/)，然后告诉我们。
-- 提 pull request 之前请读[参与方式](./CONTRIBUTING.md#参与方式)和[行为准则](./CODE_OF_CONDUCT.md)。
+- 提 pull request 之前请读[参与方式](./CONTRIBUTING.md#参与方式)和[行为准则](./CODE_OF_CONDUCT.md)。贡献代码需要签署贡献者许可协议（CLA），反馈问题和提建议不用签。
 - 发现安全漏洞，请先读[安全策略](./SECURITY.md#sema-agent-安全策略)，不要在公开 issue 里写细节。
 
 <a name="license"></a>
 
 ## 许可
 
-Sema Agent 是源码可得（source-available）软件。多数包采用 Business Source License 1.1：个人、教育、研究和其他非商业用途免费，生产环境也可以用。用于商业生产环境需要商业授权。2030-07-13 起，代码转为 Apache-2.0。
+Sema Agent 的多数包采用 Business Source License 1.1（BUSL-1.1）。源码可得。个人、教育、研究和其他非商业用途，可以直接用在生产环境。商业用途要用在生产环境，需要向 Sema Agent Limited 取得商业许可。每个版本在 2030-07-13 转为 Apache-2.0；首次公开发布满四年的日子更早的，从那天起转。
 
 `@sema-agent/client-core` 和 `@sema-agent/agent-types` 是 MIT，连接器是 Apache-2.0。每个包以它自带的许可文件为准。本仓的 [LICENSE](./LICENSE) 是终端程序包的许可全文。
 
-要谈商业授权，请开一个[提问 issue](https://github.com/sema-agent/sema/issues/new/choose) 说明来意，不要写保密内容。
+要谈商业许可，请开一个[提问 issue](https://github.com/sema-agent/sema/issues/new/choose) 说明来意，不要写保密内容。
 
 ---
 

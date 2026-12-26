@@ -357,7 +357,9 @@ function Install-Sema {
         $run = if ($onPath -or $ModifyPath) { 'sema' } else { $Launcher }
         # First-time setup is `sema onboard`; a machine that already has settings goes straight to `sema`.
         $semaHome = if ($env:SEMA_CONFIG_DIR) { $env:SEMA_CONFIG_DIR } else { Join-Path $HOME '.sema' }
-        $firstTime = -not (Test-Path (Join-Path $semaHome 'settings.json'))
+        # An empty settings.json does not count, same as `[ -s ]` in install.sh.
+        $settings = Join-Path $semaHome 'settings.json'
+        $firstTime = -not ((Test-Path -LiteralPath $settings) -and ((Get-Item -LiteralPath $settings -Force).Length -gt 0))
         if ($firstTime) {
             Say "Next: run $run onboard"
             Say '  It connects your model. After that, run sema in your project directory.'
@@ -369,7 +371,8 @@ function Install-Sema {
         # Offer to start right away when a person is at the console (skip with -NoOnboard).
         if (-not $NoOnboard -and [Environment]::UserInteractive -and -not [Console]::IsInputRedirected) {
             $ask = if ($firstTime) { 'Run sema onboard now? [Y/n]' } else { 'Start sema now? [Y/n]' }
-            $ans = Read-Host $ask
+            # Read-Host throws under `powershell -NonInteractive`. The install has already succeeded, so take that as "no".
+            try { $ans = Read-Host $ask } catch { $ans = 'n' }
             if ($ans -eq '' -or $ans -match '^(y|yes)$') { if ($firstTime) { & $Launcher onboard } else { & $Launcher } }
             elseif ($firstTime) { Say "OK. Run $run onboard any time, then run sema in your project directory." }
             else { Say "OK. Run $run in your project directory any time." }

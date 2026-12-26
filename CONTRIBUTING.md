@@ -29,8 +29,7 @@ Small pull requests to the install scripts (`install.sh`, `install.ps1`) and to 
 
 Keep `install.sh` POSIX `sh` (it must pass `sh -n` and run under `dash`), and keep `install.ps1` ASCII-only, because Windows PowerShell 5.1 can misread other characters in a script without a byte order mark.
 
-<!-- TODO(maintainers): decide the contribution terms for pull requests (for example DCO or a CLA) and state them here. -->
-A maintainer may ask you to confirm the contribution terms before a pull request is merged.
+Before you contribute code, you need to sign a contributor license agreement (CLA) with Sema Agent Limited. The text and the way to sign it are coming soon. Bug reports, questions and suggestions don't need one.
 
 ## Build on Sema Agent
 
@@ -43,7 +42,7 @@ You do not need to change the product source for any of these. The [extension gu
 
 ## Licenses
 
-- Most Sema Agent packages are **BUSL-1.1**, a source-available license. It is not an open-source license. Personal, educational, research and other non-commercial use is free, production included. Commercial production use needs a commercial license. On **2030-07-13** the code converts to **Apache-2.0**.
+- Most Sema Agent packages are **BUSL-1.1**, a source-available license. It is not an open-source license. The source is available. You may use it in production for personal, educational, research and other non-commercial purposes. Commercial production use needs a commercial license from Sema Agent Limited. Each version becomes Apache-2.0 on 2030-07-13, or four years after its first public release if that comes sooner.
 - The connectors are **Apache-2.0**. `@sema-agent/client-core` and `@sema-agent/agent-types` are **MIT**.
 - The license file inside each package is the one that applies to it.
 - What you build on top (a connector, a skill, a plugin, a mod) is yours, under the license you choose.
@@ -87,8 +86,7 @@ English and Chinese are both fine in issues and pull requests.
 
 `install.sh` 要保持 POSIX `sh` 写法，过得了 `sh -n`，在 `dash` 下能跑。`install.ps1` 只用 ASCII 字符，因为 Windows PowerShell 5.1 读没有字节序标记的脚本时可能认错别的字符。
 
-<!-- TODO(maintainers): decide the contribution terms for pull requests (for example DCO or a CLA) and state them here. -->
-合并 pull request 之前，维护者可能会请你确认贡献条款。
+提交代码贡献前需要签署贡献者许可协议（CLA），签署对象是 Sema Agent Limited；协议文本与签署办法即将提供。反馈问题、提问和提建议不需要签。
 
 ## 在 Sema Agent 上面做东西
 
@@ -101,7 +99,7 @@ English and Chinese are both fine in issues and pull requests.
 
 ## 许可
 
-- Sema Agent 的多数包是 **BUSL-1.1**，属于源码可得许可，不属于开源许可。个人、教育、研究和其他非商业用途免费，包括用在生产上。商用生产需要商业授权。**2030-07-13** 起代码转为 **Apache-2.0**。
+- Sema Agent 的多数包是 **BUSL-1.1**，不属于开源许可。源码可得。个人、教育、研究和其他非商业用途，可以直接用在生产环境。商业用途要用在生产环境，需要向 Sema Agent Limited 取得商业许可。每个版本在 2030-07-13 转为 Apache-2.0；首次公开发布满四年的日子更早的，从那天起转。
 - 连接器是 **Apache-2.0**，`@sema-agent/client-core` 和 `@sema-agent/agent-types` 是 **MIT**。
 - 每个包以它自带的许可文件为准。
 - 你在上面做的东西（连接器、技能、插件、扩展包）归你，许可由你选。
