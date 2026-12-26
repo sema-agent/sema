@@ -568,12 +568,19 @@ EOF
         else
             printf '\n%s ' "$(say '现在就启动 sema 吗？[Y/n]' 'Start sema now? [Y/n]')"
         fi
-        _ans=n; read -r _ans </dev/tty || _ans=n
+        _ans=n; read -r _ans </dev/tty || { _ans=n; printf '\n'; }
         case "$_ans" in
             '' | y | Y | yes)
                 cleanup; trap - EXIT
                 if [ "$_setup" = 1 ]; then exec "$BIN_DIR/sema" onboard </dev/tty; fi
                 exec "$BIN_DIR/sema" </dev/tty ;;
+            *)
+                if [ "$_setup" = 1 ]; then
+                    say "好的。之后随时运行 ${_cmd} onboard，设置好以后在项目目录里运行 sema。" \
+                        "OK. Run ${_cmd} onboard any time, then run sema in your project directory."
+                else
+                    say "好的。之后在项目目录里运行 ${_cmd}。" "OK. Run ${_cmd} in your project directory any time."
+                fi ;;
         esac
     fi
 }

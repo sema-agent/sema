@@ -1,0 +1,50 @@
+{
+  "static": "σ",
+  "ascii": "...",
+  "header": "σ Sema Agent",
+  "asciiHeader": "... Sema Agent",
+  "color": "brand",
+  "frames": [
+    "o..",
+    "o..",
+    "...",
+    "...",
+    ".o.",
+    ".o.",
+    "...",
+    "...",
+    "..o",
+    "..o",
+    "...",
+    "...",
+    "...",
+    "...",
+    "...",
+    "..."
+  ],
+  "intervalMs": 120,
+  "reducedMotion": "...",
+  "states": {
+    "idle": {
+      "char": ".",
+      "color": "brand",
+      "label": "空闲"
+    },
+    "running": {
+      "char": "+",
+      "color": "allow",
+      "label": "运行中"
+    },
+    "ask": {
+      "char": "?",
+      "color": "ask",
+      "label": "等你批准"
+    },
+    "deny": {
+      "char": "!",
+      "color": "deny",
+      "label": "被拒或出错"
+    }
+  },
+  "note": "σ 在覆盖希腊文的 Menlo、Consolas 等常见等宽字体中通常占一列，但东亚宽度不确定。Windows 终端的旧代码页、字体回退或宽字符设置可能导致缺字、变形或占两列。仅在确认 UTF-8、字形可用且渲染为一列时用 σ，其余用 ASCII 三点。转圈固定三列，不用制表符。高亮位置用小写 o 表示，支持分列样式时可把 o 换成加粗的句点。色名查 terminal-theme.json 同名字段，状态始终带文字。"
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="#0b0c0e">
+  <rect width="512" height="512" rx="112" fill="#d5d8dd"/>
+  <rect x="5" y="5" width="502" height="502" rx="107" fill="#fafafb"/>
+  <path transform="translate(74 64) scale(6.4)" fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="240.4" cy="268.8" r="36" fill="#2447d6"/>
+</svg>

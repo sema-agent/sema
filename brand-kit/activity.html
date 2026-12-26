@@ -1,0 +1,17 @@
+<div class="sa-activity" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 10" fill="currentColor">
+  <circle cx="5" cy="5" r="5"/>
+  <circle cx="23" cy="5" r="5"/>
+  <circle cx="41" cy="5" r="5"/>
+</svg>
+</div>
+<style>
+.sa-activity{display:inline-flex;width:1.5em;vertical-align:middle;line-height:0;color:var(--brand,#5b8cff)}
+.sa-activity svg{display:block;width:100%;height:auto}
+.sa-activity circle{animation:sa-tap 1.92s ease-in-out infinite}
+.sa-activity circle:nth-child(2){animation-delay:-1.44s}
+.sa-activity circle:nth-child(3){animation-delay:-.96s}
+.sa-activity:where([data-theme="light"],[data-theme="light"] *){color:var(--brand,#2447d6)}
+@keyframes sa-tap{0%,100%{opacity:1}12.5%,87.5%{opacity:.70}}
+@media (prefers-reduced-motion:reduce){.sa-activity circle{animation:none;opacity:1}}
+</style>

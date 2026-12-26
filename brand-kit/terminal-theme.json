@@ -1,0 +1,151 @@
+{
+  "说明": "按实际终端底色选主题。256 色按 sRGB 三通道欧氏距离，取 xterm 固定色 16–255 最近项。ANSI 16 为调色板索引，亮色及明暗由终端主题决定。边框为 line-3 合成值。",
+  "回退": "16 色下选中行保留背景，行首增加 > 和粗体标题。低对比时用默认正文色，链接加下划线。无色模式保留字符与状态文字。",
+  "dark": {
+    "background": {
+      "truecolor": "#08090a",
+      "ansi256": 232,
+      "ansi16": 0,
+      "ansiName": "黑"
+    },
+    "brand": {
+      "truecolor": "#5b8cff",
+      "ansi256": 69,
+      "ansi16": 12,
+      "ansiName": "亮蓝"
+    },
+    "allow": {
+      "truecolor": "#3fcf8e",
+      "ansi256": 78,
+      "ansi16": 10,
+      "ansiName": "亮绿"
+    },
+    "ask": {
+      "truecolor": "#f0b140",
+      "ansi256": 215,
+      "ansi16": 11,
+      "ansiName": "亮黄"
+    },
+    "deny": {
+      "truecolor": "#f1585d",
+      "ansi256": 203,
+      "ansi16": 9,
+      "ansiName": "亮红"
+    },
+    "text": {
+      "truecolor": "#f3f4f6",
+      "ansi256": 255,
+      "ansi16": 15,
+      "ansiName": "亮白"
+    },
+    "secondary": {
+      "truecolor": "#a4a8af",
+      "ansi256": 248,
+      "ansi16": 7,
+      "ansiName": "白"
+    },
+    "muted": {
+      "truecolor": "#898f99",
+      "ansi256": 246,
+      "ansi16": 7,
+      "ansiName": "白"
+    },
+    "border": {
+      "truecolor": "#434445",
+      "ansi256": 238,
+      "ansi16": 8,
+      "ansiName": "亮黑"
+    },
+    "selectedRow": {
+      "truecolor": "#101622",
+      "ansi256": 234,
+      "ansi16": 0,
+      "ansiName": "黑"
+    },
+    "prompt": {
+      "truecolor": "#5b8cff",
+      "ansi256": 69,
+      "ansi16": 12,
+      "ansiName": "亮蓝"
+    }
+  },
+  "light": {
+    "background": {
+      "truecolor": "#fafafb",
+      "ansi256": 231,
+      "ansi16": 15,
+      "ansiName": "亮白"
+    },
+    "brand": {
+      "truecolor": "#2447d6",
+      "ansi256": 26,
+      "ansi16": 4,
+      "ansiName": "蓝"
+    },
+    "allow": {
+      "truecolor": "#08784c",
+      "ansi256": 29,
+      "ansi16": 2,
+      "ansiName": "绿"
+    },
+    "ask": {
+      "truecolor": "#975800",
+      "ansi256": 94,
+      "ansi16": 3,
+      "ansiName": "黄"
+    },
+    "deny": {
+      "truecolor": "#cf3238",
+      "ansi256": 167,
+      "ansi16": 1,
+      "ansiName": "红",
+      "textAnsi256": 160
+    },
+    "text": {
+      "truecolor": "#0b0c0e",
+      "ansi256": 232,
+      "ansi16": 0,
+      "ansiName": "黑"
+    },
+    "secondary": {
+      "truecolor": "#4a4f56",
+      "ansi256": 239,
+      "ansi16": 8,
+      "ansiName": "亮黑"
+    },
+    "muted": {
+      "truecolor": "#666b74",
+      "ansi256": 242,
+      "ansi16": 8,
+      "ansiName": "亮黑"
+    },
+    "border": {
+      "truecolor": "#b3b3b5",
+      "ansi256": 249,
+      "ansi16": 7,
+      "ansiName": "白"
+    },
+    "selectedRow": {
+      "truecolor": "#e5e8f7",
+      "ansi256": 255,
+      "ansi16": 15,
+      "ansiName": "亮白"
+    },
+    "prompt": {
+      "truecolor": "#2447d6",
+      "ansi256": 26,
+      "ansi16": 4,
+      "ansiName": "蓝"
+    }
+  },
+  "migration": {
+    "旧赤陶或珊瑚橙": {
+      "强调": "brand 用于当前项与重点操作，普通标题用 text。",
+      "转圈": "三点用 brand，运行状态另标 allow。",
+      "提示符": "prompt，用户输入用 text。",
+      "链接": "brand 加下划线。",
+      "选中": "selectedRow 铺底，brand 标出行首，文字用 text。"
+    }
+  },
+  "亮色终端文字": "在 231 号白底上，最接近拒绝红的 167 号只有 3.69∶1，仅用于图形。拒绝文字或符号用 160 号（5.40∶1）或默认正文。"
+}

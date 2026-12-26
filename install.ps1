@@ -371,6 +371,8 @@ function Install-Sema {
             $ask = if ($firstTime) { 'Run sema onboard now? [Y/n]' } else { 'Start sema now? [Y/n]' }
             $ans = Read-Host $ask
             if ($ans -eq '' -or $ans -match '^(y|yes)$') { if ($firstTime) { & $Launcher onboard } else { & $Launcher } }
+            elseif ($firstTime) { Say "OK. Run $run onboard any time, then run sema in your project directory." }
+            else { Say "OK. Run $run in your project directory any time." }
         }
     }
     catch {

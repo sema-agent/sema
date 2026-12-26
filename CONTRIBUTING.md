@@ -2,7 +2,7 @@
 
 [中文](#参与方式)
 
-This repository is the front door of the Sema Agent project. It holds the install scripts, the roadmap and the issue tracker. Product code is developed in separate repositories that are not public, so pull requests here cover the install scripts and documents. By taking part you agree to the [code of conduct](./CODE_OF_CONDUCT.md).
+This repository is the front door of the Sema Agent project. It holds the install scripts, the roadmap and the issue tracker. Each product is developed in its own repository, listed under [Related repositories](./README.md#related-repositories). Pull requests here cover the install scripts and documents; send a change to a product's code to that product's repository. By taking part you agree to the [code of conduct](./CODE_OF_CONDUCT.md).
 
 ## Report a bug
 
@@ -34,7 +34,7 @@ A maintainer may ask you to confirm the contribution terms before a pull request
 
 ## Build on Sema Agent
 
-You do not need access to the product source for any of these. The [extension guide](https://sema-agent.com/extend/overview/) helps you pick a method. Publish under your own name and open an issue to tell us about it.
+You do not need to change the product source for any of these. The [extension guide](https://sema-agent.com/extend/overview/) helps you pick a method. Publish under your own name and open an issue to tell us about it.
 
 - **Connectors.** [A connector](https://sema-agent.com/connectors/build-a-connector/) is an MCP server. The existing ones are Apache-2.0, and the contract is the `@sema-agent/connectors-contract` package on npm.
 - **Skills.** A folder in `.sema/skills` that teaches the agent one procedure.
@@ -60,7 +60,7 @@ English and Chinese are both fine in issues and pull requests.
 
 # 参与方式
 
-本仓是 Sema Agent 项目的前门，放着安装脚本、路线图和 issue。产品代码在另外的仓库里开发，没有公开，所以这里的 pull request 只收安装脚本和文档的修改。参与即表示你同意[行为准则](./CODE_OF_CONDUCT.md)。
+本仓是 Sema Agent 项目的前门，放着安装脚本、路线图和 issue。每个产品在自己的仓库里开发，清单见[相关仓库](./README.zh-CN.md#相关仓库)。这里的 pull request 只收安装脚本和文档的修改；要改某个产品的代码，请提到那个产品的仓库。参与即表示你同意[行为准则](./CODE_OF_CONDUCT.md)。
 
 ## 报 bug
 
@@ -92,7 +92,7 @@ English and Chinese are both fine in issues and pull requests.
 
 ## 在 Sema Agent 上面做东西
 
-下面这些都不需要拿到产品源码。选哪种方式，看[扩展总览](https://sema-agent.com/zh/extend/overview/)。用你自己的名义发布，再开个 issue 告诉我们。
+下面这些都不需要改产品源码。选哪种方式，看[扩展总览](https://sema-agent.com/zh/extend/overview/)。用你自己的名义发布，再开个 issue 告诉我们。
 
 - **连接器。** [连接器](https://sema-agent.com/zh/connectors/build-a-connector/)就是一个 MCP 服务器。现有的几个是 Apache-2.0，契约在 npm 上的 `@sema-agent/connectors-contract` 包里。
 - **技能。** `.sema/skills` 下的一个目录，教代理一种做法。

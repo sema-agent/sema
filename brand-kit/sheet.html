@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sema Agent · 品牌规格</title>
+<style>/* Sema Agent · WCAG 2.x 相对亮度，数值均为 x:1。线先按 sRGB 合成。
+   四列按 bg、bg-1、bg-2、bg-3 排列。背景列标出正文对比，柔底列标出同名色对比。
+   普通文字至少 4.5，必要图形至少 3。线与 fg-4 只作装饰，不作为唯一提示。
+   亮底 bg-3 上 fg-3 仅 4.49，改用 fg-2。deny 仅 4.23，改用红灯配 fg 或移到 deny-soft。
+   三点最低不透明度 70%，页面上暗 3.58、亮 3.62。运行灯最低 82%，页面上暗 6.87、亮 3.80。
+   深色按钮用白字只有 3.16，改用 bg。选区同时设置 color:var(--fg) 与 background:var(--selection)。 */
+:root,[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #08090a; /* 页面与终端底色。fg 18.11 */
+  --bg-1: #0c0d0f; /* 面板与窗口底色。fg 17.67 */
+  --bg-2: #111316; /* 输入框与工具栏底色。fg 16.91 */
+  --bg-3: #17191d; /* 悬浮层底色，文字用前两级。fg 15.99 */
+  --line: rgba(255,255,255,.075); /* 装饰性分隔线。四底 1.16 / 1.18 / 1.21 / 1.22，页面上合成 #1b1b1c */
+  --line-2: rgba(255,255,255,.13); /* 面板内部分区线。四底 1.37 / 1.40 / 1.45 / 1.47，页面上合成 #28292a */
+  --line-3: rgba(255,255,255,.24); /* 装饰性外框，不能单靠它标出控件。四底 2.04 / 2.09 / 2.16 / 2.18，页面上合成 #434445 */
+  --fg: #f3f4f6; /* 正文与控件标签。四底 18.11 / 17.67 / 16.91 / 15.99 */
+  --fg-2: #a4a8af; /* 次要文字与悬浮层说明。四底 8.35 / 8.15 / 7.80 / 7.37 */
+  --fg-3: #898f99; /* 弱化文字与必要的控件边界，亮色第三级浮层改用 fg-2。四底 6.12 / 5.97 / 5.72 / 5.41 */
+  --fg-4: #454950; /* 仅装饰与禁用图形，不排文字。四底 2.20 / 2.15 / 2.06 / 1.95 */
+  --brand: #5b8cff; /* 链接、当前项、空闲灯与主按钮底色。四底 6.30 / 6.15 / 5.88 / 5.56 */
+  --brand-hover: #79a2ff; /* 链接及主按钮悬停。四底 8.00 / 7.80 / 7.47 / 7.06 */
+  --brand-soft: #101622; /* 当前行底色，配品牌蓝标记。brand 5.72，fg 16.45 */
+  --on-brand: #08090a; /* 主按钮文字与图形。brand 6.30，brand-hover 8.00 */
+  --allow: #3fcf8e; /* 放行、成功或运行中。四底 9.99 / 9.75 / 9.33 / 8.82 */
+  --allow-soft: #0e1d17; /* 成功提示底色。allow 8.72 */
+  --ask: #f0b140; /* 等待批准或需要注意。四底 10.50 / 10.25 / 9.81 / 9.28 */
+  --ask-soft: #1f1a0f; /* 审批提示底色。ask 9.13 */
+  --deny: #f1585d; /* 拒绝或错误，亮色浮层仅用作灯或图形。四底 5.97 / 5.83 / 5.58 / 5.27 */
+  --deny-soft: #1f1112; /* 错误提示底色，亮色只混入 4% 红。deny 5.49 */
+  --focus: #5b8cff; /* 焦点环，离控件 2 像素。四底 6.30 / 6.15 / 5.88 / 5.56 */
+  --selection: #203761; /* 选区底色，配 fg 文字。fg 10.72 */
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fafafb; /* 页面与终端底色。fg 18.76 */
+  --bg-1: #ffffff; /* 面板与窗口底色。fg 19.57 */
+  --bg-2: #f3f4f5; /* 输入框与工具栏底色。fg 17.77 */
+  --bg-3: #eaebed; /* 悬浮层底色，文字用前两级。fg 16.40 */
+  --line: rgba(12,14,18,.085); /* 装饰性分隔线。四底 1.20 / 1.19 / 1.20 / 1.20，页面上合成 #e6e6e7 */
+  --line-2: rgba(12,14,18,.15); /* 面板内部分区线。四底 1.38 / 1.38 / 1.38 / 1.37，页面上合成 #d6d7d8 */
+  --line-3: rgba(12,14,18,.3); /* 装饰性外框，不能单靠它标出控件。四底 2.01 / 2.01 / 1.99 / 1.98，页面上合成 #b3b3b5 */
+  --fg: #0b0c0e; /* 正文与控件标签。四底 18.76 / 19.57 / 17.77 / 16.40 */
+  --fg-2: #4a4f56; /* 次要文字与悬浮层说明。四底 7.91 / 8.25 / 7.50 / 6.92 */
+  --fg-3: #666b74; /* 弱化文字与必要的控件边界，亮色第三级浮层改用 fg-2。四底 5.14 / 5.36 / 4.86 / 4.49 */
+  --fg-4: #b6bac0; /* 仅装饰与禁用图形，不排文字。四底 1.87 / 1.95 / 1.77 / 1.63 */
+  --brand: #2447d6; /* 链接、当前项、空闲灯与主按钮底色。四底 6.83 / 7.13 / 6.47 / 5.97 */
+  --brand-hover: #1b36b7; /* 链接及主按钮悬停。四底 8.92 / 9.30 / 8.45 / 7.80 */
+  --brand-soft: #e5e8f7; /* 当前行底色，配品牌蓝标记。brand 5.84，fg 16.04 */
+  --on-brand: #ffffff; /* 主按钮文字与图形。brand 7.13，brand-hover 9.30 */
+  --allow: #08784c; /* 放行、成功或运行中。四底 5.30 / 5.52 / 5.02 / 4.63 */
+  --allow-soft: #e2edea; /* 成功提示底色。allow 4.61 */
+  --ask: #975800; /* 等待批准或需要注意。四底 5.42 / 5.66 / 5.14 / 4.74 */
+  --ask-soft: #f0eae2; /* 审批提示底色。ask 4.73 */
+  --deny: #cf3238; /* 拒绝或错误，亮色浮层仅用作灯或图形。四底 4.83 / 5.04 / 4.58 / 4.23 */
+  --deny-soft: #f8f2f3; /* 错误提示底色，亮色只混入 4% 红。deny 4.56 */
+  --focus: #2447d6; /* 焦点环，离控件 2 像素。四底 6.83 / 7.13 / 6.47 / 5.97 */
+  --selection: #ced9ff; /* 选区底色，配 fg 文字。fg 13.97 */
+}
+
+.sa-activity{display:inline-flex;width:1.5em;vertical-align:middle;line-height:0;color:var(--brand,#5b8cff)}
+.sa-activity svg{display:block;width:100%;height:auto}
+.sa-activity circle{animation:sa-tap 1.92s ease-in-out infinite}
+.sa-activity circle:nth-child(2){animation-delay:-1.44s}
+.sa-activity circle:nth-child(3){animation-delay:-.96s}
+.sa-activity:where([data-theme="light"],[data-theme="light"] *){color:var(--brand,#2447d6)}
+@keyframes sa-tap{0%,100%{opacity:1}12.5%,87.5%{opacity:.70}}
+@media (prefers-reduced-motion:reduce){.sa-activity circle{animation:none;opacity:1}}
+
+.sa-states{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;text-align:center;color:var(--fg,#f3f4f6);background:var(--bg,#08090a);--sa-idle:var(--brand,#5b8cff);--sa-allow:var(--allow,#3fcf8e);--sa-ask:var(--ask,#f0b140);--sa-deny:var(--deny,#f1585d)}
+.sa-states:where([data-theme="light"],[data-theme="light"] *){color:var(--fg,#0b0c0e);background:var(--bg,#fafafb);--sa-idle:var(--brand,#2447d6);--sa-allow:var(--allow,#08784c);--sa-ask:var(--ask,#975800);--sa-deny:var(--deny,#cf3238)}
+.sa-states svg{display:block;width:100%;max-width:64px;margin:0 auto .6em}
+.sa-states span{font-size:.875em}
+.sa-idle .lamp{fill:var(--sa-idle)}
+.sa-allow .lamp{fill:var(--sa-allow);animation:sa-breathe 2.16s ease-in-out infinite}
+.sa-ask .lamp{fill:var(--sa-ask)}
+.sa-deny .lamp{fill:var(--sa-deny)}
+@keyframes sa-breathe{0%,100%{opacity:1}50%{opacity:.82}}
+@media(prefers-reduced-motion:reduce){.sa-allow .lamp{animation:none;opacity:1}}
+*{box-sizing:border-box}
+:root{--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+body,[data-theme]{color:var(--fg);background:var(--bg)}
+main{max-width:1248px;width:90%;margin:auto}
+h1,h2,p{margin:0}
+h1,h2,b,strong{font-weight:560}
+h1{font-size:18px;letter-spacing:.07em}
+h2{font-size:25px;letter-spacing:.02em}
+p,small{color:var(--fg-2);font-size:14px}
+code,.serial,.cli,.measure{font:500 13px/1.5 var(--mono);font-variant-numeric:tabular-nums}
+code,.measure{color:var(--fg-2)}
+svg{display:block;max-width:100%;flex:none}
+.row,header,footer,.lead,.top,.bar,.nav,.modes,.input,.tabs,.pick,.caption,.think{display:flex;align-items:center;gap:16px}
+header,footer,.lead,.caption,.top,.nav,.modes{justify-content:space-between}
+header{height:86px;border-bottom:1px solid var(--line-2)}
+header .row{gap:20px}
+button{font:inherit;color:var(--fg);font-size:13px;background:transparent;border:1px solid var(--fg-3);border-radius:20px;padding:5px 15px;cursor:pointer}
+button:hover{color:var(--brand-hover)}button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.hero{height:332px;position:relative;display:grid;place-items:center}
+.hero svg{width:82%;height:auto}
+.cross{position:absolute;inset:40px 0;display:grid;grid-template-columns:1fr auto;align-content:space-between;pointer-events:none}
+.cross i{width:17px;height:17px;display:grid;place-items:center}
+.cross i:after,.cross i:before{content:'';position:absolute;width:17px;height:1px;background:var(--fg-3)}
+.cross i:after{transform:rotate(90deg)}
+.blue,.serial,.think .sa-activity{color:var(--brand)}
+.lit .lamp{fill:var(--brand)}
+.parts,.grid,.three,.four,.apps,.scales,.specimens{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.parts,.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.parts{border-block:1px solid var(--line-2);padding:25px 0;gap:0}
+.part{display:flex;align-items:center;gap:17px;padding-left:24px}
+.part+.part{border-left:1px solid var(--line-2)}
+.part>div:first-child{display:grid;place-items:center;width:118px;font-size:23px}
+.part p{margin-top:3px}
+section{margin:64px 0 0}
+.lead{margin-bottom:22px;align-items:baseline}
+.lead .serial{margin-right:21px;font-size:16px;letter-spacing:.04em;vertical-align:3px}
+.panel,.window,.test,.matrix{border:1px solid var(--line-2);border-radius:10px;overflow:hidden;min-width:0}
+.panel{background:var(--bg-1)}
+.compare{padding:22px 26px}
+.compare .sample,.center{display:grid;place-items:center}
+.compare .sample{height:130px}
+.sample svg{max-width:97%}
+.sizebar{display:flex;gap:16px;align-items:center;border-block:1px solid var(--line-2);padding:15px 0;margin-bottom:16px}
+.sizebar span{display:flex;align-items:center;justify-content:center;flex:1}
+.sizebar span+span{border-left:1px solid var(--line-2)}
+.note{margin-top:16px;font-size:14px;color:var(--fg-2)}
+.specimens{grid-template-columns:1fr 1.8fr}
+.guide{position:relative;display:grid;place-items:center;background:var(--bg-2);min-height:260px}
+.guide svg{width:210px;height:auto}
+.guide code{position:absolute;bottom:14px;left:19px}
+.guide .plot{position:relative;outline:1px solid var(--line-3)}
+.plot:before,.plot:after{content:'';position:absolute;inset:18.75% -15%;border-block:1px dashed var(--line-3)}
+.plot:after{inset:-8% 9.375%;border-block:0;border-inline:1px dashed var(--line-3)}
+.scales{gap:0;grid-template-columns:repeat(6,1fr) 1.65fr;align-items:center;padding:6px 24px 14px}
+.scales>div{display:grid;place-items:center;grid-template-rows:128px 20px}
+.scales code{font-size:12px}
+.tiles{display:grid;grid-template-columns:1.55fr 1fr 1fr;grid-template-rows:150px 150px;gap:1px;background:var(--line-2)}
+.tiles article{display:grid;grid-template-rows:1fr 30px;padding:12px 22px;background:var(--bg-1)}
+.tiles article:first-child{grid-column:span 2}
+.tiles article:last-child{grid-column:3;grid-row:1/3}
+.caption{font-size:14px;gap:6px}
+.caption code{font-size:12px}
+.apps{grid-template-columns:1fr 1.52fr}
+.tabs{gap:10px;padding:15px 18px 0;background:var(--bg-3);font-size:13px}
+.tabs>div{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg);border-radius:8px 8px 0 0}
+.tabs span{padding-left:36px}
+.pixel{padding:33px 24px;gap:26px}
+canvas{image-rendering:pixelated;width:80px;height:80px}
+.dock{display:flex;align-items:center;justify-content:space-evenly;min-height:98px}
+.dock code{min-width:60px}
+.apps>.panel:nth-child(2)>.dock{padding-block:12px}
+.icons{display:grid;grid-template-columns:repeat(4,1fr)}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);border-radius:10px;overflow:hidden;margin-bottom:18px}
+.swatch{display:flex;align-items:end;height:96px;padding:14px 20px;justify-content:space-between}
+.swatch code{color:inherit}
+table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:14px}
+td,th{padding:7px 20px;border-bottom:1px solid var(--line);font-weight:400}
+th{background:var(--bg-2);font-size:13px;color:var(--fg-2);padding-block:12px}
+td:first-child code{color:var(--fg)}
+td:nth-child(2),td:last-child{color:var(--fg-2)}
+td i{display:inline-block;width:30px;height:17px;vertical-align:-4px;border-radius:3px;margin-right:12px;outline:1px solid var(--line-2)}
+td span{font:13px var(--mono);color:var(--fg-2);margin-left:28px}
+tr:last-child td{border:0}
+tr.sep td{border-top:2px solid var(--line-2)}
+.matrix{overflow:auto}
+.sa-states{padding:25px 16px 22px}
+.motion{display:grid;grid-template-columns:1.12fr 1fr 1fr;align-items:center;padding:22px 32px;margin-top:16px;gap:24px}
+.motion .think{font-size:18px}
+.motion .think .sa-activity{width:38px}
+.beats{display:flex;gap:24px;align-items:center}
+.beats svg{width:42px;color:var(--brand)}
+.beats circle{opacity:.70}
+.beats svg:nth-child(1) circle:first-child,.beats svg:nth-child(2) circle:nth-child(2),.beats svg:nth-child(3) circle:last-child{opacity:1}
+.bar{height:46px;padding:0 18px;gap:10px;background:var(--bg-2);font-size:13px;border-bottom:1px solid var(--line-2)}
+.bar small{font-size:13px;margin-left:auto}
+.lights{display:flex;gap:6px;margin-right:10px}
+.lights i{width:10px;height:10px;border-radius:50%;background:var(--fg-4)}
+.cli{font-size:16px;font-weight:400;padding:24px 30px;line-height:2.15}
+.cli em{font-style:normal;color:var(--fg-3);font-size:14px}
+.cli b,.cli .spin{display:inline-block;min-width:3ch;color:var(--brand);text-align:center}
+.cli .auth{display:flex;align-items:center;gap:18px;font-size:15px;margin-top:15px;border-top:1px solid var(--line-2);padding-top:13px}
+.cli .auth em{margin-right:auto}
+.allow{color:var(--allow)}.ask{color:var(--ask)}.deny{color:var(--deny)}
+.examples{grid-template-columns:1.45fr 1fr;margin-top:18px}
+.window{border-color:var(--line-3);font-size:14px}
+.app{display:grid;grid-template-columns:30% 1fr;min-height:244px}
+aside{background:var(--bg-1);border-right:1px solid var(--line-2);padding:20px 12px}
+aside>div,.menu div{padding:9px 14px;color:var(--fg-2);margin-bottom:3px}
+.pick{border-radius:6px;color:var(--brand);background:var(--brand-soft);font-weight:550;gap:10px}
+.pick:before{content:'';background:currentColor;width:3px;height:15px;border-radius:3px}
+.chat{padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+.chat .think{gap:10px;color:var(--fg-2);margin-top:auto;margin-bottom:14px}
+.input{padding:9px 10px 9px 16px;border:1px solid var(--fg-3);background:var(--bg-2);border-radius:9px;justify-content:space-between;color:var(--fg-3)}
+.primary{background:var(--brand);color:var(--on-brand);border-radius:6px;font-weight:600;padding:7px 17px;white-space:nowrap}
+.console .app{grid-template-columns:50% 50%}
+.console aside{padding-top:0}
+.console aside .nav{height:63px;padding:0 6px;border-bottom:1px solid var(--line-2);margin-bottom:12px;color:var(--fg)}
+.console .screen{padding:22px 24px}
+.screen h2{font-size:19px;margin:12px 0 20px}
+.screen div{padding:13px 0;border-top:1px solid var(--line-2)}
+.test>div{padding:17px 22px;display:flex;align-items:center;gap:18px;min-height:95px;font-size:14px}
+.test>div+div{background:var(--bg-2);border-top:1px solid var(--line-2)}
+.test .example{width:44%;display:grid;place-items:center}
+.test b{font-size:13px;margin-right:7px}
+.test .bad{color:var(--fg-2)}
+.test .bad .example{text-decoration:line-through}
+footer{margin-top:62px;height:94px;border-top:1px solid var(--line-2)}
+@media(max-width:1180px){.part{padding-left:4px;gap:10px}.part>div:first-child{width:92px}.examples,.specimens,.apps,.three{grid-template-columns:1fr}.guide{display:none}.hero{height:28vw}.test .example{width:42%}.cli{padding:20px 14px}.motion{grid-template-columns:1fr 1fr}.lead{flex-wrap:wrap;gap:6px}.parts{gap:8px}.part p{font-size:12px}.tiles .caption code{display:none}.sizebar{gap:4px}.sizebar code{display:none}}
+@media(max-width:900px){.grid,.tiles,.parts,.motion{grid-template-columns:1fr}.tiles article{grid-column:auto!important;grid-row:auto!important;min-height:150px}.part+.part{border:0}.part{padding-left:18px;gap:24px}.hero{height:36vw}.cross{inset:16px 0}header code,footer code{display:none}.palette{grid-template-columns:1fr 1fr}.swatch{height:75px;padding:10px}.caption code{display:block}.parts{gap:16px}.tiles{grid-template-rows:auto}.tiles svg{max-width:96%}.app{min-height:200px}.icons{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.sizebar span:last-child,.desktop aside,.cli .auth em,.guide{display:none}.desktop .app{grid-template-columns:1fr}.scales{grid-template-columns:repeat(4,1fr);padding:4px}.scales>div{grid-template-rows:78px 20px}.scales>div:last-child{grid-column:span 2;grid-template-rows:128px 20px}.cli,.cli .auth{font-size:13px;gap:10px}.cli em{font-size:12px}.console .app{grid-template-columns:1fr}.console .screen{display:none}.bar,.chat,.input,.test>div{padding-inline:10px}.compare{padding:16px}.sample svg{height:auto}.sample{max-height:90px}.sa-states{padding:15px 2px}.sa-states span{font-size:12px}.swatch{flex-direction:column;align-items:start}.dock svg{max-width:26%}.dock code{display:none}.tiles article{padding:12px}.lead h2{font-size:21px}.bar .lights{display:none}header h1{font-size:15px}.motion{padding:18px}.beats{gap:18px}.test>div{font-size:13px;gap:8px}.parts{padding:16px 0}section{margin-top:40px}.tabs span{padding-left:4px}}
+.ogrow{margin-top:16px;display:grid;align-items:center;grid-template-columns:1fr 1.55fr;gap:38px;padding:18px 32px}
+.ogrow>svg{width:100%;height:auto;border:1px solid var(--line-3);border-radius:5px}
+.ogrow p{margin:10px 0}
+.ogrow .nav{border-top:1px solid var(--line-2);padding-top:16px;margin-top:20px;justify-content:start;gap:32px}
+.cli .auth{justify-content:start;gap:24px}
+.cli .auth em{margin-right:16px}
+.cli .spin{font-weight:600}
+.mapping{margin-top:20px;border-block:1px solid var(--line-2);display:flex;justify-content:space-between;align-items:center;padding:16px 6px}
+.mapping div{display:flex;gap:9px;align-items:baseline}
+.mapping code{font-size:14px}
+.mapping small{font-size:13px}
+@media(max-width:1180px){.mapping{flex-wrap:wrap;gap:18px}.ogrow{grid-template-columns:1fr 1.15fr;padding:15px}.scales svg{max-width:none}}
+@media(max-width:900px){.ogrow{grid-template-columns:1fr;gap:18px}.ogrow .nav{gap:12px}.scales{grid-template-columns:repeat(6,1fr) 128px}.scales svg{max-width:100%}}
+@media(max-width:600px){.scales{grid-template-columns:repeat(4,1fr)}.ogrow .nav small:last-child{display:none}.cli .auth{gap:10px}}
+
+.ogrow .nav{padding:14px 0;border-bottom:1px solid var(--line-2)}
+.ogrow .nav small{font-size:13px}
+.apps>.panel:first-child{display:grid;grid-template-rows:1fr 1fr}
+@media(max-width:1180px){.part>div:first-child{width:114px}.part{gap:10px}.part p{font-size:12px}.ogrow .nav{gap:15px}}
+@media(max-width:600px){.ogrow .nav{gap:8px}.ogrow .nav small:nth-child(n+3){display:none}.sizebar{justify-content:center}.sizebar span:first-of-type{flex:none}.sizebar code:first-child{display:block}.part>div:first-child{width:105px}.part{padding-left:4px}.pixel{padding:16px 12px;gap:12px}.pixel canvas{width:64px;height:64px}.pixel>svg{display:none}.tiles article{min-width:0}.dock{overflow:hidden}.apps>.panel:nth-child(2)>.dock svg:nth-of-type(3){display:none}.ogrow{grid-template-columns:minmax(0,1fr)}.grid,.specimens,.apps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'</script>
+</head><body><main><header><div class="row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" height="32" class="lit">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg><h1>品牌识别与应用规格</h1></div><div class="row"><code>Sema Agent　/　03</code><button id="theme">切换主题</button></div></header>
+<div class="hero" role="img" aria-label="Sema Agent"><div class="cross"><i></i><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 439 64" fill="currentColor" height="150" class="lit">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+  <path transform="translate(69.38 11.5) scale(0.66)" fill-rule="evenodd" d="M58 10H46.5C45.5 3.7 40.5 0 32.5 0C24.6 0 19.5 3.7 19.5 9.2C19.5 22.7 59 13.9 59 37.2C59 49.5 48.4 57.2 33.1 57.2C17.5 57.2 7.7 49.6 7 36.4H18.7C19.6 43.3 25 47.3 33.4 47.3C42 47.3 47.4 43.7 47.4 37.9C47.4 24.1 8 33 8 9.5C8 -1.8 18.3 -10 32.7 -10C47.1 -10 57 -2.5 58 10Z"/>
+  <path transform="translate(107.66 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(145.61 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14C22 9 27 7 33 7Q44 7 48 16C52 10 58 7 65 7C76 7 83 14 83 27V56H72.5V29Q72.5 16.5 62 16.5Q50.75 16.5 50.75 30V56H40.25V29Q40.25 16.5 30 16.5Q18.5 16.5 18.5 30V56Z"/>
+  <path transform="translate(201.05 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V56H47.5V49Q41 57 30 57C16.5 57 7 46 7 32S16.5 7 30 7Q41 7 47.5 15V8ZM17 32a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/>
+  <path transform="translate(254.18 11.5) scale(0.66)" fill-rule="evenodd" d="M3 56L28 -9H41L66 56H53.7L48.4 41.5H20.2L14.9 56ZM23.7 31.7H44.9L34.3 2.8Z"/>
+  <path transform="translate(295.1 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V53C57.5 66.3 48 73 32.1 73C19.3 73 10.6 68.8 8.8 60.5H19.8Q22.4 64.5 32.1 64.5Q47 64.5 47 53V48Q41 55.5 30 55.5C16.5 55.5 7 45.3 7 31.2S16.5 7 30 7Q41 7 47.5 15V8ZM17.3 31.2C17.3 39.8 23.5 46 32.2 46S47 39.8 47 31.2S40.8 16.4 32.2 16.4S17.3 22.6 17.3 31.2Z"/>
+  <path transform="translate(333.71 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(371.66 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14.6Q24 7 34 7C46.4 7 53.5 14.4 53.5 28V56H43V29Q43 16.6 31.5 16.6Q18.5 16.6 18.5 30.8V56Z"/>
+  <path transform="translate(408.95 11.5) scale(0.66)" fill-rule="evenodd" d="M12 17.5H3V8H12V-5H22.5V8H37.5L32.75 17.5H22.5V39.4Q22.5 46.5 29.5 46.5H36V56H27Q12 56 12 41Z"/>
+</svg></div>
+<div class="parts">
+<div class="part"><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" height="54" class="">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg></div><div><b>主标记</b><p>σ 取自 σῆμα，灯心传递信号。</p></div></div>
+<div class="part"><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 371 64" fill="currentColor" height="20" class="">
+  <path transform="translate(0.88 11.5) scale(0.66)" fill-rule="evenodd" d="M58 10H46.5C45.5 3.7 40.5 0 32.5 0C24.6 0 19.5 3.7 19.5 9.2C19.5 22.7 59 13.9 59 37.2C59 49.5 48.4 57.2 33.1 57.2C17.5 57.2 7.7 49.6 7 36.4H18.7C19.6 43.3 25 47.3 33.4 47.3C42 47.3 47.4 43.7 47.4 37.9C47.4 24.1 8 33 8 9.5C8 -1.8 18.3 -10 32.7 -10C47.1 -10 57 -2.5 58 10Z"/>
+  <path transform="translate(39.16 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(77.11 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14C22 9 27 7 33 7Q44 7 48 16C52 10 58 7 65 7C76 7 83 14 83 27V56H72.5V29Q72.5 16.5 62 16.5Q50.75 16.5 50.75 30V56H40.25V29Q40.25 16.5 30 16.5Q18.5 16.5 18.5 30V56Z"/>
+  <path transform="translate(132.55 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V56H47.5V49Q41 57 30 57C16.5 57 7 46 7 32S16.5 7 30 7Q41 7 47.5 15V8ZM17 32a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/>
+  <path transform="translate(185.68 11.5) scale(0.66)" fill-rule="evenodd" d="M3 56L28 -9H41L66 56H53.7L48.4 41.5H20.2L14.9 56ZM23.7 31.7H44.9L34.3 2.8Z"/>
+  <path transform="translate(226.6 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V53C57.5 66.3 48 73 32.1 73C19.3 73 10.6 68.8 8.8 60.5H19.8Q22.4 64.5 32.1 64.5Q47 64.5 47 53V48Q41 55.5 30 55.5C16.5 55.5 7 45.3 7 31.2S16.5 7 30 7Q41 7 47.5 15V8ZM17.3 31.2C17.3 39.8 23.5 46 32.2 46S47 39.8 47 31.2S40.8 16.4 32.2 16.4S17.3 22.6 17.3 31.2Z"/>
+  <path transform="translate(265.21 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(303.16 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14.6Q24 7 34 7C46.4 7 53.5 14.4 53.5 28V56H43V29Q43 16.6 31.5 16.6Q18.5 16.6 18.5 30.8V56Z"/>
+  <path transform="translate(340.45 11.5) scale(0.66)" fill-rule="evenodd" d="M12 17.5H3V8H12V-5H22.5V8H37.5L32.75 17.5H22.5V39.4Q22.5 46.5 29.5 46.5H36V56H27Q12 56 12 41Z"/>
+</svg></div><div><b>字标</b><p>两个词，首字母都大写。</p></div></div>
+<div class="part"><div><div class="sa-activity" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 10" fill="currentColor">
+  <circle cx="5" cy="5" r="5"/>
+  <circle cx="23" cy="5" r="5"/>
+  <circle cx="41" cy="5" r="5"/>
+</svg>
+</div>
+</div><div><b>活动记号</b><p>三点取自摩尔斯电码的 S。</p></div></div>
+</div>
+<section><div class="lead"><h2><span class="serial">01</span>字标与词距</h2><p>两版都保留圆形字腔与平切端点。下排按导航栏的实际尺寸比较。</p></div>
+<div class="grid">
+<article class="panel compare"><div class="top"><b>定稿　/　首字母大写</b><code>64 px</code></div><div class="sample"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 439 64" fill="currentColor" height="64" class="">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+  <path transform="translate(69.38 11.5) scale(0.66)" fill-rule="evenodd" d="M58 10H46.5C45.5 3.7 40.5 0 32.5 0C24.6 0 19.5 3.7 19.5 9.2C19.5 22.7 59 13.9 59 37.2C59 49.5 48.4 57.2 33.1 57.2C17.5 57.2 7.7 49.6 7 36.4H18.7C19.6 43.3 25 47.3 33.4 47.3C42 47.3 47.4 43.7 47.4 37.9C47.4 24.1 8 33 8 9.5C8 -1.8 18.3 -10 32.7 -10C47.1 -10 57 -2.5 58 10Z"/>
+  <path transform="translate(107.66 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(145.61 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14C22 9 27 7 33 7Q44 7 48 16C52 10 58 7 65 7C76 7 83 14 83 27V56H72.5V29Q72.5 16.5 62 16.5Q50.75 16.5 50.75 30V56H40.25V29Q40.25 16.5 30 16.5Q18.5 16.5 18.5 30V56Z"/>
+  <path transform="translate(201.05 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V56H47.5V49Q41 57 30 57C16.5 57 7 46 7 32S16.5 7 30 7Q41 7 47.5 15V8ZM17 32a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/>
+  <path transform="translate(254.18 11.5) scale(0.66)" fill-rule="evenodd" d="M3 56L28 -9H41L66 56H53.7L48.4 41.5H20.2L14.9 56ZM23.7 31.7H44.9L34.3 2.8Z"/>
+  <path transform="translate(295.1 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V53C57.5 66.3 48 73 32.1 73C19.3 73 10.6 68.8 8.8 60.5H19.8Q22.4 64.5 32.1 64.5Q47 64.5 47 53V48Q41 55.5 30 55.5C16.5 55.5 7 45.3 7 31.2S16.5 7 30 7Q41 7 47.5 15V8ZM17.3 31.2C17.3 39.8 23.5 46 32.2 46S47 39.8 47 31.2S40.8 16.4 32.2 16.4S17.3 22.6 17.3 31.2Z"/>
+  <path transform="translate(333.71 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(371.66 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14.6Q24 7 34 7C46.4 7 53.5 14.4 53.5 28V56H43V29Q43 16.6 31.5 16.6Q18.5 16.6 18.5 30.8V56Z"/>
+  <path transform="translate(408.95 11.5) scale(0.66)" fill-rule="evenodd" d="M12 17.5H3V8H12V-5H22.5V8H37.5L32.75 17.5H22.5V39.4Q22.5 46.5 29.5 46.5H36V56H27Q12 56 12 41Z"/>
+</svg></div><div class="sizebar"><code>20 px</code><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 439 64" fill="currentColor" height="20" class="">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+  <path transform="translate(69.38 11.5) scale(0.66)" fill-rule="evenodd" d="M58 10H46.5C45.5 3.7 40.5 0 32.5 0C24.6 0 19.5 3.7 19.5 9.2C19.5 22.7 59 13.9 59 37.2C59 49.5 48.4 57.2 33.1 57.2C17.5 57.2 7.7 49.6 7 36.4H18.7C19.6 43.3 25 47.3 33.4 47.3C42 47.3 47.4 43.7 47.4 37.9C47.4 24.1 8 33 8 9.5C8 -1.8 18.3 -10 32.7 -10C47.1 -10 57 -2.5 58 10Z"/>
+  <path transform="translate(107.66 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(145.61 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14C22 9 27 7 33 7Q44 7 48 16C52 10 58 7 65 7C76 7 83 14 83 27V56H72.5V29Q72.5 16.5 62 16.5Q50.75 16.5 50.75 30V56H40.25V29Q40.25 16.5 30 16.5Q18.5 16.5 18.5 30V56Z"/>
+  <path transform="translate(201.05 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V56H47.5V49Q41 57 30 57C16.5 57 7 46 7 32S16.5 7 30 7Q41 7 47.5 15V8ZM17 32a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/>
+  <path transform="translate(254.18 11.5) scale(0.66)" fill-rule="evenodd" d="M3 56L28 -9H41L66 56H53.7L48.4 41.5H20.2L14.9 56ZM23.7 31.7H44.9L34.3 2.8Z"/>
+  <path transform="translate(295.1 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V53C57.5 66.3 48 73 32.1 73C19.3 73 10.6 68.8 8.8 60.5H19.8Q22.4 64.5 32.1 64.5Q47 64.5 47 53V48Q41 55.5 30 55.5C16.5 55.5 7 45.3 7 31.2S16.5 7 30 7Q41 7 47.5 15V8ZM17.3 31.2C17.3 39.8 23.5 46 32.2 46S47 39.8 47 31.2S40.8 16.4 32.2 16.4S17.3 22.6 17.3 31.2Z"/>
+  <path transform="translate(333.71 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(371.66 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14.6Q24 7 34 7C46.4 7 53.5 14.4 53.5 28V56H43V29Q43 16.6 31.5 16.6Q18.5 16.6 18.5 30.8V56Z"/>
+  <path transform="translate(408.95 11.5) scale(0.66)" fill-rule="evenodd" d="M12 17.5H3V8H12V-5H22.5V8H37.5L32.75 17.5H22.5V39.4Q22.5 46.5 29.5 46.5H36V56H27Q12 56 12 41Z"/>
+</svg></span><code>32 px</code><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 439 64" fill="currentColor" height="32" class="">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+  <path transform="translate(69.38 11.5) scale(0.66)" fill-rule="evenodd" d="M58 10H46.5C45.5 3.7 40.5 0 32.5 0C24.6 0 19.5 3.7 19.5 9.2C19.5 22.7 59 13.9 59 37.2C59 49.5 48.4 57.2 33.1 57.2C17.5 57.2 7.7 49.6 7 36.4H18.7C19.6 43.3 25 47.3 33.4 47.3C42 47.3 47.4 43.7 47.4 37.9C47.4 24.1 8 33 8 9.5C8 -1.8 18.3 -10 32.7 -10C47.1 -10 57 -2.5 58 10Z"/>
+  <path transform="translate(107.66 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(145.61 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14C22 9 27 7 33 7Q44 7 48 16C52 10 58 7 65 7C76 7 83 14 83 27V56H72.5V29Q72.5 16.5 62 16.5Q50.75 16.5 50.75 30V56H40.25V29Q40.25 16.5 30 16.5Q18.5 16.5 18.5 30V56Z"/>
+  <path transform="translate(201.05 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V56H47.5V49Q41 57 30 57C16.5 57 7 46 7 32S16.5 7 30 7Q41 7 47.5 15V8ZM17 32a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/>
+  <path transform="translate(254.18 11.5) scale(0.66)" fill-rule="evenodd" d="M3 56L28 -9H41L66 56H53.7L48.4 41.5H20.2L14.9 56ZM23.7 31.7H44.9L34.3 2.8Z"/>
+  <path transform="translate(295.1 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V53C57.5 66.3 48 73 32.1 73C19.3 73 10.6 68.8 8.8 60.5H19.8Q22.4 64.5 32.1 64.5Q47 64.5 47 53V48Q41 55.5 30 55.5C16.5 55.5 7 45.3 7 31.2S16.5 7 30 7Q41 7 47.5 15V8ZM17.3 31.2C17.3 39.8 23.5 46 32.2 46S47 39.8 47 31.2S40.8 16.4 32.2 16.4S17.3 22.6 17.3 31.2Z"/>
+  <path transform="translate(333.71 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(371.66 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14.6Q24 7 34 7C46.4 7 53.5 14.4 53.5 28V56H43V29Q43 16.6 31.5 16.6Q18.5 16.6 18.5 30.8V56Z"/>
+  <path transform="translate(408.95 11.5) scale(0.66)" fill-rule="evenodd" d="M12 17.5H3V8H12V-5H22.5V8H37.5L32.75 17.5H22.5V39.4Q22.5 46.5 29.5 46.5H36V56H27Q12 56 12 41Z"/>
+</svg></span></div><p>S、A 标出两个词的起点。字干略轻于环，缩小后仍看得出 g 的回钩。</p></article>
+<article class="panel compare"><div class="top"><b>备选　/　全小写</b><code>64 px</code></div><div class="sample"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 64" fill="currentColor" height="64" class="">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+  <path transform="translate(69.03 9.3) scale(0.71)" fill-rule="evenodd" d="M49 22H38.5C37.5 18 33.5 15.5 28 15.5C22 15.5 18.5 17.8 18.5 21.3C18.5 30.5 50 23.7 50 41.8C50 51.5 42 57 28.5 57C15.5 57 7.5 51 7 41H18C18.8 45.7 23 48.5 29 48.5C35 48.5 39 46 39 42.5C39 33.5 8 40 8 22C8 13 16 7 28.5 7C40 7 48 12.3 49 22Z"/>
+  <path transform="translate(104.53 9.3) scale(0.71)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(145.355 9.3) scale(0.71)" fill-rule="evenodd" d="M8 56V8H18V14C22 9 27 7 33 7Q44 7 48 16C52 10 58 7 65 7C76 7 83 14 83 27V56H72.5V29Q72.5 16.5 62 16.5Q50.75 16.5 50.75 30V56H40.25V29Q40.25 16.5 30 16.5Q18.5 16.5 18.5 30V56Z"/>
+  <path transform="translate(204.995 9.3) scale(0.71)" fill-rule="evenodd" d="M57.5 8V56H47.5V49Q41 57 30 57C16.5 57 7 46 7 32S16.5 7 30 7Q41 7 47.5 15V8ZM17 32a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/>
+  <path transform="translate(259.31 9.3) scale(0.71)" fill-rule="evenodd" d="M57.5 8V56H47.5V49Q41 57 30 57C16.5 57 7 46 7 32S16.5 7 30 7Q41 7 47.5 15V8ZM17 32a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/>
+  <path transform="translate(301.555 9.3) scale(0.71)" fill-rule="evenodd" d="M57.5 8V53C57.5 66.3 48 73 32.1 73C19.3 73 10.6 68.8 8.8 60.5H19.8Q22.4 64.5 32.1 64.5Q47 64.5 47 53V48Q41 55.5 30 55.5C16.5 55.5 7 45.3 7 31.2S16.5 7 30 7Q41 7 47.5 15V8ZM17.3 31.2C17.3 39.8 23.5 46 32.2 46S47 39.8 47 31.2S40.8 16.4 32.2 16.4S17.3 22.6 17.3 31.2Z"/>
+  <path transform="translate(343.09 9.3) scale(0.71)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(383.915 9.3) scale(0.71)" fill-rule="evenodd" d="M8 56V8H18V14.6Q24 7 34 7C46.4 7 53.5 14.4 53.5 28V56H43V29Q43 16.6 31.5 16.6Q18.5 16.6 18.5 30.8V56Z"/>
+  <path transform="translate(424.03 9.3) scale(0.71)" fill-rule="evenodd" d="M12 17.5H3V8H12V-5H22.5V8H37.5L32.75 17.5H22.5V39.4Q22.5 46.5 29.5 46.5H36V56H27Q12 56 12 41Z"/>
+</svg></div><div class="sizebar"><code>20 px</code><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 64" fill="currentColor" height="20" class="">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+  <path transform="translate(69.03 9.3) scale(0.71)" fill-rule="evenodd" d="M49 22H38.5C37.5 18 33.5 15.5 28 15.5C22 15.5 18.5 17.8 18.5 21.3C18.5 30.5 50 23.7 50 41.8C50 51.5 42 57 28.5 57C15.5 57 7.5 51 7 41H18C18.8 45.7 23 48.5 29 48.5C35 48.5 39 46 39 42.5C39 33.5 8 40 8 22C8 13 16 7 28.5 7C40 7 48 12.3 49 22Z"/>
+  <path transform="translate(104.53 9.3) scale(0.71)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(145.355 9.3) scale(0.71)" fill-rule="evenodd" d="M8 56V8H18V14C22 9 27 7 33 7Q44 7 48 16C52 10 58 7 65 7C76 7 83 14 83 27V56H72.5V29Q72.5 16.5 62 16.5Q50.75 16.5 50.75 30V56H40.25V29Q40.25 16.5 30 16.5Q18.5 16.5 18.5 30V56Z"/>
+  <path transform="translate(204.995 9.3) scale(0.71)" fill-rule="evenodd" d="M57.5 8V56H47.5V49Q41 57 30 57C16.5 57 7 46 7 32S16.5 7 30 7Q41 7 47.5 15V8ZM17 32a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/>
+  <path transform="translate(259.31 9.3) scale(0.71)" fill-rule="evenodd" d="M57.5 8V56H47.5V49Q41 57 30 57C16.5 57 7 46 7 32S16.5 7 30 7Q41 7 47.5 15V8ZM17 32a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/>
+  <path transform="translate(301.555 9.3) scale(0.71)" fill-rule="evenodd" d="M57.5 8V53C57.5 66.3 48 73 32.1 73C19.3 73 10.6 68.8 8.8 60.5H19.8Q22.4 64.5 32.1 64.5Q47 64.5 47 53V48Q41 55.5 30 55.5C16.5 55.5 7 45.3 7 31.2S16.5 7 30 7Q41 7 47.5 15V8ZM17.3 31.2C17.3 39.8 23.5 46 32.2 46S47 39.8 47 31.2S40.8 16.4 32.2 16.4S17.3 22.6 17.3 31.2Z"/>
+  <path transform="translate(343.09 9.3) scale(0.71)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(383.915 9.3) scale(0.71)" fill-rule="evenodd" d="M8 56V8H18V14.6Q24 7 34 7C46.4 7 53.5 14.4 53.5 28V56H43V29Q43 16.6 31.5 16.6Q18.5 16.6 18.5 30.8V56Z"/>
+  <path transform="translate(424.03 9.3) scale(0.71)" fill-rule="evenodd" d="M12 17.5H3V8H12V-5H22.5V8H37.5L32.75 17.5H22.5V39.4Q22.5 46.5 29.5 46.5H36V56H27Q12 56 12 41Z"/>
+</svg></span><code>32 px</code><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 64" fill="currentColor" height="32" class="">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+  <path transform="translate(69.03 9.3) scale(0.71)" fill-rule="evenodd" d="M49 22H38.5C37.5 18 33.5 15.5 28 15.5C22 15.5 18.5 17.8 18.5 21.3C18.5 30.5 50 23.7 50 41.8C50 51.5 42 57 28.5 57C15.5 57 7.5 51 7 41H18C18.8 45.7 23 48.5 29 48.5C35 48.5 39 46 39 42.5C39 33.5 8 40 8 22C8 13 16 7 28.5 7C40 7 48 12.3 49 22Z"/>
+  <path transform="translate(104.53 9.3) scale(0.71)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(145.355 9.3) scale(0.71)" fill-rule="evenodd" d="M8 56V8H18V14C22 9 27 7 33 7Q44 7 48 16C52 10 58 7 65 7C76 7 83 14 83 27V56H72.5V29Q72.5 16.5 62 16.5Q50.75 16.5 50.75 30V56H40.25V29Q40.25 16.5 30 16.5Q18.5 16.5 18.5 30V56Z"/>
+  <path transform="translate(204.995 9.3) scale(0.71)" fill-rule="evenodd" d="M57.5 8V56H47.5V49Q41 57 30 57C16.5 57 7 46 7 32S16.5 7 30 7Q41 7 47.5 15V8ZM17 32a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/>
+  <path transform="translate(259.31 9.3) scale(0.71)" fill-rule="evenodd" d="M57.5 8V56H47.5V49Q41 57 30 57C16.5 57 7 46 7 32S16.5 7 30 7Q41 7 47.5 15V8ZM17 32a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/>
+  <path transform="translate(301.555 9.3) scale(0.71)" fill-rule="evenodd" d="M57.5 8V53C57.5 66.3 48 73 32.1 73C19.3 73 10.6 68.8 8.8 60.5H19.8Q22.4 64.5 32.1 64.5Q47 64.5 47 53V48Q41 55.5 30 55.5C16.5 55.5 7 45.3 7 31.2S16.5 7 30 7Q41 7 47.5 15V8ZM17.3 31.2C17.3 39.8 23.5 46 32.2 46S47 39.8 47 31.2S40.8 16.4 32.2 16.4S17.3 22.6 17.3 31.2Z"/>
+  <path transform="translate(343.09 9.3) scale(0.71)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(383.915 9.3) scale(0.71)" fill-rule="evenodd" d="M8 56V8H18V14.6Q24 7 34 7C46.4 7 53.5 14.4 53.5 28V56H43V29Q43 16.6 31.5 16.6Q18.5 16.6 18.5 30.8V56Z"/>
+  <path transform="translate(424.03 9.3) scale(0.71)" fill-rule="evenodd" d="M12 17.5H3V8H12V-5H22.5V8H37.5L32.75 17.5H22.5V39.4Q22.5 46.5 29.5 46.5H36V56H27Q12 56 12 41Z"/>
+</svg></span></div><p>小写字面更大，但词缝两侧都是单层 a。扫读时两个词容易连在一起。</p></article>
+</div><div class="note">横排视框 439 × 64。臂尖到 S 留 16 格，词间净距 17.16 格。缩到高 20 px 时，词间约 5.4 px，g 下方还留 1.35 px。</div></section>
+<section><div class="lead"><h2><span class="serial">02</span>轮廓与尺寸</h2><p>16、32 像素用专版。其余尺寸从 64 格母版等比缩放。</p></div>
+<div class="specimens"><div class="panel guide"><div class="plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" height="210" class="lit">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg></div><code>64 × 64　 /　外径 40　 环厚 8　 缝 4　 灯径 10</code></div><div class="panel">
+<div class="scales" data-theme="dark">
+<div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" height="16" class="">
+  <path fill-rule="evenodd" d="M15 3H6.5A5.5 5.5 0 1 0 11.399 6H8.9495A3.5 3.5 0 1 1 6.5 5H14Z"/>
+  <circle class="lamp" cx="6.5" cy="8.5" r="1.5"/>
+</svg><code>16</code></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" height="20" class="">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg><code>20</code></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" height="24" class="">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg><code>24</code></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" height="32" class="">
+  <path fill-rule="evenodd" d="M30 5H13A11 11 0 1 0 22.798 11H17.899A7 7 0 1 1 13 9H28Z"/>
+  <circle class="lamp" cx="13" cy="16" r="3"/>
+</svg><code>32</code></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" height="48" class="">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg><code>48</code></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" height="64" class="">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg><code>64</code></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" height="128" class="">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg><code>128</code></div>
+</div>
+<div class="scales" data-theme="light">
+<div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" height="16" class="lit">
+  <path fill-rule="evenodd" d="M15 3H6.5A5.5 5.5 0 1 0 11.399 6H8.9495A3.5 3.5 0 1 1 6.5 5H14Z"/>
+  <circle class="lamp" cx="6.5" cy="8.5" r="1.5"/>
+</svg><code>16</code></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" height="20" class="lit">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg><code>20</code></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" height="24" class="lit">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg><code>24</code></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" height="32" class="lit">
+  <path fill-rule="evenodd" d="M30 5H13A11 11 0 1 0 22.798 11H17.899A7 7 0 1 1 13 9H28Z"/>
+  <circle class="lamp" cx="13" cy="16" r="3"/>
+</svg><code>32</code></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" height="48" class="lit">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg><code>48</code></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" height="64" class="lit">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg><code>64</code></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" height="128" class="lit">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg><code>128</code></div>
+</div>
+</div></div></section>
+<section><div class="lead"><h2><span class="serial">03</span>四种组合</h2><p>首次署名、官网导航与页脚都用全称。紧凑版仅用于已经出现过全称的窄位。</p></div>
+<div class="panel tiles">
+<article><div class="center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 439 64" fill="currentColor" height="78" class="">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+  <path transform="translate(69.38 11.5) scale(0.66)" fill-rule="evenodd" d="M58 10H46.5C45.5 3.7 40.5 0 32.5 0C24.6 0 19.5 3.7 19.5 9.2C19.5 22.7 59 13.9 59 37.2C59 49.5 48.4 57.2 33.1 57.2C17.5 57.2 7.7 49.6 7 36.4H18.7C19.6 43.3 25 47.3 33.4 47.3C42 47.3 47.4 43.7 47.4 37.9C47.4 24.1 8 33 8 9.5C8 -1.8 18.3 -10 32.7 -10C47.1 -10 57 -2.5 58 10Z"/>
+  <path transform="translate(107.66 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(145.61 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14C22 9 27 7 33 7Q44 7 48 16C52 10 58 7 65 7C76 7 83 14 83 27V56H72.5V29Q72.5 16.5 62 16.5Q50.75 16.5 50.75 30V56H40.25V29Q40.25 16.5 30 16.5Q18.5 16.5 18.5 30V56Z"/>
+  <path transform="translate(201.05 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V56H47.5V49Q41 57 30 57C16.5 57 7 46 7 32S16.5 7 30 7Q41 7 47.5 15V8ZM17 32a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/>
+  <path transform="translate(254.18 11.5) scale(0.66)" fill-rule="evenodd" d="M3 56L28 -9H41L66 56H53.7L48.4 41.5H20.2L14.9 56ZM23.7 31.7H44.9L34.3 2.8Z"/>
+  <path transform="translate(295.1 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V53C57.5 66.3 48 73 32.1 73C19.3 73 10.6 68.8 8.8 60.5H19.8Q22.4 64.5 32.1 64.5Q47 64.5 47 53V48Q41 55.5 30 55.5C16.5 55.5 7 45.3 7 31.2S16.5 7 30 7Q41 7 47.5 15V8ZM17.3 31.2C17.3 39.8 23.5 46 32.2 46S47 39.8 47 31.2S40.8 16.4 32.2 16.4S17.3 22.6 17.3 31.2Z"/>
+  <path transform="translate(333.71 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(371.66 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14.6Q24 7 34 7C46.4 7 53.5 14.4 53.5 28V56H43V29Q43 16.6 31.5 16.6Q18.5 16.6 18.5 30.8V56Z"/>
+  <path transform="translate(408.95 11.5) scale(0.66)" fill-rule="evenodd" d="M12 17.5H3V8H12V-5H22.5V8H37.5L32.75 17.5H22.5V39.4Q22.5 46.5 29.5 46.5H36V56H27Q12 56 12 41Z"/>
+</svg></div><div class="caption">标准横排<code>最小高度 20 px</code></div></article>
+<article><div class="center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 371 64" fill="currentColor" height="43" class="">
+  <path transform="translate(0.88 11.5) scale(0.66)" fill-rule="evenodd" d="M58 10H46.5C45.5 3.7 40.5 0 32.5 0C24.6 0 19.5 3.7 19.5 9.2C19.5 22.7 59 13.9 59 37.2C59 49.5 48.4 57.2 33.1 57.2C17.5 57.2 7.7 49.6 7 36.4H18.7C19.6 43.3 25 47.3 33.4 47.3C42 47.3 47.4 43.7 47.4 37.9C47.4 24.1 8 33 8 9.5C8 -1.8 18.3 -10 32.7 -10C47.1 -10 57 -2.5 58 10Z"/>
+  <path transform="translate(39.16 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(77.11 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14C22 9 27 7 33 7Q44 7 48 16C52 10 58 7 65 7C76 7 83 14 83 27V56H72.5V29Q72.5 16.5 62 16.5Q50.75 16.5 50.75 30V56H40.25V29Q40.25 16.5 30 16.5Q18.5 16.5 18.5 30V56Z"/>
+  <path transform="translate(132.55 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V56H47.5V49Q41 57 30 57C16.5 57 7 46 7 32S16.5 7 30 7Q41 7 47.5 15V8ZM17 32a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/>
+  <path transform="translate(185.68 11.5) scale(0.66)" fill-rule="evenodd" d="M3 56L28 -9H41L66 56H53.7L48.4 41.5H20.2L14.9 56ZM23.7 31.7H44.9L34.3 2.8Z"/>
+  <path transform="translate(226.6 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V53C57.5 66.3 48 73 32.1 73C19.3 73 10.6 68.8 8.8 60.5H19.8Q22.4 64.5 32.1 64.5Q47 64.5 47 53V48Q41 55.5 30 55.5C16.5 55.5 7 45.3 7 31.2S16.5 7 30 7Q41 7 47.5 15V8ZM17.3 31.2C17.3 39.8 23.5 46 32.2 46S47 39.8 47 31.2S40.8 16.4 32.2 16.4S17.3 22.6 17.3 31.2Z"/>
+  <path transform="translate(265.21 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(303.16 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14.6Q24 7 34 7C46.4 7 53.5 14.4 53.5 28V56H43V29Q43 16.6 31.5 16.6Q18.5 16.6 18.5 30.8V56Z"/>
+  <path transform="translate(340.45 11.5) scale(0.66)" fill-rule="evenodd" d="M12 17.5H3V8H12V-5H22.5V8H37.5L32.75 17.5H22.5V39.4Q22.5 46.5 29.5 46.5H36V56H27Q12 56 12 41Z"/>
+</svg></div><div class="caption">独立字标<code>最小高度 20 px</code></div></article>
+<article><div class="center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 64" fill="currentColor" height="46" class="">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+  <path transform="translate(69.38 11.5) scale(0.66)" fill-rule="evenodd" d="M58 10H46.5C45.5 3.7 40.5 0 32.5 0C24.6 0 19.5 3.7 19.5 9.2C19.5 22.7 59 13.9 59 37.2C59 49.5 48.4 57.2 33.1 57.2C17.5 57.2 7.7 49.6 7 36.4H18.7C19.6 43.3 25 47.3 33.4 47.3C42 47.3 47.4 43.7 47.4 37.9C47.4 24.1 8 33 8 9.5C8 -1.8 18.3 -10 32.7 -10C47.1 -10 57 -2.5 58 10Z"/>
+  <path transform="translate(107.66 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(145.61 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14C22 9 27 7 33 7Q44 7 48 16C52 10 58 7 65 7C76 7 83 14 83 27V56H72.5V29Q72.5 16.5 62 16.5Q50.75 16.5 50.75 30V56H40.25V29Q40.25 16.5 30 16.5Q18.5 16.5 18.5 30V56Z"/>
+  <path transform="translate(201.05 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V56H47.5V49Q41 57 30 57C16.5 57 7 46 7 32S16.5 7 30 7Q41 7 47.5 15V8ZM17 32a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/>
+</svg></div><div class="caption">紧凑横排<code>最小高度 20 px</code></div></article>
+<article><div class="center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 384" fill="currentColor" height="206" class="">
+  <path transform="translate(76 39) scale(3.8)" fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle transform="translate(76 39) scale(3.8)" class="lamp" cx="26" cy="32" r="5"/>
+  <path transform="translate(7.38 262) scale(0.66)" fill-rule="evenodd" d="M58 10H46.5C45.5 3.7 40.5 0 32.5 0C24.6 0 19.5 3.7 19.5 9.2C19.5 22.7 59 13.9 59 37.2C59 49.5 48.4 57.2 33.1 57.2C17.5 57.2 7.7 49.6 7 36.4H18.7C19.6 43.3 25 47.3 33.4 47.3C42 47.3 47.4 43.7 47.4 37.9C47.4 24.1 8 33 8 9.5C8 -1.8 18.3 -10 32.7 -10C47.1 -10 57 -2.5 58 10Z"/>
+  <path transform="translate(45.66 262) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(83.61 262) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14C22 9 27 7 33 7Q44 7 48 16C52 10 58 7 65 7C76 7 83 14 83 27V56H72.5V29Q72.5 16.5 62 16.5Q50.75 16.5 50.75 30V56H40.25V29Q40.25 16.5 30 16.5Q18.5 16.5 18.5 30V56Z"/>
+  <path transform="translate(139.05 262) scale(0.66)" fill-rule="evenodd" d="M57.5 8V56H47.5V49Q41 57 30 57C16.5 57 7 46 7 32S16.5 7 30 7Q41 7 47.5 15V8ZM17 32a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/>
+  <path transform="translate(192.18 262) scale(0.66)" fill-rule="evenodd" d="M3 56L28 -9H41L66 56H53.7L48.4 41.5H20.2L14.9 56ZM23.7 31.7H44.9L34.3 2.8Z"/>
+  <path transform="translate(233.1 262) scale(0.66)" fill-rule="evenodd" d="M57.5 8V53C57.5 66.3 48 73 32.1 73C19.3 73 10.6 68.8 8.8 60.5H19.8Q22.4 64.5 32.1 64.5Q47 64.5 47 53V48Q41 55.5 30 55.5C16.5 55.5 7 45.3 7 31.2S16.5 7 30 7Q41 7 47.5 15V8ZM17.3 31.2C17.3 39.8 23.5 46 32.2 46S47 39.8 47 31.2S40.8 16.4 32.2 16.4S17.3 22.6 17.3 31.2Z"/>
+  <path transform="translate(271.71 262) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(309.66 262) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14.6Q24 7 34 7C46.4 7 53.5 14.4 53.5 28V56H43V29Q43 16.6 31.5 16.6Q18.5 16.6 18.5 30.8V56Z"/>
+  <path transform="translate(346.95 262) scale(0.66)" fill-rule="evenodd" d="M12 17.5H3V8H12V-5H22.5V8H37.5L32.75 17.5H22.5V39.4Q22.5 46.5 29.5 46.5H36V56H27Q12 56 12 41Z"/>
+</svg></div><div class="caption">上下组合<code>最小宽度 128 px</code></div></article>
+</div><div class="panel ogrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="#f3f4f6" height="215" class="">
+  <rect width="1200" height="630" fill="#08090a"/>
+  <path transform="translate(120 196) scale(2.18679)" fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle transform="translate(120 196) scale(2.18679)" class="lamp" fill="#5b8cff" cx="26" cy="32" r="5"/>
+  <path transform="translate(271.719 221.148) scale(1.44328)" fill-rule="evenodd" d="M58 10H46.5C45.5 3.7 40.5 0 32.5 0C24.6 0 19.5 3.7 19.5 9.2C19.5 22.7 59 13.9 59 37.2C59 49.5 48.4 57.2 33.1 57.2C17.5 57.2 7.7 49.6 7 36.4H18.7C19.6 43.3 25 47.3 33.4 47.3C42 47.3 47.4 43.7 47.4 37.9C47.4 24.1 8 33 8 9.5C8 -1.8 18.3 -10 32.7 -10C47.1 -10 57 -2.5 58 10Z"/>
+  <path transform="translate(355.43 221.148) scale(1.44328)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(438.418 221.148) scale(1.44328)" fill-rule="evenodd" d="M8 56V8H18V14C22 9 27 7 33 7Q44 7 48 16C52 10 58 7 65 7C76 7 83 14 83 27V56H72.5V29Q72.5 16.5 62 16.5Q50.75 16.5 50.75 30V56H40.25V29Q40.25 16.5 30 16.5Q18.5 16.5 18.5 30V56Z"/>
+  <path transform="translate(559.654 221.148) scale(1.44328)" fill-rule="evenodd" d="M57.5 8V56H47.5V49Q41 57 30 57C16.5 57 7 46 7 32S16.5 7 30 7Q41 7 47.5 15V8ZM17 32a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/>
+  <path transform="translate(675.838 221.148) scale(1.44328)" fill-rule="evenodd" d="M3 56L28 -9H41L66 56H53.7L48.4 41.5H20.2L14.9 56ZM23.7 31.7H44.9L34.3 2.8Z"/>
+  <path transform="translate(765.321 221.148) scale(1.44328)" fill-rule="evenodd" d="M57.5 8V53C57.5 66.3 48 73 32.1 73C19.3 73 10.6 68.8 8.8 60.5H19.8Q22.4 64.5 32.1 64.5Q47 64.5 47 53V48Q41 55.5 30 55.5C16.5 55.5 7 45.3 7 31.2S16.5 7 30 7Q41 7 47.5 15V8ZM17.3 31.2C17.3 39.8 23.5 46 32.2 46S47 39.8 47 31.2S40.8 16.4 32.2 16.4S17.3 22.6 17.3 31.2Z"/>
+  <path transform="translate(849.753 221.148) scale(1.44328)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(932.742 221.148) scale(1.44328)" fill-rule="evenodd" d="M8 56V8H18V14.6Q24 7 34 7C46.4 7 53.5 14.4 53.5 28V56H43V29Q43 16.6 31.5 16.6Q18.5 16.6 18.5 30.8V56Z"/>
+  <path transform="translate(1014.29 221.148) scale(1.44328)" fill-rule="evenodd" d="M12 17.5H3V8H12V-5H22.5V8H37.5L32.75 17.5H22.5V39.4Q22.5 46.5 29.5 46.5H36V56H27Q12 56 12 41Z"/>
+  <rect id="subtitle-safe-area" x="136" y="410" width="928" height="66" fill="#17191d"/>
+</svg><div><b>分享卡片　 /　 1200 × 630</b><p>深灰矩形为单行副题预留。左上角在 (136, 410)，安全区为 928 × 66。导出时移除占位矩形。</p><div class="nav"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 439 64" fill="currentColor" height="20" class="lit">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+  <path transform="translate(69.38 11.5) scale(0.66)" fill-rule="evenodd" d="M58 10H46.5C45.5 3.7 40.5 0 32.5 0C24.6 0 19.5 3.7 19.5 9.2C19.5 22.7 59 13.9 59 37.2C59 49.5 48.4 57.2 33.1 57.2C17.5 57.2 7.7 49.6 7 36.4H18.7C19.6 43.3 25 47.3 33.4 47.3C42 47.3 47.4 43.7 47.4 37.9C47.4 24.1 8 33 8 9.5C8 -1.8 18.3 -10 32.7 -10C47.1 -10 57 -2.5 58 10Z"/>
+  <path transform="translate(107.66 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(145.61 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14C22 9 27 7 33 7Q44 7 48 16C52 10 58 7 65 7C76 7 83 14 83 27V56H72.5V29Q72.5 16.5 62 16.5Q50.75 16.5 50.75 30V56H40.25V29Q40.25 16.5 30 16.5Q18.5 16.5 18.5 30V56Z"/>
+  <path transform="translate(201.05 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V56H47.5V49Q41 57 30 57C16.5 57 7 46 7 32S16.5 7 30 7Q41 7 47.5 15V8ZM17 32a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/>
+  <path transform="translate(254.18 11.5) scale(0.66)" fill-rule="evenodd" d="M3 56L28 -9H41L66 56H53.7L48.4 41.5H20.2L14.9 56ZM23.7 31.7H44.9L34.3 2.8Z"/>
+  <path transform="translate(295.1 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V53C57.5 66.3 48 73 32.1 73C19.3 73 10.6 68.8 8.8 60.5H19.8Q22.4 64.5 32.1 64.5Q47 64.5 47 53V48Q41 55.5 30 55.5C16.5 55.5 7 45.3 7 31.2S16.5 7 30 7Q41 7 47.5 15V8ZM17.3 31.2C17.3 39.8 23.5 46 32.2 46S47 39.8 47 31.2S40.8 16.4 32.2 16.4S17.3 22.6 17.3 31.2Z"/>
+  <path transform="translate(333.71 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(371.66 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14.6Q24 7 34 7C46.4 7 53.5 14.4 53.5 28V56H43V29Q43 16.6 31.5 16.6Q18.5 16.6 18.5 30.8V56Z"/>
+  <path transform="translate(408.95 11.5) scale(0.66)" fill-rule="evenodd" d="M12 17.5H3V8H12V-5H22.5V8H37.5L32.75 17.5H22.5V39.4Q22.5 46.5 29.5 46.5H36V56H27Q12 56 12 41Z"/>
+</svg><small>概览</small><small>开发文档</small><small>更新日志</small></div><p>导航较窄时，横排全称可缩至高 20 px，约占 137 px 宽。</p></div></div>
+<p class="note">四周从可见轮廓向外至少留一倍环厚。独立字标按高度的 1/8 留白，视框内的空白可计入。</p></section>
+<section><div class="lead"><h2><span class="serial">04</span>标签页与应用图标</h2><p>标签页固定暗底。应用图标按背景选深浅版，两版都保留品牌蓝灯。</p></div>
+<div class="apps"><div class="panel">
+<div data-theme="dark"><div class="tabs"><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="#f3f4f6" height="16" class="">
+  <rect width="32" height="32" rx="7" fill="#08090a"/>
+  <path d="M28 6H14A10 10 0 1 0 23.1652 12H18.4721A6 6 0 1 1 14 10H26Z"/>
+  <circle class="lamp" cx="14" cy="16" r="3" fill="#5b8cff"/>
+</svg> Sema Agent · 文档 <span>×</span></div>快速开始　　 ×　 ＋</div><div class="row pixel"><canvas width="16" height="16" aria-label="标签图标放大五倍"></canvas><div><b>16 px　 /　 5 倍放大</b><p>灯径 3 px，臂下留 1 px。</p></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="#f3f4f6" height="32" class="">
+  <rect width="32" height="32" rx="7" fill="#08090a"/>
+  <path d="M28 6H14A10 10 0 1 0 23.1652 12H18.4721A6 6 0 1 1 14 10H26Z"/>
+  <circle class="lamp" cx="14" cy="16" r="3" fill="#5b8cff"/>
+</svg></div></div>
+<div data-theme="light"><div class="tabs"><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="#f3f4f6" height="16" class="">
+  <rect width="32" height="32" rx="7" fill="#08090a"/>
+  <path d="M28 6H14A10 10 0 1 0 23.1652 12H18.4721A6 6 0 1 1 14 10H26Z"/>
+  <circle class="lamp" cx="14" cy="16" r="3" fill="#5b8cff"/>
+</svg> Sema Agent · 文档 <span>×</span></div>快速开始　　 ×　 ＋</div><div class="row pixel"><canvas width="16" height="16" aria-label="标签图标放大五倍"></canvas><div><b>16 px　 /　 5 倍放大</b><p>灯径 3 px，臂下留 1 px。</p></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="#f3f4f6" height="32" class="">
+  <rect width="32" height="32" rx="7" fill="#08090a"/>
+  <path d="M28 6H14A10 10 0 1 0 23.1652 12H18.4721A6 6 0 1 1 14 10H26Z"/>
+  <circle class="lamp" cx="14" cy="16" r="3" fill="#5b8cff"/>
+</svg></div></div>
+</div><div class="panel">
+<div class="dock" data-theme="dark" style="background:#17191d"><code>512 →</code><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#f3f4f6" height="128" class="">
+  <rect width="512" height="512" rx="112" fill="#33363a"/>
+  <rect x="5" y="5" width="502" height="502" rx="107" fill="#08090a"/>
+  <path transform="translate(74 64) scale(6.4)" fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="240.4" cy="268.8" r="36" fill="#5b8cff"/>
+</svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#f3f4f6" height="64" class="">
+  <rect width="512" height="512" rx="112" fill="#33363a"/>
+  <rect x="5" y="5" width="502" height="502" rx="107" fill="#08090a"/>
+  <path transform="translate(74 64) scale(6.4)" fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="240.4" cy="268.8" r="36" fill="#5b8cff"/>
+</svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#f3f4f6" height="48" class="">
+  <rect width="512" height="512" rx="112" fill="#33363a"/>
+  <rect x="5" y="5" width="502" height="502" rx="107" fill="#08090a"/>
+  <path transform="translate(74 64) scale(6.4)" fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="240.4" cy="268.8" r="36" fill="#5b8cff"/>
+</svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#f3f4f6" height="32" class="">
+  <rect width="512" height="512" rx="112" fill="#33363a"/>
+  <rect x="5" y="5" width="502" height="502" rx="107" fill="#08090a"/>
+  <path transform="translate(74 64) scale(6.4)" fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="240.4" cy="268.8" r="36" fill="#5b8cff"/>
+</svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#f3f4f6" height="16" class="">
+  <rect width="512" height="512" rx="112" fill="#33363a"/>
+  <rect x="5" y="5" width="502" height="502" rx="107" fill="#08090a"/>
+  <path transform="translate(74 64) scale(6.4)" fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="240.4" cy="268.8" r="36" fill="#5b8cff"/>
+</svg></div>
+<div class="dock" data-theme="light" style="background:#eaebed"><code>512 →</code><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#0b0c0e" height="128" class="">
+  <rect width="512" height="512" rx="112" fill="#d5d8dd"/>
+  <rect x="5" y="5" width="502" height="502" rx="107" fill="#fafafb"/>
+  <path transform="translate(74 64) scale(6.4)" fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="240.4" cy="268.8" r="36" fill="#2447d6"/>
+</svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#0b0c0e" height="64" class="">
+  <rect width="512" height="512" rx="112" fill="#d5d8dd"/>
+  <rect x="5" y="5" width="502" height="502" rx="107" fill="#fafafb"/>
+  <path transform="translate(74 64) scale(6.4)" fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="240.4" cy="268.8" r="36" fill="#2447d6"/>
+</svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#0b0c0e" height="48" class="">
+  <rect width="512" height="512" rx="112" fill="#d5d8dd"/>
+  <rect x="5" y="5" width="502" height="502" rx="107" fill="#fafafb"/>
+  <path transform="translate(74 64) scale(6.4)" fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="240.4" cy="268.8" r="36" fill="#2447d6"/>
+</svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#0b0c0e" height="32" class="">
+  <rect width="512" height="512" rx="112" fill="#d5d8dd"/>
+  <rect x="5" y="5" width="502" height="502" rx="107" fill="#fafafb"/>
+  <path transform="translate(74 64) scale(6.4)" fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="240.4" cy="268.8" r="36" fill="#2447d6"/>
+</svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#0b0c0e" height="16" class="">
+  <rect width="512" height="512" rx="112" fill="#d5d8dd"/>
+  <rect x="5" y="5" width="502" height="502" rx="107" fill="#fafafb"/>
+  <path transform="translate(74 64) scale(6.4)" fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="240.4" cy="268.8" r="36" fill="#2447d6"/>
+</svg></div>
+<div class="icons"><div class="dock" style="background:#08090a"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#f3f4f6" height="50" class="">
+  <rect width="512" height="512" rx="112" fill="#33363a"/>
+  <rect x="5" y="5" width="502" height="502" rx="107" fill="#08090a"/>
+  <path transform="translate(74 64) scale(6.4)" fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="240.4" cy="268.8" r="36" fill="#5b8cff"/>
+</svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#0b0c0e" height="50" class="">
+  <rect width="512" height="512" rx="112" fill="#d5d8dd"/>
+  <rect x="5" y="5" width="502" height="502" rx="107" fill="#fafafb"/>
+  <path transform="translate(74 64) scale(6.4)" fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="240.4" cy="268.8" r="36" fill="#2447d6"/>
+</svg></div><div class="dock" style="background:#454950"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#f3f4f6" height="50" class="">
+  <rect width="512" height="512" rx="112" fill="#33363a"/>
+  <rect x="5" y="5" width="502" height="502" rx="107" fill="#08090a"/>
+  <path transform="translate(74 64) scale(6.4)" fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="240.4" cy="268.8" r="36" fill="#5b8cff"/>
+</svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#0b0c0e" height="50" class="">
+  <rect width="512" height="512" rx="112" fill="#d5d8dd"/>
+  <rect x="5" y="5" width="502" height="502" rx="107" fill="#fafafb"/>
+  <path transform="translate(74 64) scale(6.4)" fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="240.4" cy="268.8" r="36" fill="#2447d6"/>
+</svg></div><div class="dock" style="background:#b6bac0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#f3f4f6" height="50" class="">
+  <rect width="512" height="512" rx="112" fill="#33363a"/>
+  <rect x="5" y="5" width="502" height="502" rx="107" fill="#08090a"/>
+  <path transform="translate(74 64) scale(6.4)" fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="240.4" cy="268.8" r="36" fill="#5b8cff"/>
+</svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#0b0c0e" height="50" class="">
+  <rect width="512" height="512" rx="112" fill="#d5d8dd"/>
+  <rect x="5" y="5" width="502" height="502" rx="107" fill="#fafafb"/>
+  <path transform="translate(74 64) scale(6.4)" fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="240.4" cy="268.8" r="36" fill="#2447d6"/>
+</svg></div><div class="dock" style="background:#fafafb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#f3f4f6" height="50" class="">
+  <rect width="512" height="512" rx="112" fill="#33363a"/>
+  <rect x="5" y="5" width="502" height="502" rx="107" fill="#08090a"/>
+  <path transform="translate(74 64) scale(6.4)" fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="240.4" cy="268.8" r="36" fill="#5b8cff"/>
+</svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#0b0c0e" height="50" class="">
+  <rect width="512" height="512" rx="112" fill="#d5d8dd"/>
+  <rect x="5" y="5" width="502" height="502" rx="107" fill="#fafafb"/>
+  <path transform="translate(74 64) scale(6.4)" fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="240.4" cy="268.8" r="36" fill="#2447d6"/>
+</svg></div></div></div></div></section>
+<section><div class="lead"><h2><span class="serial">05</span>石墨、品牌蓝与三盏灯</h2><p>色块随主题切换。蓝色用于交互，绿、黄、红仅表示信号。</p></div>
+<div class="palette">
+<div class="swatch" style="background:var(--brand);color:var(--on-brand)"><b>品牌蓝</b><code data-color="brand"></code></div>
+<div class="swatch" style="background:var(--allow);color:var(--on-brand)"><b>放行</b><code data-color="allow"></code></div>
+<div class="swatch" style="background:var(--ask);color:var(--on-brand)"><b>询问</b><code data-color="ask"></code></div>
+<div class="swatch" style="background:var(--deny);color:var(--on-brand)"><b>拒绝</b><code data-color="deny"></code></div>
+</div><div class="matrix"><table><thead><tr><th>变量</th><th>用途</th><th>暗色　 /　 对比度</th><th>亮色　 /　 对比度</th><th>对照色</th></tr></thead><tbody>
+<tr class=""><td><code>--bg</code></td><td>页面与终端底色</td>
+<td><i style="background:#08090a"></i><code>#08090a</code><span>18.11∶1</span></td>
+<td><i style="background:#fafafb"></i><code>#fafafb</code><span>18.76∶1</span></td>
+<td><code>fg</code></td></tr>
+<tr class=""><td><code>--bg-1</code></td><td>面板与窗口底色</td>
+<td><i style="background:#0c0d0f"></i><code>#0c0d0f</code><span>17.67∶1</span></td>
+<td><i style="background:#ffffff"></i><code>#ffffff</code><span>19.57∶1</span></td>
+<td><code>fg</code></td></tr>
+<tr class=""><td><code>--bg-2</code></td><td>输入框与工具栏底色</td>
+<td><i style="background:#111316"></i><code>#111316</code><span>16.91∶1</span></td>
+<td><i style="background:#f3f4f5"></i><code>#f3f4f5</code><span>17.77∶1</span></td>
+<td><code>fg</code></td></tr>
+<tr class=""><td><code>--bg-3</code></td><td>悬浮层底色，文字用前两级</td>
+<td><i style="background:#17191d"></i><code>#17191d</code><span>15.99∶1</span></td>
+<td><i style="background:#eaebed"></i><code>#eaebed</code><span>16.40∶1</span></td>
+<td><code>fg</code></td></tr>
+<tr class="sep"><td><code>--line</code></td><td>装饰性分隔线</td>
+<td><i style="background:#1b1b1c"></i><code>#1b1b1c</code><span>1.16∶1</span></td>
+<td><i style="background:#e6e6e7"></i><code>#e6e6e7</code><span>1.20∶1</span></td>
+<td><code>bg</code></td></tr>
+<tr class=""><td><code>--line-2</code></td><td>面板内部分区线</td>
+<td><i style="background:#28292a"></i><code>#28292a</code><span>1.37∶1</span></td>
+<td><i style="background:#d6d7d8"></i><code>#d6d7d8</code><span>1.38∶1</span></td>
+<td><code>bg</code></td></tr>
+<tr class=""><td><code>--line-3</code></td><td>装饰性外框，不能单靠它标出控件</td>
+<td><i style="background:#434445"></i><code>#434445</code><span>2.04∶1</span></td>
+<td><i style="background:#b3b3b5"></i><code>#b3b3b5</code><span>2.01∶1</span></td>
+<td><code>bg</code></td></tr>
+<tr class="sep"><td><code>--fg</code></td><td>正文与控件标签</td>
+<td><i style="background:#f3f4f6"></i><code>#f3f4f6</code><span>18.11∶1</span></td>
+<td><i style="background:#0b0c0e"></i><code>#0b0c0e</code><span>18.76∶1</span></td>
+<td><code>bg</code></td></tr>
+<tr class=""><td><code>--fg-2</code></td><td>次要文字与悬浮层说明</td>
+<td><i style="background:#a4a8af"></i><code>#a4a8af</code><span>8.35∶1</span></td>
+<td><i style="background:#4a4f56"></i><code>#4a4f56</code><span>7.91∶1</span></td>
+<td><code>bg</code></td></tr>
+<tr class=""><td><code>--fg-3</code></td><td>弱化文字与必要的控件边界，亮色第三级浮层改用 fg-2</td>
+<td><i style="background:#898f99"></i><code>#898f99</code><span>6.12∶1</span></td>
+<td><i style="background:#666b74"></i><code>#666b74</code><span>5.14∶1</span></td>
+<td><code>bg</code></td></tr>
+<tr class=""><td><code>--fg-4</code></td><td>仅装饰与禁用图形，不排文字</td>
+<td><i style="background:#454950"></i><code>#454950</code><span>2.20∶1</span></td>
+<td><i style="background:#b6bac0"></i><code>#b6bac0</code><span>1.87∶1</span></td>
+<td><code>bg</code></td></tr>
+<tr class="sep"><td><code>--brand</code></td><td>链接、当前项、空闲灯与主按钮底色</td>
+<td><i style="background:#5b8cff"></i><code>#5b8cff</code><span>6.30∶1</span></td>
+<td><i style="background:#2447d6"></i><code>#2447d6</code><span>6.83∶1</span></td>
+<td><code>bg</code></td></tr>
+<tr class=""><td><code>--brand-hover</code></td><td>链接及主按钮悬停</td>
+<td><i style="background:#79a2ff"></i><code>#79a2ff</code><span>8.00∶1</span></td>
+<td><i style="background:#1b36b7"></i><code>#1b36b7</code><span>8.92∶1</span></td>
+<td><code>bg</code></td></tr>
+<tr class=""><td><code>--brand-soft</code></td><td>当前行底色，配品牌蓝标记</td>
+<td><i style="background:#101622"></i><code>#101622</code><span>5.72∶1</span></td>
+<td><i style="background:#e5e8f7"></i><code>#e5e8f7</code><span>5.84∶1</span></td>
+<td><code>brand</code></td></tr>
+<tr class=""><td><code>--on-brand</code></td><td>主按钮文字与图形</td>
+<td><i style="background:#08090a"></i><code>#08090a</code><span>6.30∶1</span></td>
+<td><i style="background:#ffffff"></i><code>#ffffff</code><span>7.13∶1</span></td>
+<td><code>brand</code></td></tr>
+<tr class="sep"><td><code>--allow</code></td><td>放行、成功或运行中</td>
+<td><i style="background:#3fcf8e"></i><code>#3fcf8e</code><span>9.99∶1</span></td>
+<td><i style="background:#08784c"></i><code>#08784c</code><span>5.30∶1</span></td>
+<td><code>bg</code></td></tr>
+<tr class=""><td><code>--allow-soft</code></td><td>成功提示底色</td>
+<td><i style="background:#0e1d17"></i><code>#0e1d17</code><span>8.72∶1</span></td>
+<td><i style="background:#e2edea"></i><code>#e2edea</code><span>4.61∶1</span></td>
+<td><code>allow</code></td></tr>
+<tr class=""><td><code>--ask</code></td><td>等待批准或需要注意</td>
+<td><i style="background:#f0b140"></i><code>#f0b140</code><span>10.50∶1</span></td>
+<td><i style="background:#975800"></i><code>#975800</code><span>5.42∶1</span></td>
+<td><code>bg</code></td></tr>
+<tr class=""><td><code>--ask-soft</code></td><td>审批提示底色</td>
+<td><i style="background:#1f1a0f"></i><code>#1f1a0f</code><span>9.13∶1</span></td>
+<td><i style="background:#f0eae2"></i><code>#f0eae2</code><span>4.73∶1</span></td>
+<td><code>ask</code></td></tr>
+<tr class=""><td><code>--deny</code></td><td>拒绝或错误，亮色浮层仅用作灯或图形</td>
+<td><i style="background:#f1585d"></i><code>#f1585d</code><span>5.97∶1</span></td>
+<td><i style="background:#cf3238"></i><code>#cf3238</code><span>4.83∶1</span></td>
+<td><code>bg</code></td></tr>
+<tr class=""><td><code>--deny-soft</code></td><td>错误提示底色，亮色只混入 4% 红</td>
+<td><i style="background:#1f1112"></i><code>#1f1112</code><span>5.49∶1</span></td>
+<td><i style="background:#f8f2f3"></i><code>#f8f2f3</code><span>4.56∶1</span></td>
+<td><code>deny</code></td></tr>
+<tr class="sep"><td><code>--focus</code></td><td>焦点环，离控件 2 像素</td>
+<td><i style="background:#5b8cff"></i><code>#5b8cff</code><span>6.30∶1</span></td>
+<td><i style="background:#2447d6"></i><code>#2447d6</code><span>6.83∶1</span></td>
+<td><code>bg</code></td></tr>
+<tr class=""><td><code>--selection</code></td><td>选区底色，配 fg 文字</td>
+<td><i style="background:#203761"></i><code>#203761</code><span>10.72∶1</span></td>
+<td><i style="background:#ced9ff"></i><code>#ced9ff</code><span>13.97∶1</span></td>
+<td><code>fg</code></td></tr>
+</tbody></table></div><p class="note">按 WCAG 相对亮度计算。线色列出叠在页面上的合成值。装饰线和第四级灰不能承载信息，正文与控件文字至少 4.5∶1。</p>
+<p>暗色主题的蓝底按钮用石墨黑字，白字只有 3.16∶1。亮色浮层上的弱化文字改用 fg-2，错误用红灯配正文，或移入 deny-soft。</p></section>
+<section><div class="lead"><h2><span class="serial">06</span>状态灯与活动记号</h2><p>只有运行灯呼吸。等待批准与被拒时保持常亮，文字始终可见。</p></div>
+<div class="grid"><div class="panel" data-theme="dark"><div class="sa-states" role="group" aria-label="信号状态">
+  <div class="sa-idle"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg><span>空闲</span></div>
+  <div class="sa-allow"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg><span>运行中</span></div>
+  <div class="sa-ask"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg><span>等你批准</span></div>
+  <div class="sa-deny"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg><span>被拒或出错</span></div>
+</div>
+</div><div class="panel" data-theme="light"><div class="sa-states" role="group" aria-label="信号状态">
+  <div class="sa-idle"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg><span>空闲</span></div>
+  <div class="sa-allow"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg><span>运行中</span></div>
+  <div class="sa-ask"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg><span>等你批准</span></div>
+  <div class="sa-deny"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg><span>被拒或出错</span></div>
+</div>
+</div></div>
+<div class="motion panel"><div class="think"><div class="sa-activity" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 10" fill="currentColor">
+  <circle cx="5" cy="5" r="5"/>
+  <circle cx="23" cy="5" r="5"/>
+  <circle cx="41" cy="5" r="5"/>
+</svg>
+</div>
+正在思考</div><div class="beats"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 10" fill="currentColor">
+  <circle cx="5" cy="5" r="5"/>
+  <circle cx="23" cy="5" r="5"/>
+  <circle cx="41" cy="5" r="5"/>
+</svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 10" fill="currentColor">
+  <circle cx="5" cy="5" r="5"/>
+  <circle cx="23" cy="5" r="5"/>
+  <circle cx="41" cy="5" r="5"/>
+</svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 10" fill="currentColor">
+  <circle cx="5" cy="5" r="5"/>
+  <circle cx="23" cy="5" r="5"/>
+  <circle cx="41" cy="5" r="5"/>
+</svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 10" fill="currentColor">
+  <circle cx="5" cy="5" r="5"/>
+  <circle cx="23" cy="5" r="5"/>
+  <circle cx="41" cy="5" r="5"/>
+</svg></div><div><b>三拍亮起，一拍停顿</b><p>每拍 480 毫秒。减少动态时三点静止。</p></div></div></section>
+<section><div class="lead"><h2><span class="serial">07</span>终端、桌面与管理台</h2><p>终端用等宽字符。桌面端与网页端共用标题栏、问候与输入区的样式。</p></div>
+<div class="grid">
+<div class="window" data-theme="dark"><div class="bar"><div class="lights"><i></i><i></i><i></i></div>暗色终端<small>sema</small></div>
+<div class="cli"><div><b>σ</b> Sema Agent <em>　/　终端</em></div>
+<div><b>&gt;</b> 检查本次修改，列出需要批准的操作</div>
+<div><span class="spin">o..</span> Thinking… <em> 12s</em></div>
+<div class="auth"><em>权限</em><span class="allow">+ allow</span><span class="ask">? ask</span><span class="deny">! deny</span></div></div></div>
+<div class="window" data-theme="light"><div class="bar"><div class="lights"><i></i><i></i><i></i></div>亮色终端<small>sema</small></div>
+<div class="cli"><div><b>σ</b> Sema Agent <em>　/　终端</em></div>
+<div><b>&gt;</b> 检查本次修改，列出需要批准的操作</div>
+<div><span class="spin">o..</span> Thinking… <em> 12s</em></div>
+<div class="auth"><em>权限</em><span class="allow">+ allow</span><span class="ask">? ask</span><span class="deny">! deny</span></div></div></div>
+</div><div class="mapping"><b>256 色最近项　<small>暗 / 亮</small></b>
+<div><small>蓝与提示符</small><code>69 / 26</code></div>
+<div><small>绿</small><code>78 / 29</code></div>
+<div><small>黄</small><code>215 / 94</code></div>
+<div><small>红</small><code>203 / 167</code></div>
+<div><small>正文</small><code>255 / 232</code></div>
+<div><small>弱化文字</small><code>246 / 242</code></div>
+</div><p class="note">σ 仅在确认占一列时使用。字形缺失、宽度不定或旧代码页下，启动头改用 <code>... Sema Agent</code>。转圈固定三列。256 色白底用 160 号排拒绝文字，167 号仅用于图形。</p>
+<div class="grid examples"><div class="window desktop"><div class="bar"><div class="lights"><i></i><i></i><i></i></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" height="24" class="lit">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg> Sema Agent <small>桌面端与网页端</small></div>
+<div class="app"><aside><div>新建会话</div><div class="pick">检查本次修改</div><div>整理测试记录</div></aside>
+<div class="chat"><div class="row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" height="32" class="lit">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg><b>今天想完成什么？</b></div><div class="think"><div class="sa-activity" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 10" fill="currentColor">
+  <circle cx="5" cy="5" r="5"/>
+  <circle cx="23" cy="5" r="5"/>
+  <circle cx="41" cy="5" r="5"/>
+</svg>
+</div>
+正在思考</div><div class="input">补充一条指令…<span class="primary">发送 ↑</span></div></div></div></div>
+<div class="window console" data-theme="light"><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="#f3f4f6" height="16" class="">
+  <rect width="32" height="32" rx="7" fill="#08090a"/>
+  <path d="M28 6H14A10 10 0 1 0 23.1652 12H18.4721A6 6 0 1 1 14 10H26Z"/>
+  <circle class="lamp" cx="14" cy="16" r="3" fill="#5b8cff"/>
+</svg> Sema Agent · 管理台 <small>＋</small></div>
+<div class="app"><aside><div class="nav"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 439 64" fill="currentColor" height="27" class="lit">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+  <path transform="translate(69.38 11.5) scale(0.66)" fill-rule="evenodd" d="M58 10H46.5C45.5 3.7 40.5 0 32.5 0C24.6 0 19.5 3.7 19.5 9.2C19.5 22.7 59 13.9 59 37.2C59 49.5 48.4 57.2 33.1 57.2C17.5 57.2 7.7 49.6 7 36.4H18.7C19.6 43.3 25 47.3 33.4 47.3C42 47.3 47.4 43.7 47.4 37.9C47.4 24.1 8 33 8 9.5C8 -1.8 18.3 -10 32.7 -10C47.1 -10 57 -2.5 58 10Z"/>
+  <path transform="translate(107.66 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(145.61 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14C22 9 27 7 33 7Q44 7 48 16C52 10 58 7 65 7C76 7 83 14 83 27V56H72.5V29Q72.5 16.5 62 16.5Q50.75 16.5 50.75 30V56H40.25V29Q40.25 16.5 30 16.5Q18.5 16.5 18.5 30V56Z"/>
+  <path transform="translate(201.05 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V56H47.5V49Q41 57 30 57C16.5 57 7 46 7 32S16.5 7 30 7Q41 7 47.5 15V8ZM17 32a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/>
+  <path transform="translate(254.18 11.5) scale(0.66)" fill-rule="evenodd" d="M3 56L28 -9H41L66 56H53.7L48.4 41.5H20.2L14.9 56ZM23.7 31.7H44.9L34.3 2.8Z"/>
+  <path transform="translate(295.1 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V53C57.5 66.3 48 73 32.1 73C19.3 73 10.6 68.8 8.8 60.5H19.8Q22.4 64.5 32.1 64.5Q47 64.5 47 53V48Q41 55.5 30 55.5C16.5 55.5 7 45.3 7 31.2S16.5 7 30 7Q41 7 47.5 15V8ZM17.3 31.2C17.3 39.8 23.5 46 32.2 46S47 39.8 47 31.2S40.8 16.4 32.2 16.4S17.3 22.6 17.3 31.2Z"/>
+  <path transform="translate(333.71 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(371.66 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14.6Q24 7 34 7C46.4 7 53.5 14.4 53.5 28V56H43V29Q43 16.6 31.5 16.6Q18.5 16.6 18.5 30.8V56Z"/>
+  <path transform="translate(408.95 11.5) scale(0.66)" fill-rule="evenodd" d="M12 17.5H3V8H12V-5H22.5V8H37.5L32.75 17.5H22.5V39.4Q22.5 46.5 29.5 46.5H36V56H27Q12 56 12 41Z"/>
+</svg></div><div class="pick">工作区</div><div>成员与权限</div><div>审计日志</div></aside>
+<div class="screen"><small>管理台　 /　 概览</small><h2>工作区</h2><div>默认工作区</div><div>开发环境</div></div></div></div></div></section>
+<section><div class="lead"><h2><span class="serial">08</span>用法检查</h2><p>保留比例、轮廓与颜色含义。错误示例仅供对照。</p></div>
+<div class="three">
+<div class="test"><div><span class="example"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" height="60" class="">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg></span><span><b>正确</b>等比缩放</span></div><div class="bad"><span class="example"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" height="60" style="transform:scaleX(1.5)">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg></span><span><b>错误</b>横向拉伸</span></div></div>
+<div class="test"><div><span class="example"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" height="60" class="lit">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg></span><span><b>正确</b>保留开口</span></div><div class="bad"><span class="example"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" height="60" style="stroke:currentColor;stroke-width:3">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+</svg></span><span><b>错误</b>额外描边</span></div></div>
+<div class="test"><div><span class="example"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 439 64" fill="currentColor" height="20" class="lit">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+  <path transform="translate(69.38 11.5) scale(0.66)" fill-rule="evenodd" d="M58 10H46.5C45.5 3.7 40.5 0 32.5 0C24.6 0 19.5 3.7 19.5 9.2C19.5 22.7 59 13.9 59 37.2C59 49.5 48.4 57.2 33.1 57.2C17.5 57.2 7.7 49.6 7 36.4H18.7C19.6 43.3 25 47.3 33.4 47.3C42 47.3 47.4 43.7 47.4 37.9C47.4 24.1 8 33 8 9.5C8 -1.8 18.3 -10 32.7 -10C47.1 -10 57 -2.5 58 10Z"/>
+  <path transform="translate(107.66 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(145.61 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14C22 9 27 7 33 7Q44 7 48 16C52 10 58 7 65 7C76 7 83 14 83 27V56H72.5V29Q72.5 16.5 62 16.5Q50.75 16.5 50.75 30V56H40.25V29Q40.25 16.5 30 16.5Q18.5 16.5 18.5 30V56Z"/>
+  <path transform="translate(201.05 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V56H47.5V49Q41 57 30 57C16.5 57 7 46 7 32S16.5 7 30 7Q41 7 47.5 15V8ZM17 32a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/>
+  <path transform="translate(254.18 11.5) scale(0.66)" fill-rule="evenodd" d="M3 56L28 -9H41L66 56H53.7L48.4 41.5H20.2L14.9 56ZM23.7 31.7H44.9L34.3 2.8Z"/>
+  <path transform="translate(295.1 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V53C57.5 66.3 48 73 32.1 73C19.3 73 10.6 68.8 8.8 60.5H19.8Q22.4 64.5 32.1 64.5Q47 64.5 47 53V48Q41 55.5 30 55.5C16.5 55.5 7 45.3 7 31.2S16.5 7 30 7Q41 7 47.5 15V8ZM17.3 31.2C17.3 39.8 23.5 46 32.2 46S47 39.8 47 31.2S40.8 16.4 32.2 16.4S17.3 22.6 17.3 31.2Z"/>
+  <path transform="translate(333.71 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(371.66 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14.6Q24 7 34 7C46.4 7 53.5 14.4 53.5 28V56H43V29Q43 16.6 31.5 16.6Q18.5 16.6 18.5 30.8V56Z"/>
+  <path transform="translate(408.95 11.5) scale(0.66)" fill-rule="evenodd" d="M12 17.5H3V8H12V-5H22.5V8H37.5L32.75 17.5H22.5V39.4Q22.5 46.5 29.5 46.5H36V56H27Q12 56 12 41Z"/>
+</svg></span><span><b>正确</b>只点亮灯心</span></div><div class="bad"><span class="example"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 439 64" fill="currentColor" height="20" class="blue">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+  <path transform="translate(69.38 11.5) scale(0.66)" fill-rule="evenodd" d="M58 10H46.5C45.5 3.7 40.5 0 32.5 0C24.6 0 19.5 3.7 19.5 9.2C19.5 22.7 59 13.9 59 37.2C59 49.5 48.4 57.2 33.1 57.2C17.5 57.2 7.7 49.6 7 36.4H18.7C19.6 43.3 25 47.3 33.4 47.3C42 47.3 47.4 43.7 47.4 37.9C47.4 24.1 8 33 8 9.5C8 -1.8 18.3 -10 32.7 -10C47.1 -10 57 -2.5 58 10Z"/>
+  <path transform="translate(107.66 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(145.61 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14C22 9 27 7 33 7Q44 7 48 16C52 10 58 7 65 7C76 7 83 14 83 27V56H72.5V29Q72.5 16.5 62 16.5Q50.75 16.5 50.75 30V56H40.25V29Q40.25 16.5 30 16.5Q18.5 16.5 18.5 30V56Z"/>
+  <path transform="translate(201.05 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V56H47.5V49Q41 57 30 57C16.5 57 7 46 7 32S16.5 7 30 7Q41 7 47.5 15V8ZM17 32a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/>
+  <path transform="translate(254.18 11.5) scale(0.66)" fill-rule="evenodd" d="M3 56L28 -9H41L66 56H53.7L48.4 41.5H20.2L14.9 56ZM23.7 31.7H44.9L34.3 2.8Z"/>
+  <path transform="translate(295.1 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V53C57.5 66.3 48 73 32.1 73C19.3 73 10.6 68.8 8.8 60.5H19.8Q22.4 64.5 32.1 64.5Q47 64.5 47 53V48Q41 55.5 30 55.5C16.5 55.5 7 45.3 7 31.2S16.5 7 30 7Q41 7 47.5 15V8ZM17.3 31.2C17.3 39.8 23.5 46 32.2 46S47 39.8 47 31.2S40.8 16.4 32.2 16.4S17.3 22.6 17.3 31.2Z"/>
+  <path transform="translate(333.71 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(371.66 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14.6Q24 7 34 7C46.4 7 53.5 14.4 53.5 28V56H43V29Q43 16.6 31.5 16.6Q18.5 16.6 18.5 30.8V56Z"/>
+  <path transform="translate(408.95 11.5) scale(0.66)" fill-rule="evenodd" d="M12 17.5H3V8H12V-5H22.5V8H37.5L32.75 17.5H22.5V39.4Q22.5 46.5 29.5 46.5H36V56H27Q12 56 12 41Z"/>
+</svg></span><span><b>错误</b>整组染蓝</span></div></div>
+</div></section><footer><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 439 64" fill="currentColor" height="26" class="">
+  <path fill-rule="evenodd" d="M58 12H26A20 20 0 1 0 44.3303 24H34.9443A12 12 0 1 1 26 20H54Z"/>
+  <circle class="lamp" cx="26" cy="32" r="5"/>
+  <path transform="translate(69.38 11.5) scale(0.66)" fill-rule="evenodd" d="M58 10H46.5C45.5 3.7 40.5 0 32.5 0C24.6 0 19.5 3.7 19.5 9.2C19.5 22.7 59 13.9 59 37.2C59 49.5 48.4 57.2 33.1 57.2C17.5 57.2 7.7 49.6 7 36.4H18.7C19.6 43.3 25 47.3 33.4 47.3C42 47.3 47.4 43.7 47.4 37.9C47.4 24.1 8 33 8 9.5C8 -1.8 18.3 -10 32.7 -10C47.1 -10 57 -2.5 58 10Z"/>
+  <path transform="translate(107.66 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(145.61 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14C22 9 27 7 33 7Q44 7 48 16C52 10 58 7 65 7C76 7 83 14 83 27V56H72.5V29Q72.5 16.5 62 16.5Q50.75 16.5 50.75 30V56H40.25V29Q40.25 16.5 30 16.5Q18.5 16.5 18.5 30V56Z"/>
+  <path transform="translate(201.05 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V56H47.5V49Q41 57 30 57C16.5 57 7 46 7 32S16.5 7 30 7Q41 7 47.5 15V8ZM17 32a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/>
+  <path transform="translate(254.18 11.5) scale(0.66)" fill-rule="evenodd" d="M3 56L28 -9H41L66 56H53.7L48.4 41.5H20.2L14.9 56ZM23.7 31.7H44.9L34.3 2.8Z"/>
+  <path transform="translate(295.1 11.5) scale(0.66)" fill-rule="evenodd" d="M57.5 8V53C57.5 66.3 48 73 32.1 73C19.3 73 10.6 68.8 8.8 60.5H19.8Q22.4 64.5 32.1 64.5Q47 64.5 47 53V48Q41 55.5 30 55.5C16.5 55.5 7 45.3 7 31.2S16.5 7 30 7Q41 7 47.5 15V8ZM17.3 31.2C17.3 39.8 23.5 46 32.2 46S47 39.8 47 31.2S40.8 16.4 32.2 16.4S17.3 22.6 17.3 31.2Z"/>
+  <path transform="translate(333.71 11.5) scale(0.66)" fill-rule="evenodd" d="M56.5 35.5H17.4C18.8 43.2 24 47 32 47Q40.5 47 44 41.5H55Q50 57 32 57C17 57 7 46.5 7 32S17 7 32 7C47 7 57.2 17.6 56.5 35.5ZM17.5 27.5H46C44.3 20.6 39.5 17 32 17S19.3 20.6 17.5 27.5Z"/>
+  <path transform="translate(371.66 11.5) scale(0.66)" fill-rule="evenodd" d="M8 56V8H18V14.6Q24 7 34 7C46.4 7 53.5 14.4 53.5 28V56H43V29Q43 16.6 31.5 16.6Q18.5 16.6 18.5 30.8V56Z"/>
+  <path transform="translate(408.95 11.5) scale(0.66)" fill-rule="evenodd" d="M12 17.5H3V8H12V-5H22.5V8H37.5L32.75 17.5H22.5V39.4Q22.5 46.5 29.5 46.5H36V56H27Q12 56 12 41Z"/>
+</svg><code>品牌规格　 /　 03</code><small>主标记　 ·　 字标　 ·　 活动记号</small></footer></main>
+<script>
+const root=document.documentElement,btn=document.querySelector('#theme')
+function refresh(){
+ document.querySelectorAll('[data-color]').forEach(el=>el.textContent=getComputedStyle(el).getPropertyValue('--'+el.dataset.color).trim())
+ btn.textContent=root.dataset.theme=='dark'?'切换亮色':'切换暗色'
+}
+btn.onclick=()=>{root.dataset.theme=root.dataset.theme=='dark'?'light':'dark';refresh()}
+refresh()
+document.querySelectorAll('canvas').forEach(c=>{
+ const img=new Image(16,16)
+ img.onload=()=>c.getContext('2d').drawImage(img,0,0,16,16)
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c.closest('[data-theme]').querySelector('.tabs svg')))
+})
+const motion=matchMedia('(prefers-reduced-motion: reduce)'),frames=["o..", "o..", "...", "...", ".o.", ".o.", "...", "...", "..o", "..o", "...", "...", "...", "...", "...", "..."]
+let timer
+function play(){
+ clearInterval(timer)
+ let i=0
+ function draw(){document.querySelectorAll('.spin').forEach(x=>x.textContent=motion.matches?'...':frames[i]);i=(i+1)%frames.length}
+ draw()
+ if(!motion.matches)timer=setInterval(draw,120)
+}
+motion.addEventListener('change',play);play()
+</script></body></html>
