@@ -250,7 +250,7 @@ Each product is developed in its own repository. This one, `sema`, is the front 
 | [sema-computer-use](https://github.com/sema-agent/sema-computer-use) | The program that lets an agent read windows, click and type in the desktop apps on your computer. | Included in the desktop app | Preview |
 | [sema-model-catalog](https://github.com/sema-agent/sema-model-catalog) | One JSON file that lists model providers: their addresses, protocols and the limits of their models. | One file, `dist/catalog.json` | Stable |
 | [sema-test](https://github.com/sema-agent/sema-test) | Tests and benchmarks that run published releases the way a user would and check the results. | Scripts you run from source | Preview |
-| [sema-websearch](https://github.com/sema-agent/sema-websearch) | Planned: a search service you host yourself, so agents can use several web search sources through one address. | None yet | Coming soon |
+| [sema-websearch](https://github.com/sema-agent/sema-websearch) | Web search and page reading for agents, run on your own machine, with several search sources behind one program. | Program you build from source; no public download yet | Preview |
 
 Stable: released for everyday use. Preview: usable, but it may change or lack a part. Coming soon: no code yet.
 

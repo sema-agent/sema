@@ -250,7 +250,7 @@ SEMA_INSTALL_ROOT="$HOME/sema-test" sh install.sh --no-onboard
 | [sema-computer-use](https://github.com/sema-agent/sema-computer-use) | 让代理在你电脑的桌面应用里看窗口、点击和输入的程序。 | 包含在桌面端里 | 预览 |
 | [sema-model-catalog](https://github.com/sema-agent/sema-model-catalog) | 一个 JSON 文件，列出各家模型服务商的接口地址、协议和模型上限。 | 一个文件，`dist/catalog.json` | 稳定 |
 | [sema-test](https://github.com/sema-agent/sema-test) | 像用户那样运行已发布的版本，再检查结果的测试和基准评测。 | 脚本，从源码运行 | 预览 |
-| [sema-websearch](https://github.com/sema-agent/sema-websearch) | 规划中：由你自己部署的搜索服务，代理连一个地址就能用上多家网页搜索。 | 暂无 | 即将推出 |
+| [sema-websearch](https://github.com/sema-agent/sema-websearch) | 给代理用的网页搜索和网页读取，跑在你自己的机器上，一个程序接多家搜索来源。 | 程序，要从源码构建；还没有公开下载 | 预览 |
 
 稳定：已经发布，可以日常使用。预览：能用，但可能改动，或者还缺一部分。即将推出：还没有代码。
 
