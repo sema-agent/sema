@@ -1,5 +1,5 @@
 name: Feature request / 功能需求
-description: Something you need Sema to do that it does not do today. / 你需要 Sema 做到、而它今天还做不到的事。
+description: Something you need Sema Agent to do that it does not do today. / 你需要 Sema Agent 做到、而它今天还做不到的事。
 labels: ["enhancement"]
 body:
   - type: markdown

@@ -2,7 +2,7 @@
 
 [中文](#参与方式)
 
-This repository is the front door of the Sema project. It holds the install scripts, the roadmap and the issue tracker. Product code is developed in separate repositories that are not public, so pull requests here cover the install scripts and documents. By taking part you agree to the [code of conduct](./CODE_OF_CONDUCT.md).
+This repository is the front door of the Sema Agent project. It holds the install scripts, the roadmap and the issue tracker. Product code is developed in separate repositories that are not public, so pull requests here cover the install scripts and documents. By taking part you agree to the [code of conduct](./CODE_OF_CONDUCT.md).
 
 ## Report a bug
 
@@ -32,7 +32,7 @@ Keep `install.sh` POSIX `sh` (it must pass `sh -n` and run under `dash`), and ke
 <!-- TODO(maintainers): decide the contribution terms for pull requests (for example DCO or a CLA) and state them here. -->
 A maintainer may ask you to confirm the contribution terms before a pull request is merged.
 
-## Build on Sema
+## Build on Sema Agent
 
 You do not need access to the product source for any of these. The [extension guide](https://sema-agent.com/extend/overview/) helps you pick a method. Publish under your own name and open an issue to tell us about it.
 
@@ -43,7 +43,7 @@ You do not need access to the product source for any of these. The [extension gu
 
 ## Licenses
 
-- Most Sema packages are **BUSL-1.1**, a source-available license. It is not an open-source license. Personal, educational, research and other non-commercial use is free, production included. Commercial production use needs a commercial license. On **2030-07-13** the code converts to **Apache-2.0**.
+- Most Sema Agent packages are **BUSL-1.1**, a source-available license. It is not an open-source license. Personal, educational, research and other non-commercial use is free, production included. Commercial production use needs a commercial license. On **2030-07-13** the code converts to **Apache-2.0**.
 - The connectors are **Apache-2.0**. `@sema-agent/client-core` and `@sema-agent/agent-types` are **MIT**.
 - The license file inside each package is the one that applies to it.
 - What you build on top (a connector, a skill, a plugin, a mod) is yours, under the license you choose.
@@ -60,7 +60,7 @@ English and Chinese are both fine in issues and pull requests.
 
 # 参与方式
 
-本仓是 Sema 项目的前门，放着安装脚本、路线图和 issue。产品代码在另外的仓库里开发，没有公开，所以这里的 pull request 只收安装脚本和文档的修改。参与即表示你同意[行为准则](./CODE_OF_CONDUCT.md)。
+本仓是 Sema Agent 项目的前门，放着安装脚本、路线图和 issue。产品代码在另外的仓库里开发，没有公开，所以这里的 pull request 只收安装脚本和文档的修改。参与即表示你同意[行为准则](./CODE_OF_CONDUCT.md)。
 
 ## 报 bug
 
@@ -90,7 +90,7 @@ English and Chinese are both fine in issues and pull requests.
 <!-- TODO(maintainers): decide the contribution terms for pull requests (for example DCO or a CLA) and state them here. -->
 合并 pull request 之前，维护者可能会请你确认贡献条款。
 
-## 在 Sema 上面做东西
+## 在 Sema Agent 上面做东西
 
 下面这些都不需要拿到产品源码。选哪种方式，看[扩展总览](https://sema-agent.com/zh/extend/overview/)。用你自己的名义发布，再开个 issue 告诉我们。
 
@@ -101,7 +101,7 @@ English and Chinese are both fine in issues and pull requests.
 
 ## 许可
 
-- Sema 的多数包是 **BUSL-1.1**，属于源码可得许可，不属于开源许可。个人、教育、研究和其他非商业用途免费，包括用在生产上。商用生产需要商业授权。**2030-07-13** 起代码转为 **Apache-2.0**。
+- Sema Agent 的多数包是 **BUSL-1.1**，属于源码可得许可，不属于开源许可。个人、教育、研究和其他非商业用途免费，包括用在生产上。商用生产需要商业授权。**2030-07-13** 起代码转为 **Apache-2.0**。
 - 连接器是 **Apache-2.0**，`@sema-agent/client-core` 和 `@sema-agent/agent-types` 是 **MIT**。
 - 每个包以它自带的许可文件为准。
 - 你在上面做的东西（连接器、技能、插件、扩展包）归你，许可由你选。

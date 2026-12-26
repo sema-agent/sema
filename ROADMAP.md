@@ -1,8 +1,8 @@
-# Roadmap
+# Sema Agent roadmap
 
 [中文](./ROADMAP.zh-CN.md) · [Full roadmap on the website](https://sema-agent.com/roadmap/)
 
-What is coming to each Sema product. These are the highlights; every item is on the [website roadmap](https://sema-agent.com/roadmap/). For what you can use today, see the [docs](https://sema-agent.com/docs/). Items carry no dates, and plans can change.
+What is coming to each Sema Agent product. These are the highlights; every item is on the [website roadmap](https://sema-agent.com/roadmap/). For what you can use today, see the [docs](https://sema-agent.com/docs/). Items carry no dates, and plans can change.
 
 | Status | Meaning |
 |---|---|

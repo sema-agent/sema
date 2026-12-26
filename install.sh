@@ -1,5 +1,5 @@
 #!/bin/sh
-# Sema installer for macOS and Linux.
+# Sema Agent installer for macOS and Linux.
 #
 # What it does
 #   1. Finds a Node.js that fits Sema (^22.19.0 || >=24.0.0). If there is none,
@@ -77,7 +77,7 @@ cleanup() { if [ -n "$TMP" ]; then rm -rf "$TMP"; fi; }
 
 usage() {
     if [ "$UI_LANG" = zh ]; then cat <<'EOF'
-Sema 安装脚本（macOS / Linux）。装进 ~/.sema，不用 sudo，不动系统的 Node。
+Sema Agent 安装脚本（macOS / Linux）。装进 ~/.sema，不用 sudo，不动系统的 Node。
 
 用法：sh install.sh [开关]        或    curl -fsSL https://sema-agent.com/install.sh | sh -s -- [开关]
 
@@ -100,7 +100,7 @@ Sema 安装脚本（macOS / Linux）。装进 ~/.sema，不用 sudo，不动系�
   SEMA_MODIFY_PATH=1 NO_COLOR
 EOF
     else cat <<'EOF'
-Sema installer (macOS / Linux). Installs into ~/.sema, no sudo, leaves your Node alone.
+Sema Agent installer (macOS / Linux). Installs into ~/.sema, no sudo, leaves your Node alone.
 
 Usage: sh install.sh [options]     or    curl -fsSL https://sema-agent.com/install.sh | sh -s -- [options]
 
@@ -322,7 +322,7 @@ report_other_sema() {
 # ------------------------------------------------------------- uninstall ----
 
 uninstall() {
-    say '卸载 Sema（只删程序）' 'Uninstalling Sema (program files only)'
+    say '卸载 Sema Agent（只删程序）' 'Uninstalling Sema Agent (program files only)'
     _launcher="$BIN_DIR/.not-ours"   # only remove a launcher this script wrote
     if [ -f "$BIN_DIR/sema" ] && grep -q "$MARK" "$BIN_DIR/sema" 2>/dev/null; then _launcher="$BIN_DIR/sema"; fi
     _n=0
@@ -414,7 +414,7 @@ main() {
     elif command -v wget >/dev/null 2>&1; then DL=wget
     else fail '需要 curl 或 wget，两样都没找到' 'curl or wget is required and neither was found'; fi
 
-    printf '%sSema%s  %s\n\n' "$C_BOLD" "$C_OFF" "$(say '安装脚本' 'installer')"
+    printf '%sSema Agent%s  %s\n\n' "$C_BOLD" "$C_OFF" "$(say '安装脚本' 'installer')"
     if [ "$(id -u)" = 0 ]; then
         say "提醒：你正以 root 运行。Sema 不需要 root，会装进 ${ROOT}，只有 root 能用。" \
             "Heads-up: you are running as root. Sema does not need root; it will go into $ROOT and only root will be able to use it."
@@ -539,7 +539,7 @@ EOF
     fi
 
     # ---- success path only ----
-    printf '\n%s' "$C_OK"; say "装好了。$_out" "Installed. $_out"; printf '%s' "$C_OFF"
+    printf '\n%s' "$C_OK"; say "Sema Agent 装好了。$_out" "Sema Agent is installed. $_out"; printf '%s' "$C_OFF"
     if [ "$ON_PATH" = 0 ]; then
         if [ "$MODIFY_PATH" = 1 ]; then say "开一个新终端，PATH 才生效。" "Open a new terminal for the PATH change to take effect."
         else
@@ -551,16 +551,29 @@ EOF
     report_other_sema
     printf '\n'
     _cmd=sema; if [ "$ON_PATH" = 0 ] || [ "$OTHER_FIRST" = 1 ]; then _cmd=$(tilde "$BIN_DIR/sema"); fi
-    say "下一步：运行 ${C_BOLD}${_cmd}${C_OFF}" "Next: run ${C_BOLD}${_cmd}${C_OFF}"
-    say "${C_DIM}  首次启动会进向导，带你接上自己的模型。到「信任这个目录」那一屏，默认选中的是退出，要选信任才会继续。${C_OFF}" \
-        "${C_DIM}  The first run opens a setup wizard that connects your model. On the \"trust this folder\" screen the default choice is to exit; pick trust to continue.${C_OFF}"
+    # First-time setup is `sema onboard`; a machine that already has settings goes straight to `sema`.
+    _setup=1; if [ -s "${SEMA_CONFIG_DIR:-$HOME/.sema}/settings.json" ]; then _setup=0; fi
+    if [ "$_setup" = 1 ]; then
+        say "下一步：运行 ${C_BOLD}${_cmd} onboard${C_OFF}" "Next: run ${C_BOLD}${_cmd} onboard${C_OFF}"
+        say "${C_DIM}  它会带你接上自己的模型。设置好之后，在项目目录里运行 sema。${C_OFF}" \
+            "${C_DIM}  It connects your model. After that, run sema in your project directory.${C_OFF}"
+    else
+        say "下一步：在项目目录里运行 ${C_BOLD}${_cmd}${C_OFF}" "Next: run ${C_BOLD}${_cmd}${C_OFF} in your project directory"
+    fi
 
     # Offer to start right away when a person is at the terminal (skip with --no-onboard).
     if [ "$ONBOARD" = 1 ] && [ -t 1 ] && (: </dev/tty) 2>/dev/null; then
-        printf '\n%s ' "$(say '现在就启动 sema 吗？[Y/n]' 'Start sema now? [Y/n]')"
+        if [ "$_setup" = 1 ]; then
+            printf '\n%s ' "$(say '现在就运行 sema onboard 吗？[Y/n]' 'Run sema onboard now? [Y/n]')"
+        else
+            printf '\n%s ' "$(say '现在就启动 sema 吗？[Y/n]' 'Start sema now? [Y/n]')"
+        fi
         _ans=n; read -r _ans </dev/tty || _ans=n
         case "$_ans" in
-            '' | y | Y | yes) cleanup; trap - EXIT; exec "$BIN_DIR/sema" </dev/tty ;;
+            '' | y | Y | yes)
+                cleanup; trap - EXIT
+                if [ "$_setup" = 1 ]; then exec "$BIN_DIR/sema" onboard </dev/tty; fi
+                exec "$BIN_DIR/sema" </dev/tty ;;
         esac
     fi
 }

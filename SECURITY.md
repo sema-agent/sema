@@ -1,6 +1,6 @@
-# Security policy
+# Sema Agent security policy
 
-[中文](#安全策略)
+[中文](#sema-agent-安全策略)
 
 ## Report a vulnerability
 
@@ -19,7 +19,7 @@ Remove API keys, tokens and private addresses from logs before you send them.
 
 ## What is in scope
 
-- The packages published on npm under `@sema-agent`.
+- The Sema Agent packages published on npm under `@sema-agent`.
 - The install scripts in this repository, `install.sh` and `install.ps1`, also served from `https://sema-agent.com`.
 
 Fixes go into the newest published version of each package. Releases are frequent, so check that the problem still exists on the latest version before you report it.
@@ -36,7 +36,7 @@ Behaviour that is already listed in `sema known-limits` is a known limit. If you
 
 ---
 
-# 安全策略
+# Sema Agent 安全策略
 
 ## 报告漏洞
 
@@ -55,7 +55,7 @@ Behaviour that is already listed in `sema known-limits` is a known limit. If you
 
 ## 范围
 
-- npm 上 `@sema-agent` 名下已发布的包。
+- npm 上 `@sema-agent` 名下已发布的 Sema Agent 包。
 - 本仓里的安装脚本 `install.sh` 和 `install.ps1`，官网 `https://sema-agent.com` 上提供的是同一份。
 
 修复进各包最新发布的版本。发版很频繁，报告之前请先确认问题在最新版上还在。

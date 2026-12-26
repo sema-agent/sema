@@ -1,6 +1,6 @@
 # Code of conduct
 
-This project adopts the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/). It applies in this repository's issues, pull requests and discussions, and wherever someone officially represents the project. A [Chinese translation](https://www.contributor-covenant.org/zh-cn/version/2/1/code_of_conduct/) is available.
+The Sema Agent project adopts the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/). It applies in this repository's issues, pull requests and discussions, and wherever someone officially represents the project. A [Chinese translation](https://www.contributor-covenant.org/zh-cn/version/2/1/code_of_conduct/) is available.
 
 In short: be respectful, assume good faith, accept constructive criticism, and do not harass anyone or publish their private information.
 

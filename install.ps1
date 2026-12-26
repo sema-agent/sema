@@ -1,7 +1,7 @@
 #Requires -Version 5.0
 <#
 .SYNOPSIS
-    Sema installer for Windows (PowerShell 5+).
+    Sema Agent installer for Windows (PowerShell 5+).
 
     STATUS: NOT YET TESTED ON WINDOWS. It mirrors install.sh, which is tested
     on macOS. Run it with -DryRun first and read the plan it prints.
@@ -168,7 +168,7 @@ function Install-Sema {
     try {
         # ---- uninstall: program files only ----
         if ($Uninstall) {
-            Say 'Uninstalling Sema (program files only)'
+            Say 'Uninstalling Sema Agent (program files only)'
             $targets = @($CliDir, (Join-Path $PkgDir 'sema'), (Join-Path $PkgDir 'sema.cmd'), (Join-Path $PkgDir 'sema.ps1'), $Log)
             if ((Test-Path $Launcher) -and (Select-String -Path $Launcher -Pattern $Mark -Quiet)) { $targets += $Launcher }
             if (Test-Path $Runtime) { $targets += @(Get-ChildItem -Path $Runtime -Directory -Filter 'node-v*' | ForEach-Object { $_.FullName }) }
@@ -184,7 +184,7 @@ function Install-Sema {
             return
         }
 
-        Say 'Sema  installer'
+        Say 'Sema Agent  installer'
         Say ''
         $arch = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
         switch ($arch) {
@@ -335,7 +335,7 @@ function Install-Sema {
 
         # ---- success path only ----
         Say ''
-        Say "Installed. $out" 'Green'
+        Say "Sema Agent is installed. $out" 'Green'
         if (-not $onPath -and -not $ModifyPath) {
             Say "$BinDir is not on PATH yet. Run this once, then open a new terminal:"
             Say ''
@@ -355,13 +355,22 @@ function Install-Sema {
         }
         Say ''
         $run = if ($onPath -or $ModifyPath) { 'sema' } else { $Launcher }
-        Say "Next: run $run"
-        Say '  The first run opens a setup wizard that connects your model. On the "trust this folder" screen the default choice is to exit; pick trust to continue.'
+        # First-time setup is `sema onboard`; a machine that already has settings goes straight to `sema`.
+        $semaHome = if ($env:SEMA_CONFIG_DIR) { $env:SEMA_CONFIG_DIR } else { Join-Path $HOME '.sema' }
+        $firstTime = -not (Test-Path (Join-Path $semaHome 'settings.json'))
+        if ($firstTime) {
+            Say "Next: run $run onboard"
+            Say '  It connects your model. After that, run sema in your project directory.'
+        }
+        else {
+            Say "Next: run $run in your project directory"
+        }
 
         # Offer to start right away when a person is at the console (skip with -NoOnboard).
         if (-not $NoOnboard -and [Environment]::UserInteractive -and -not [Console]::IsInputRedirected) {
-            $ans = Read-Host 'Start sema now? [Y/n]'
-            if ($ans -eq '' -or $ans -match '^(y|yes)$') { & $Launcher }
+            $ask = if ($firstTime) { 'Run sema onboard now? [Y/n]' } else { 'Start sema now? [Y/n]' }
+            $ans = Read-Host $ask
+            if ($ans -eq '' -or $ans -match '^(y|yes)$') { if ($firstTime) { & $Launcher onboard } else { & $Launcher } }
         }
     }
     catch {

@@ -1,9 +1,11 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-  <img src="assets/logo.svg" alt="Sema" height="56">
-</picture>
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo.svg" alt="Sema Agent" width="329" height="48">
+  </picture>
+</h1>
 
 ### Put agent teams to work. You hold the signal.
 
@@ -15,7 +17,7 @@
 
 </div>
 
-Sema is an agent system you install on your own machines. Use it in the terminal, run it at scale as a service, or embed it in your own product. You bring the model. You decide what is allowed, what needs your approval and what is denied.
+Sema Agent is an agent system you install on your own machines. Use it in the terminal, run it at scale as a service, or embed it in your own product. You bring the model. You decide what is allowed, what needs your approval and what is denied.
 
 <a name="install"></a>
 
@@ -44,15 +46,16 @@ The script installs into your user folder. It needs no sudo, leaves your system 
 ## Your first 30 seconds
 
 ```sh
+sema onboard        # set up once: connect a model
 cd your-project
-sema
+sema                # start working
 ```
 
-1. **Connect a model.** The setup wizard asks for an endpoint, an API key and a model ID. Any OpenAI-compatible endpoint works, and so does the Anthropic Messages API.
+1. **Set up with `sema onboard`.** The [setup wizard](https://sema-agent.com/cli/setup-wizard/) connects your model. Pick a provider and paste its API key, or enter any OpenAI-compatible or Anthropic Messages API endpoint. You can press Enter through the other steps.
 2. **Trust the folder.** The cursor starts on "No, exit". Move to "Yes, I trust this folder" and press Enter.
 3. **Ask for something.** Try "What does this project do?" When Sema needs your approval, it shows you the call and waits.
 
-For scripts and CI, `sema -p "summarize the last commit"` answers once and exits. Coming from Claude Code? `sema config sync` [copies your settings, instructions and skills](https://sema-agent.com/cli/migrate-from-claude-code/). Next: the [quickstart](https://sema-agent.com/cli/quickstart/).
+For scripts and CI, `sema -p "summarize the last commit"` answers once and exits. Coming from Claude Code? `sema config sync` [copies your settings, instructions and skills](https://sema-agent.com/cli/migrate-from-claude-code/). To change models later, run `sema model`. For everything else, run `sema config`. Next: the [quickstart](https://sema-agent.com/cli/quickstart/).
 
 <a name="architecture"></a>
 
@@ -71,7 +74,7 @@ Every agent harness has a Brain, a Context and an Env. Sema lets you run each on
 | **Context** | Holds sessions, checkpoints and memory | Local files | PostgreSQL, or a database that speaks the MySQL protocol |
 | **Env** | Runs tools, reads and edits files | Local workspace | Sandboxes on Kubernetes, in E2B or on an SSH host |
 
-**Signal** governs all three. Before a tool acts, your rules and permission mode answer allow, ask or deny. The name Sema comes from σῆμα, the Greek word for signal.
+**Signal** governs all three. Before a tool acts, your rules and permission mode answer allow, ask or deny. The Sema in Sema Agent comes from σῆμα, the Greek word for signal.
 
 [Follow a tool call through the architecture →](https://sema-agent.com/architecture/)
 
@@ -201,7 +204,7 @@ Agent teams write, test and review the code under human direction, orchestrated 
 
 ## License
 
-Sema is source-available. Most packages use the Business Source License 1.1: free for personal, educational, research and other non-commercial use, including production. Commercial production use needs a commercial license. On 2030-07-13 the code converts to Apache-2.0.
+Sema Agent is source-available. Most packages use the Business Source License 1.1: free for personal, educational, research and other non-commercial use, including production. Commercial production use needs a commercial license. On 2030-07-13 the code converts to Apache-2.0.
 
 `@sema-agent/client-core` and `@sema-agent/agent-types` are MIT, and the connectors are Apache-2.0. The license file inside each package is the one that applies. The [LICENSE](./LICENSE) in this repository is the text for the terminal package.
 
@@ -210,4 +213,4 @@ To discuss a commercial license, open a [question](https://github.com/sema-agent
 
 ---
 
-<sub>Claude Code and Claude Fable are products of Anthropic. Sema is an independent project and is not affiliated with or endorsed by Anthropic.</sub>
+<sub>Claude Code and Claude Fable are products of Anthropic. Sema Agent is an independent project and is not affiliated with or endorsed by Anthropic.</sub>

@@ -1,9 +1,11 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-  <img src="assets/logo.svg" alt="Sema" height="56">
-</picture>
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo.svg" alt="Sema Agent" width="329" height="48">
+  </picture>
+</h1>
 
 ### 让 Agent 团队干活，信号握在你手里
 
@@ -15,7 +17,7 @@
 
 </div>
 
-Sema 是一套装在你自己机器上的智能体系统。可以在终端里用，可以作为服务大规模运行，也可以嵌进你自己的产品。模型由你自己带。什么放行、什么先问、什么不许做，由你决定。
+Sema Agent 是一套装在你自己机器上的智能体系统。可以在终端里用，可以作为服务大规模运行，也可以嵌进你自己的产品。模型由你自己带。什么放行、什么先问、什么不许做，由你决定。
 
 <a name="install"></a>
 
@@ -44,15 +46,16 @@ npm install -g @sema-agent/cli
 ## 30 秒上手
 
 ```sh
+sema onboard        # 先设置一次：接上模型
 cd your-project
-sema
+sema                # 开始干活
 ```
 
-1. **接上模型。** 向导会问接口地址、API 密钥和模型 ID。任何 OpenAI 兼容端点都行，Anthropic Messages API 也行。
+1. **用 `sema onboard` 设置。** [设置向导](https://sema-agent.com/zh/cli/setup-wizard/)会接上你的模型：选一家厂商、粘贴密钥，或者填任何 OpenAI 兼容端点、Anthropic Messages API 端点。其余各步可以一路按回车。
 2. **信任这个文件夹。** 光标一开始停在 “No, exit”。移到 “Yes, I trust this folder” 再按回车。
 3. **说你要做什么。** 可以先问“这个项目是做什么的？”需要你批准时，Sema 会把这次调用摆出来等你答复。
 
-写脚本或跑 CI 时用 `sema -p "总结最近一次提交"`，答完就退出。从 Claude Code 过来的话，`sema config sync` 会[复制你的设置、指令文件和技能](https://sema-agent.com/zh/cli/migrate-from-claude-code/)。接下来看[快速开始](https://sema-agent.com/zh/cli/quickstart/)。
+写脚本或跑 CI 时用 `sema -p "总结最近一次提交"`，答完就退出。从 Claude Code 过来的话，`sema config sync` 会[复制你的设置、指令文件和技能](https://sema-agent.com/zh/cli/migrate-from-claude-code/)。以后换模型用 `sema model`，改其他配置用 `sema config`。接下来看[快速开始](https://sema-agent.com/zh/cli/quickstart/)。
 
 <a name="architecture"></a>
 
@@ -71,7 +74,7 @@ sema
 | **现场** Context | 保存会话、检查点和记忆 | 本机文件 | PostgreSQL，或兼容 MySQL 协议的数据库 |
 | **双手** Env | 运行工具，读写文件 | 本机工作目录 | Kubernetes、E2B 或 SSH 主机上的沙箱 |
 
-**信号** Signal 管着这三部分。工具动手之前，先由你的规则和权限模式给出答复：放行、先问或拒绝。Sema 这个名字来自希腊语 σῆμα，意思就是信号。
+**信号** Signal 管着这三部分。工具动手之前，先由你的规则和权限模式给出答复：放行、先问或拒绝。Sema Agent 里的 Sema 来自希腊语 σῆμα，意思就是信号。
 
 [跟着一次工具调用看架构 →](https://sema-agent.com/zh/architecture/)
 
@@ -193,7 +196,7 @@ Agent 团队在人的指挥下写代码、测试、互审，由 Claude Fable 编
 - [报告问题、提需求或提问](https://github.com/sema-agent/sema/issues/new/choose)。
 - 写一个[连接器](https://sema-agent.com/zh/connectors/build-a-connector/)、[技能](https://sema-agent.com/zh/concepts/skills/)或[插件](https://sema-agent.com/zh/concepts/plugins/)，然后告诉我们。
 - 提 pull request 之前请读[参与方式](./CONTRIBUTING.md#参与方式)和[行为准则](./CODE_OF_CONDUCT.md)。
-- 发现安全漏洞，请先读[安全策略](./SECURITY.md#安全策略)，不要在公开 issue 里写细节。
+- 发现安全漏洞，请先读[安全策略](./SECURITY.md#sema-agent-安全策略)，不要在公开 issue 里写细节。
 
 <!-- TODO(maintainers): add the community channel (chat or forum) here once it exists. -->
 
@@ -201,7 +204,7 @@ Agent 团队在人的指挥下写代码、测试、互审，由 Claude Fable 编
 
 ## 许可
 
-Sema 是源码可得（source-available）软件。多数包采用 Business Source License 1.1：个人、教育、研究和其他非商业用途免费，包括用在生产上；商用生产需要商业授权。2030-07-13 起，代码转为 Apache-2.0。
+Sema Agent 是源码可得（source-available）软件。多数包采用 Business Source License 1.1：个人、教育、研究和其他非商业用途免费，包括用在生产上；商用生产需要商业授权。2030-07-13 起，代码转为 Apache-2.0。
 
 `@sema-agent/client-core` 和 `@sema-agent/agent-types` 是 MIT，连接器是 Apache-2.0。每个包以它自带的许可文件为准。本仓的 [LICENSE](./LICENSE) 是终端那个包的许可全文。
 
@@ -210,4 +213,4 @@ Sema 是源码可得（source-available）软件。多数包采用 Business Sour
 
 ---
 
-<sub>Claude Code 和 Claude Fable 是 Anthropic 的产品。Sema 是独立项目，与 Anthropic 没有隶属关系，也未获其背书。</sub>
+<sub>Claude Code 和 Claude Fable 是 Anthropic 的产品。Sema Agent 是独立项目，与 Anthropic 没有隶属关系，也未获其背书。</sub>
