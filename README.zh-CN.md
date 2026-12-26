@@ -58,7 +58,7 @@ sema
 
 ## 三个部分，各自都能单独上云
 
-每个 agent harness 都有 Brain、Context、Env 这三部分。只有 Sema 的每一部分都能单独放到云上运行。同样三部分也能合回一台笔记本。
+每个 agent harness 都有 Brain、Context、Env 这三部分。Sema 的每一部分都能单独放到云上运行。同样三部分也能合回一台笔记本。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">

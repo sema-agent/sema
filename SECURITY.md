@@ -4,15 +4,11 @@
 
 ## Report a vulnerability
 
-**A private reporting channel has not been published yet.** Until it is listed here, please do not describe vulnerability details in a public issue, pull request or discussion.
+Report vulnerabilities privately by email. Please do not describe vulnerability details in a public issue, pull request or discussion.
 
-<!-- TODO(maintainers): turn on "Private vulnerability reporting" in this repository's settings and update its line below, or remove the line. -->
-<!-- TODO(maintainers): replace the email placeholder below with the real security contact address. -->
+- **Email:** clayboby@outlook.com
 
-- **GitHub private reporting:** to be announced.
-- **Email:** to be announced.
-
-When the channel opens, include:
+In your report, include:
 
 - the package and version (`sema --version`, or `npm view @sema-agent/<name> version`),
 - your operating system and how you installed,
@@ -44,15 +40,11 @@ Behaviour that is already listed in `sema known-limits` is a known limit. If you
 
 ## 报告漏洞
 
-**私下报告的渠道还没有公布。** 在这里列出渠道之前，请不要在公开的 issue、pull request 或讨论里描述漏洞细节。
+请通过邮件私下报告漏洞。不要在公开的 issue、pull request 或讨论里描述漏洞细节。
 
-<!-- TODO(maintainers): turn on "Private vulnerability reporting" in this repository's settings and update its line below, or remove the line. -->
-<!-- TODO(maintainers): replace the email placeholder below with the real security contact address. -->
+- **邮件：** clayboby@outlook.com
 
-- **GitHub 私下报告：** 待公布。
-- **邮件：** 待公布。
-
-渠道开放后，报告里请写明：
+报告里请写明：
 
 - 哪个包、哪个版本（`sema --version`，或 `npm view @sema-agent/<包名> version`），
 - 操作系统和安装方式，

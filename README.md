@@ -58,7 +58,7 @@ For scripts and CI, `sema -p "summarize the last commit"` answers once and exits
 
 ## Three parts, each in the cloud on its own
 
-Every agent harness has a Brain, a Context and an Env. Only Sema lets you run each one independently in the cloud. The same three parts fit back on one laptop.
+Every agent harness has a Brain, a Context and an Env. Sema lets you run each one independently in the cloud. The same three parts fit back on one laptop.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
