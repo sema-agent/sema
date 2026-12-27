@@ -24,7 +24,7 @@ Use the **Question** template. Notes from a first try are welcome there too: wha
 
 Small pull requests to the install scripts (`install.sh`, `install.ps1`) and to the documents here are welcome. English is the main version of each document; if you cannot update the Chinese one, say so in the pull request. Two things help a lot:
 
-- **Windows.** `install.ps1` has not been run on a real Windows machine yet. Run it with `-DryRun`, then for real, and report what happened.
+- **Windows.** `install.ps1` has been run on Windows 11 (x64, Windows PowerShell 5.1), with and without Git for Windows. PowerShell 7 and Windows on ARM have not been tried yet: run it there with `-DryRun`, then for real, and report what happened.
 - **Linux distributions** other than the common glibc ones.
 
 Keep `install.sh` POSIX `sh` (it must pass `sh -n` and run under `dash`), and keep `install.ps1` ASCII-only, because Windows PowerShell 5.1 can misread other characters in a script without a byte order mark.
@@ -81,7 +81,7 @@ English and Chinese are both fine in issues and pull requests.
 
 欢迎给安装脚本（`install.sh`、`install.ps1`）和这里的文档提小的 pull request。文档以英文版为准，只改了其中一种语言时，请在 pull request 里说明。有两件事特别需要帮手。
 
-- **Windows。** `install.ps1` 还没有在真的 Windows 机器上跑过。请先加 `-DryRun` 跑，再真装，然后把结果告诉我们。
+- **Windows。** `install.ps1` 在 Windows 11（x64，Windows PowerShell 5.1）上跑过，装了 Git for Windows 和没装的各一遍。PowerShell 7 和 ARM 的 Windows 还没试过：请在这两种机器上先加 `-DryRun` 跑，再真装，然后把结果告诉我们。
 - **Linux 发行版**，常见的 glibc 系之外的那些。
 
 `install.sh` 要保持 POSIX `sh` 写法，过得了 `sh -n`，在 `dash` 下能跑。`install.ps1` 只用 ASCII 字符，因为 Windows PowerShell 5.1 读没有字节序标记的脚本时可能认错别的字符。
