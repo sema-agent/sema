@@ -286,7 +286,7 @@ tar -xzf sema-agent-core-*.tgz
 
 ## 许可
 
-Sema Agent 的多数包采用 Business Source License 1.1（BUSL-1.1）。源码可得。自己用、在公司里用、一个人接外包用，都免费。只有把 Sema Agent 本身做进产品交给客户，或者拿它对外开托管服务，才需要向 Sema Agent Limited 取得商用授权。各包里的许可证正文下一版同步；在那之前，使用范围以[官网许可页](https://sema-agent.com/zh/license/)为准。每个版本在 2030-07-13 转为 Apache-2.0；首次公开发布满四年的日子更早的，从那天起转。
+Sema Agent 的多数包采用 Business Source License 1.1（BUSL-1.1）。源码可得。自己用、在公司里用、接外包用（一个人或一家公司都算），都免费。只有把 Sema Agent 本身做进产品交给客户，或者拿它对外开托管服务，才需要向 Sema Agent Limited 取得商用授权。各包里的许可证正文下一版同步；在那之前，使用范围以[官网许可页](https://sema-agent.com/zh/license/)为准。这个范围对所有已发布的版本都有效。每个版本在 2030-07-13 转为 Apache-2.0；首次公开发布满四年的日子更早的，从那天起转。
 
 `@sema-agent/client-core` 和 `@sema-agent/agent-types` 是 MIT，连接器是 Apache-2.0。许可种类和日期，以每个包自带的许可文件为准。本仓的 [LICENSE](./LICENSE) 是终端程序包的许可全文。
 

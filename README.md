@@ -286,7 +286,7 @@ Stable: released for everyday use. Preview: usable, but it may change or lack a 
 
 ## License
 
-Most Sema Agent packages use the Business Source License 1.1 (BUSL-1.1). The source is available. It is free for personal use, for work inside your company, and for writing client code as a freelancer. You need a commercial license from Sema Agent Limited only to ship Sema Agent itself inside a product for customers, or to run it as a hosted service for others. The license text in each package will say this from the next version. Until then, the [license page](https://sema-agent.com/license/) is the reference for permitted use. Each version becomes Apache-2.0 on 2030-07-13, or four years after its first public release if that comes sooner.
+Most Sema Agent packages use the Business Source License 1.1 (BUSL-1.1). The source is available. It is free for personal use, for work inside your company, and for writing client code, whether you are one person or a company. You need a commercial license from Sema Agent Limited only to ship Sema Agent itself inside a product for customers, or to run it as a hosted service for others. The license text in each package will say this from the next version. Until then, the [license page](https://sema-agent.com/license/) is the reference for permitted use. This scope covers every version already published. Each version becomes Apache-2.0 on 2030-07-13, or four years after its first public release if that comes sooner.
 
 `@sema-agent/client-core` and `@sema-agent/agent-types` are MIT, and the connectors are Apache-2.0. For the license type and the date, go by the license file inside each package. The [LICENSE](./LICENSE) in this repository is the text for the terminal package.
 
