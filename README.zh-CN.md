@@ -290,7 +290,7 @@ Sema Agent 的多数包采用 Business Source License 1.1（BUSL-1.1）。源码
 
 `@sema-agent/client-core` 和 `@sema-agent/agent-types` 是 MIT，连接器是 Apache-2.0。许可种类和日期，以每个包自带的许可文件为准。本仓的 [LICENSE](./LICENSE) 是终端程序包的许可全文。
 
-要谈商用授权，请发邮件到 <clayboby@outlook.com>。
+要谈商用授权，请发邮件到 <license@sema-agent.com>。
 
 ---
 

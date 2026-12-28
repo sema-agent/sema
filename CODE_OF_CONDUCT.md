@@ -6,8 +6,7 @@ In short: be respectful, assume good faith, accept constructive criticism, and d
 
 ## Report a problem
 
-<!-- TODO(maintainers): publish a conduct contact address and replace the sentence below. -->
-A dedicated contact address will be listed here. Until then, report abusive content on GitHub with [GitHub's reporting tools](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam).
+Write to <hello@sema-agent.com>. You can also report abusive content on GitHub with [GitHub's reporting tools](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam).
 
 Maintainers review reports, protect the privacy of the person reporting, and follow the enforcement guidelines in the Contributor Covenant. They may edit or remove content, and may warn or ban the people responsible.
 

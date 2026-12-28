@@ -290,7 +290,7 @@ Most Sema Agent packages use the Business Source License 1.1 (BUSL-1.1). The sou
 
 `@sema-agent/client-core` and `@sema-agent/agent-types` are MIT, and the connectors are Apache-2.0. For the license type and the date, go by the license file inside each package. The [LICENSE](./LICENSE) in this repository is the text for the terminal package.
 
-To discuss a commercial license, email <clayboby@outlook.com>.
+To discuss a commercial license, email <license@sema-agent.com>.
 
 ---
 

@@ -6,7 +6,7 @@
 
 Report vulnerabilities privately by email. Please do not describe vulnerability details in a public issue, pull request or discussion.
 
-- **Email:** clayboby@outlook.com
+- **Email:** security@sema-agent.com
 
 In your report, include:
 
@@ -26,9 +26,7 @@ Fixes go into the newest published version of each package. Releases are frequen
 
 ## What to expect
 
-Once the channel is open, a maintainer confirms that the report arrived, asks questions if something is unclear and tells you when a fix is published. Please give us the chance to ship the fix before you publish details.
-
-<!-- TODO(maintainers): add response-time targets here once they are decided. -->
+A maintainer confirms that the report arrived, asks questions if something is unclear and tells you when a fix is published. Please give us the chance to ship the fix before you publish details.
 
 ## Not a vulnerability
 
@@ -42,7 +40,7 @@ Behaviour that is already listed in `sema known-limits` is a known limit. If you
 
 请通过邮件私下报告漏洞。不要在公开的 issue、pull request 或讨论里描述漏洞细节。
 
-- **邮件：** clayboby@outlook.com
+- **邮件：** security@sema-agent.com
 
 报告里请写明：
 
@@ -62,9 +60,7 @@ Behaviour that is already listed in `sema known-limits` is a known limit. If you
 
 ## 之后会怎样
 
-渠道开放后，维护者会确认收到报告，有不清楚的地方会问你，修复发布时会告诉你。请在修复发布之前先不要公开细节。
-
-<!-- TODO(maintainers): add response-time targets here once they are decided. -->
+维护者会确认收到报告，有不清楚的地方会问你，修复发布时会告诉你。请在修复发布之前先不要公开细节。
 
 ## 不算漏洞的
 
