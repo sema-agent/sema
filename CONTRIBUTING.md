@@ -7,7 +7,7 @@ This repository is the front door of the Sema Agent project. It holds the instal
 ## Report a bug
 
 1. Run `sema known-limits` and search it for what you saw. If it is on record, the entry gives a workaround.
-2. If it is not there, open an issue with the **Bug report** template.
+2. If it is not there, email <hello@sema-agent.com>. The issue tracker here is not open yet.
 3. Include the output of `sema --version` and `sema doctor`, your operating system, how you installed Sema and the steps that lead to the problem.
 
 Before you paste anything, remove API keys, tokens, internal addresses and anything else you would not post in public. `sema doctor` prints local paths; shorten them if they reveal more than you want.
@@ -22,7 +22,7 @@ Use the **Question** template. Notes from a first try are welcome there too: wha
 
 ## Fix something in this repository
 
-Small changes to the install scripts (`install.sh`, `install.ps1`) and to the documents here are welcome. Until the contributor license agreement below is published, open an issue that describes the change instead of a pull request. English is the main version of each document; if you cannot update the Chinese one, say so in the pull request. Two things help a lot:
+Small changes to the install scripts (`install.sh`, `install.ps1`) and to the documents here are welcome. Until the contributor license agreement below is published, email <hello@sema-agent.com> to describe the change instead of opening a pull request. English is the main version of each document; if you cannot update the Chinese one, say so in the pull request. Two things help a lot:
 
 - **Windows.** `install.ps1` has been run on Windows 11 (x64, Windows PowerShell 5.1), with and without Git for Windows. PowerShell 7 and Windows on ARM have not been tried yet: run it there with `-DryRun`, then for real, and report what happened.
 - **Linux distributions** other than the common glibc ones.
@@ -33,7 +33,7 @@ Before you contribute code, you need to sign a contributor license agreement (CL
 
 ## Build on Sema Agent
 
-You do not need to change the product source for any of these. The [extension guide](https://sema-agent.com/extend/overview/) helps you pick a method. Publish under your own name and open an issue to tell us about it.
+You do not need to change the product source for any of these. The [extension guide](https://sema-agent.com/extend/overview/) helps you pick a method. Publish under your own name and email <hello@sema-agent.com> to tell us about it.
 
 - **Connectors.** [A connector](https://sema-agent.com/connectors/build-a-connector/) is an MCP server. The existing ones are Apache-2.0, and the contract is the `@sema-agent/connectors-contract` package on npm.
 - **Skills.** A folder in `.sema/skills` that teaches the agent one procedure.
@@ -64,7 +64,7 @@ English and Chinese are both fine in issues and pull requests.
 ## 报 bug
 
 1. 先跑 `sema known-limits`，在里面搜一下你看到的现象。已经登记的条目会给出绕行办法。
-2. 没有登记的，用 **Bug report** 模板开一个 issue。
+2. 没有登记的，发邮件到 <hello@sema-agent.com>。这里的 issue 还没有开放。
 3. 带上 `sema --version` 和 `sema doctor` 的输出、操作系统、安装方式，以及复现步骤。
 
 粘贴之前，请去掉 API key、令牌、内网地址和任何你不愿公开的内容。`sema doctor` 会打印本机路径，觉得暴露太多可以截短。
@@ -79,7 +79,7 @@ English and Chinese are both fine in issues and pull requests.
 
 ## 修本仓里的东西
 
-欢迎改进安装脚本（`install.sh`、`install.ps1`）和这里的文档。下面说的贡献者许可协议公布之前，请先开 issue 说明想怎么改，暂时不要提 pull request。文档以英文版为准，只改了其中一种语言时，请在 pull request 里说明。有两件事特别需要帮手。
+欢迎改进安装脚本（`install.sh`、`install.ps1`）和这里的文档。下面说的贡献者许可协议公布之前，请先发邮件到 <hello@sema-agent.com> 说明想怎么改，暂时不要提 pull request。文档以英文版为准，只改了其中一种语言时，请在 pull request 里说明。有两件事特别需要帮手。
 
 - **Windows。** `install.ps1` 在 Windows 11（x64，Windows PowerShell 5.1）上跑过，装了 Git for Windows 和没装的各一遍。PowerShell 7 和 ARM 的 Windows 还没试过：请在这两种机器上先加 `-DryRun` 跑，再真装，然后把结果告诉我们。
 - **Linux 发行版**，常见的 glibc 系之外的那些。
@@ -90,7 +90,7 @@ English and Chinese are both fine in issues and pull requests.
 
 ## 在 Sema Agent 上面做东西
 
-下面这些都不需要改产品源码。选哪种方式，看[扩展总览](https://sema-agent.com/zh/extend/overview/)。用你自己的名义发布，再开个 issue 告诉我们。
+下面这些都不需要改产品源码。选哪种方式，看[扩展总览](https://sema-agent.com/zh/extend/overview/)。用你自己的名义发布，再发邮件到 <hello@sema-agent.com> 告诉我们。
 
 - **连接器。** [连接器](https://sema-agent.com/zh/connectors/build-a-connector/)就是一个 MCP 服务器。现有的几个是 Apache-2.0，契约在 npm 上的 `@sema-agent/connectors-contract` 包里。
 - **技能。** `.sema/skills` 下的一个目录，教代理一种做法。

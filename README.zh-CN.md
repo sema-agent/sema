@@ -277,7 +277,7 @@ tar -xzf sema-agent-core-*.tgz
 
 ## 参与
 
-- [报告问题、提需求或提问](https://github.com/sema-agent/sema/issues/new/choose)。
+- 报告问题、提需求或提问：发邮件到 <hello@sema-agent.com>。这里的 issue 还没有开放。
 - 写一个[连接器](https://sema-agent.com/zh/connectors/build-a-connector/)、[技能](https://sema-agent.com/zh/concepts/skills/)或[插件](https://sema-agent.com/zh/concepts/plugins/)，然后告诉我们。
 - 提 pull request 之前请读[参与方式](./CONTRIBUTING.md#参与方式)和[行为准则](./CODE_OF_CONDUCT.md)。贡献代码需要签署贡献者许可协议（CLA），协议正文还没公布。公布之前，请先反馈问题和提建议，这两样不用签。
 - 发现安全漏洞，请先读[安全策略](./SECURITY.md#sema-agent-安全策略)，不要在公开 issue 里写细节。

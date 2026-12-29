@@ -135,4 +135,4 @@ Sema Agent 各个产品接下来会有的能力。这里按产品列出重点，
 | 引擎的数据库存储包 | 嵌入引擎时，把状态存进 PostgreSQL 或 MySQL 系数据库 | 预览 |
 | 记忆存储一致性测试包 | 检查自己写的记忆存储在多进程和重启后是否正确 | 预览 |
 
-没有你要的？[提一个需求](https://github.com/sema-agent/sema/issues/new/choose)，说说你想办成什么事。
+没有你要的？发邮件到 <hello@sema-agent.com>，说说你想办成什么事。

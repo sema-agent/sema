@@ -135,4 +135,4 @@ What is coming to each Sema Agent product. These are the highlights; every item 
 | Database storage package for the engine | Store engine state in PostgreSQL or a MySQL-family database when you embed the engine | Preview |
 | Conformance tests for memory stores | Check that a memory store you wrote behaves correctly across processes and restarts | Preview |
 
-Missing something? [Open a feature request](https://github.com/sema-agent/sema/issues/new/choose) and describe what you are trying to get done.
+Missing something? Email <hello@sema-agent.com> and describe what you are trying to get done.

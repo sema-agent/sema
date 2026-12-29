@@ -277,7 +277,7 @@ Stable: released for everyday use. Beta: available for use, but the API may chan
 
 ## Take part
 
-- [Report a bug, request a feature or ask a question](https://github.com/sema-agent/sema/issues/new/choose).
+- Report a bug, request a feature or ask a question: email <hello@sema-agent.com>. The issue tracker here is not open yet.
 - Build a [connector](https://sema-agent.com/connectors/build-a-connector/), a [skill](https://sema-agent.com/concepts/skills/) or a [plugin](https://sema-agent.com/concepts/plugins/) and tell us about it.
 - Read [CONTRIBUTING](./CONTRIBUTING.md) before you open a pull request, and our [code of conduct](./CODE_OF_CONDUCT.md). Code contributions need a signed contributor license agreement (CLA), and the agreement is not published yet. Until it is, send bug reports and suggestions; those need no signature.
 - Found a vulnerability? Read [SECURITY](./SECURITY.md) first, and keep the details out of public issues.
