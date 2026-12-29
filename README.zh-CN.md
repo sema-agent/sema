@@ -210,7 +210,7 @@ sema
 
 ## 团队怎么做
 
-一个人，带一支 Agent 团队，造出了这套系统。Agent 写代码、测试、互审，由 Claude Fable 编排。据团队估算，每月用掉 1 万亿以上 token。有了新模型和新研究，做法也跟着改进。[看数字和统计方法](https://sema-agent.com/zh/numbers/)。
+三个人，带着 500 多个 Agent，造出了这套系统。我们定方向、写任务、立规矩、批关键的一步；Agent 写代码、测试、互审。最多的时候，500 多个 Agent 同时开工（团队自报）。据团队估算，每月用掉 1 万亿以上 token。有了新模型和新研究，做法也跟着改进。[看数字和统计方法](https://sema-agent.com/zh/numbers/)。
 
 ## 修改本仓
 
@@ -294,4 +294,4 @@ Sema Agent 的多数包采用 Business Source License 1.1（BUSL-1.1）。源码
 
 ---
 
-<sub>Claude Code 和 Claude Fable 是 Anthropic 的产品。Sema Agent 是独立项目，与 Anthropic 没有隶属关系，也未获其背书。</sub>
+<sub>Claude Code 是 Anthropic 的产品。Sema Agent 是独立项目，与 Anthropic 没有隶属关系，也未获其背书。</sub>

@@ -210,7 +210,7 @@ In progress: starting the built-in workflows from the terminal's `/` menu, Claud
 
 ## How the team builds it
 
-One person and a team of agents built this system. The agents write, test and review the code, orchestrated by Claude Fable. The team estimates the work uses more than 1 trillion tokens a month, and the process moves with each new model and the latest research. [See the numbers and how they are counted](https://sema-agent.com/numbers/).
+Three people, leading more than 500 agents, built this system. We set the direction, write the tasks and the rules, and approve the key steps. The agents write, test and review the code. At peak, more than 500 agents were at work at once, by the team's own count. The team estimates the work uses more than 1 trillion tokens a month, and the process moves with each new model and the latest research. [See the numbers and how they are counted](https://sema-agent.com/numbers/).
 
 ## Change this repository
 
@@ -294,4 +294,4 @@ To discuss a commercial license, email <license@sema-agent.com>.
 
 ---
 
-<sub>Claude Code and Claude Fable are products of Anthropic. Sema Agent is an independent project and is not affiliated with or endorsed by Anthropic.</sub>
+<sub>Claude Code is a product of Anthropic. Sema Agent is an independent project and is not affiliated with or endorsed by Anthropic.</sub>
