@@ -148,7 +148,7 @@ sema
 | **引擎** | 把 Agent 循环做成库，嵌进你自己的程序 | 稳定 | [`@sema-agent/core`](https://www.npmjs.com/package/@sema-agent/core) | [引擎](https://sema-agent.com/zh/engine/) |
 | **服务** | 通过 HTTP 和服务器推送事件（SSE）提供引擎，以无状态副本运行 | 稳定 | [`@sema-agent/server`](https://www.npmjs.com/package/@sema-agent/server) | [服务](https://sema-agent.com/zh/service/) |
 | **SDK** | 调用服务的 TypeScript 客户端，零运行时依赖 | 稳定 | [`@sema-agent/sdk`](https://www.npmjs.com/package/@sema-agent/sdk) | [SDK](https://sema-agent.com/zh/sdk/) |
-| **会话运行时** | Sema 各个客户端共用的会话逻辑：对话记录和可操作的审批卡 | 稳定 | [`@sema-agent/client-core`](https://www.npmjs.com/package/@sema-agent/client-core) | [会话运行时](https://sema-agent.com/zh/runtime/) |
+| **会话运行时** | Sema 各个客户端共用的会话逻辑：对话记录和可操作的审批卡 | Beta | [`@sema-agent/client-core`](https://www.npmjs.com/package/@sema-agent/client-core) | [会话运行时](https://sema-agent.com/zh/runtime/) |
 | **连接器** | 通过 MCP 把 GitHub、Gitea 和浏览器变成 Agent 的工具 | 稳定 | [`@sema-agent/connectors`](https://www.npmjs.com/package/@sema-agent/connectors) | [连接器](https://sema-agent.com/zh/connectors/) |
 | **操作电脑** | 让 Agent 在桌面应用里点击和输入 | 预览 | 包含在桌面端里 | [操作电脑](https://sema-agent.com/zh/apps/computer-use/) |
 | **网页搜索** | `WebSearch` 工具，搜索服务由你选 | 稳定 | 终端里运行 `/websearch` | [网页搜索](https://sema-agent.com/zh/cli/web-search/) |
@@ -259,7 +259,7 @@ tar -xzf sema-agent-core-*.tgz
 | sema-core | 引擎：在你自己的程序里运行 Agent 的 TypeScript 库，负责调用模型、运行工具，如此反复。 | `@sema-agent/core` 及其[配套包](https://sema-agent.com/zh/packages/) | 稳定 |
 | sema-server | 服务：把引擎放到 HTTP 接口后面，应用、脚本和整个团队都能用它运行 Agent 任务。 | `@sema-agent/server` | 稳定 |
 | sema-sdk | 服务的 TypeScript 客户端：在你自己的后端里提交任务、跟进进度、答复审批请求。 | `@sema-agent/sdk` | 稳定 |
-| sema-client-core | 用来做聊天界面的库：把服务发来的事件变成消息、审批卡和界面更新。 | `@sema-agent/client-core` | 稳定 |
+| sema-client-core | 用来做聊天界面的库：把服务发来的事件变成消息、审批卡和界面更新。 | `@sema-agent/client-core` | Beta |
 | sema-settings-schema | 检查 Sema Agent 配置文件的库，在部署之前找出写错的地方。 | `@sema-agent/settings-schema` | 稳定 |
 | sema-connectors | 通过 MCP（Model Context Protocol，模型上下文协议，给 Agent 接工具的标准方式）让 Agent 用上 GitHub、Gitea 和浏览器。 | `@sema-agent/connectors` 及其[配套包](https://sema-agent.com/zh/packages/) | 稳定 |
 | sema-deploy | 给团队部署用的安装脚本，还不能用。目前请用服务包 `@sema-agent/server` 自带的安装器。 | 暂时拿不到 | 预览 |
@@ -271,7 +271,7 @@ tar -xzf sema-agent-core-*.tgz
 | sema-test | 像用户那样运行已发布的版本，再检查结果的测试和基准评测。 | 还没有公开下载 | 预览 |
 | sema-websearch | 给 Agent 用的网页搜索和网页读取，跑在你自己的机器上，一个程序接多家搜索来源。 | 还没有公开下载 | 预览 |
 
-稳定：已经发布，可以日常使用。预览：能用，但可能改动，或者还缺一部分。即将推出：还没有代码。
+稳定：已经发布，可以日常使用。Beta：已发布可用，但在稳定版发布前，接口仍可能变动。预览：能用，但可能改动，或者还缺一部分。即将推出：还没有代码。
 
 <!-- repos-table:end -->
 

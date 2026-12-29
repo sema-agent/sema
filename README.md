@@ -148,7 +148,7 @@ You can ship your own changes on the first four steps without waiting for a Sema
 | **Engine** | The agent loop as a library, to embed in your own process | Stable | [`@sema-agent/core`](https://www.npmjs.com/package/@sema-agent/core) | [Engine](https://sema-agent.com/engine/) |
 | **Service** | The engine over HTTP and server-sent events (SSE), in stateless replicas | Stable | [`@sema-agent/server`](https://www.npmjs.com/package/@sema-agent/server) | [Service](https://sema-agent.com/service/) |
 | **SDK** | A TypeScript client for the service, zero runtime dependencies | Stable | [`@sema-agent/sdk`](https://www.npmjs.com/package/@sema-agent/sdk) | [SDK](https://sema-agent.com/sdk/) |
-| **Session runtime** | The session logic shared by Sema clients: transcripts and live approval cards | Stable | [`@sema-agent/client-core`](https://www.npmjs.com/package/@sema-agent/client-core) | [Runtime](https://sema-agent.com/runtime/) |
+| **Session runtime** | The session logic shared by Sema clients: transcripts and live approval cards | Beta | [`@sema-agent/client-core`](https://www.npmjs.com/package/@sema-agent/client-core) | [Runtime](https://sema-agent.com/runtime/) |
 | **Connectors** | GitHub, Gitea and a browser as agent tools, over MCP | Stable | [`@sema-agent/connectors`](https://www.npmjs.com/package/@sema-agent/connectors) | [Connectors](https://sema-agent.com/connectors/) |
 | **Computer use** | Lets an agent click and type in desktop apps | Preview | Inside the desktop app | [Computer use](https://sema-agent.com/apps/computer-use/) |
 | **Web search** | The `WebSearch` tool, with the search service you choose | Stable | In the terminal, `/websearch` | [Web search](https://sema-agent.com/cli/web-search/) |
@@ -259,7 +259,7 @@ The files land in a folder named `package`.
 | sema-core | The engine: a TypeScript library that runs an agent inside your own program. It calls the model, runs the tools and repeats. | `@sema-agent/core` and its [companion packages](https://sema-agent.com/packages/) | Stable |
 | sema-server | The service: the engine behind an HTTP API, so apps, scripts and whole teams can run agent tasks. | `@sema-agent/server` | Stable |
 | sema-sdk | A TypeScript client for the service: submit tasks, follow their progress and answer approval requests from your own backend. | `@sema-agent/sdk` | Stable |
-| sema-client-core | A library for building your own chat interface: it turns the service's events into messages, approval cards and screen updates. | `@sema-agent/client-core` | Stable |
+| sema-client-core | A library for building your own chat interface: it turns the service's events into messages, approval cards and screen updates. | `@sema-agent/client-core` | Beta |
 | sema-settings-schema | A library that checks Sema Agent's configuration files for mistakes before you deploy them. | `@sema-agent/settings-schema` | Stable |
 | sema-connectors | Connect agents to GitHub, Gitea and a browser through the Model Context Protocol (MCP), a standard way to give agents tools. | `@sema-agent/connectors` and its [companion packages](https://sema-agent.com/packages/) | Stable |
 | sema-deploy | Installer scripts for teams, not ready to use yet. For now, use the installer inside the service package, `@sema-agent/server`. | Not available yet | Preview |
@@ -271,7 +271,7 @@ The files land in a folder named `package`.
 | sema-test | Tests and benchmarks that run published releases the way a user would and check the results. | No public download yet | Preview |
 | sema-websearch | Web search and page reading for agents, run on your own machine, with several search sources behind one program. | No public download yet | Preview |
 
-Stable: released for everyday use. Preview: usable, but it may change or lack a part. Coming soon: no code yet.
+Stable: released for everyday use. Beta: available for use, but the API may change before the stable release. Preview: usable, but it may change or lack a part. Coming soon: no code yet.
 
 <!-- repos-table:end -->
 
