@@ -22,7 +22,7 @@ Use the **Question** template. Notes from a first try are welcome there too: wha
 
 ## Fix something in this repository
 
-Small pull requests to the install scripts (`install.sh`, `install.ps1`) and to the documents here are welcome. English is the main version of each document; if you cannot update the Chinese one, say so in the pull request. Two things help a lot:
+Small changes to the install scripts (`install.sh`, `install.ps1`) and to the documents here are welcome. Until the contributor license agreement below is published, open an issue that describes the change instead of a pull request. English is the main version of each document; if you cannot update the Chinese one, say so in the pull request. Two things help a lot:
 
 - **Windows.** `install.ps1` has been run on Windows 11 (x64, Windows PowerShell 5.1), with and without Git for Windows. PowerShell 7 and Windows on ARM have not been tried yet: run it there with `-DryRun`, then for real, and report what happened.
 - **Linux distributions** other than the common glibc ones.
@@ -42,9 +42,9 @@ You do not need to change the product source for any of these. The [extension gu
 
 ## Licenses
 
-- Most Sema Agent packages are **BUSL-1.1**, a source-available license. It is not an open-source license. The source is available. You may use it in production for personal, educational, research and other non-commercial purposes. Commercial production use needs a commercial license from Sema Agent Limited. Each version becomes Apache-2.0 on 2030-07-13, or four years after its first public release if that comes sooner.
+- Most Sema Agent packages are **BUSL-1.1**, a source-available license. It is not an open-source license. Personal use, study and research, doing your company's work with it, writing code for clients, installing it for a client for a fee (without renaming or rebranding it) and sharing it with other companies in your group are all free. Only two things need a commercial license from Sema Agent Limited: building Sema Agent itself into a product you ship to customers, and running it as a hosted service for others. Every version already released under BUSL-1.1 becomes Apache-2.0 no later than 2030-07-13. Future versions carry their own date.
 - The connectors are **Apache-2.0**. `@sema-agent/client-core` and `@sema-agent/agent-types` are **MIT**.
-- The license file inside each package is the one that applies to it.
+- The license field in each package's package.json tells you which of these licenses it is under. BUSL-1.1 packages also include the license text and its change date. That text is still stricter than the scope above. For what you can use them for, go by Sema Agent Limited's written permission on the [license page](https://sema-agent.com/license/#scope). It covers every version already published.
 - What you build on top (a connector, a skill, a plugin, a mod) is yours, under the license you choose.
 
 ## Security
@@ -79,7 +79,7 @@ English and Chinese are both fine in issues and pull requests.
 
 ## 修本仓里的东西
 
-欢迎给安装脚本（`install.sh`、`install.ps1`）和这里的文档提小的 pull request。文档以英文版为准，只改了其中一种语言时，请在 pull request 里说明。有两件事特别需要帮手。
+欢迎改进安装脚本（`install.sh`、`install.ps1`）和这里的文档。下面说的贡献者许可协议公布之前，请先开 issue 说明想怎么改，暂时不要提 pull request。文档以英文版为准，只改了其中一种语言时，请在 pull request 里说明。有两件事特别需要帮手。
 
 - **Windows。** `install.ps1` 在 Windows 11（x64，Windows PowerShell 5.1）上跑过，装了 Git for Windows 和没装的各一遍。PowerShell 7 和 ARM 的 Windows 还没试过：请在这两种机器上先加 `-DryRun` 跑，再真装，然后把结果告诉我们。
 - **Linux 发行版**，常见的 glibc 系之外的那些。
@@ -99,9 +99,9 @@ English and Chinese are both fine in issues and pull requests.
 
 ## 许可
 
-- Sema Agent 的多数包是 **BUSL-1.1**，不属于开源许可。源码可得。个人、教育、研究和其他非商业用途，可以直接用在生产环境。商业用途要用在生产环境，需要向 Sema Agent Limited 取得商业许可。每个版本在 2030-07-13 转为 Apache-2.0；首次公开发布满四年的日子更早的，从那天起转。
+- Sema Agent 的多数包是 **BUSL-1.1**，源码公开，不属于开源许可。个人用、学习、研究，在公司里用它干活、接外包、给客户上门安装收服务费（不改名、不贴牌）、同一个集团里的公司共用，都免费。只有两种要向 Sema Agent Limited 取得商用授权：把 Sema Agent 本身做进你的产品，交给客户；拿它对外开托管服务。已经按 BUSL-1.1 发布的每个版本，最晚 2030-07-13 转为 Apache-2.0。以后的新版写它自己的日期。
 - 连接器是 **Apache-2.0**，`@sema-agent/client-core` 和 `@sema-agent/agent-types` 是 **MIT**。
-- 每个包以它自带的许可文件为准。
+- 每个包用的是上面哪一种许可，看它 package.json 里的 license 一栏。BUSL-1.1 的包还带着许可证正文和转换日期。正文目前比上面的范围写得严，能怎么用，以[许可页](https://sema-agent.com/zh/license/#scope)上 Sema Agent Limited 的书面许可为准，它对所有已经发布的版本都有效。
 - 你在上面做的东西（连接器、技能、插件、扩展包）归你，许可由你选。
 
 ## 安全
