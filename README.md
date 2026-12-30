@@ -7,7 +7,7 @@
   </picture>
 </h1>
 
-### The best agents shouldn’t be rented.
+### You have the models. You’re missing the OS.
 
 [npm package](https://www.npmjs.com/package/@sema-agent/cli) · [Node.js 22.19+ (22.x) or 24+](#install) · [BUSL-1.1, source available](#license)
 
@@ -91,7 +91,7 @@ For scripts and automated builds (CI), `sema -p "summarize the last commit"` ans
 
 ## Brain and hands apart, the session in between
 
-Most agents tie the model, the session and the machine doing the work into one process. Change any one of them and you start over. Sema splits them into three: Brain, Context and Env (environment). Swap the brain or the hands whenever you like. The session stays with you. Each part can run in the cloud on its own, and all three fit back on one laptop.
+Most agents tie the model, the session and the machine doing the work into one process. Change any one of them and you start over. Sema splits them into three: Brain, Context and Env (environment). Swap the model or the hands whenever you like. The brain and the session stay with you. Each part can run in the cloud on its own, and all three fit back on one laptop.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
@@ -210,7 +210,7 @@ In progress: starting the built-in workflows from the terminal's `/` menu, Claud
 
 ## How the team builds it
 
-Three people, leading more than 500 agents, built this system. We set the direction, write the tasks and the rules, and approve the key steps. The agents write, test and review the code. At peak, more than 500 agents were at work at once, by the team's own count. The team estimates the work uses more than 1 trillion tokens a month, and the process moves with each new model and the latest research. [See the numbers and how they are counted](https://sema-agent.com/numbers/).
+Frontier models built this system: Claude Fable coordinated and designed, Claude Opus did the work, and Codex and Gemini reviewed it from outside. We set the direction, write the tasks and the rules, and approve the key steps. At peak, more than 500 agents were at work at once, by the team's own count. The team estimates the work uses more than 1 trillion tokens a month, and the process moves with each new model and the latest research. [See the numbers and how they are counted](https://sema-agent.com/numbers/).
 
 ## Change this repository
 

@@ -7,7 +7,7 @@
   </picture>
 </h1>
 
-### 最好的 Agent，不该是租来的。
+### 模型你有了，缺的是操作系统。
 
 [npm 包](https://www.npmjs.com/package/@sema-agent/cli) · [Node.js 22.19 以上的 22.x，或 24 以上](#install) · [BUSL-1.1，源码可得](#license)
 
@@ -91,7 +91,7 @@ sema
 
 ## 手脑分离，现场留在中间
 
-多数 Agent 把模型、会话和干活的机器绑在同一个进程里，换哪一样都得从头来。Sema 把它拆成三段：大脑（Brain）、现场（Context）和双手（Env）。大脑和双手随时能换，现场由你保管。每一段都能单独上云，也可以全部装回一台笔记本。
+多数 Agent 把模型、会话和干活的机器绑在同一个进程里，换哪一样都得从头来。Sema 把它拆成三段：大脑（Brain）、现场（Context）和双手（Env）。模型和双手随时能换，大脑和现场由你保管。每一段都能单独上云，也可以全部装回一台笔记本。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
@@ -210,7 +210,7 @@ sema
 
 ## 团队怎么做
 
-三个人，带着 500 多个 Agent，造出了这套系统。我们定方向、写任务、立规矩、批关键的一步；Agent 写代码、测试、互审。最多的时候，500 多个 Agent 同时开工（团队自报）。据团队估算，每月用掉 1 万亿以上 token。有了新模型和新研究，做法也跟着改进。[看数字和统计方法](https://sema-agent.com/zh/numbers/)。
+这套系统是前沿模型造出来的：Claude Fable 协调与设计，Claude Opus 执行，Codex 与 Gemini 多源复审。我们定方向、写任务、立规矩、批关键的一步。最多的时候，500 多个 Agent 同时开工（团队自报）。据团队估算，每月用掉 1 万亿以上 token。有了新模型和新研究，做法也跟着改进。[看数字和统计方法](https://sema-agent.com/zh/numbers/)。
 
 ## 修改本仓
 
